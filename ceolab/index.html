@@ -523,18 +523,18 @@ const WEEKS = [
           },
           {
             "v": "contract",
-            "t": "Bring in a short-term contractor to bridge the gap",
+            "t": "Use a short-term contractor to lead until the right hire joins",
             "lagWk": 3,
             "lagQual": -4,
             "chainIdx": 0,
             "ok": false,
             "ch": "Ch 4.a (Recruitment)",
             "recT": "Used Short-Term Contractor (W1)",
-            "recI": "Created handoff friction in W3 (-4% Quality)."
+            "recI": "The bridge holds for kickoff, but the handover costs you quality in Week 3."
           },
           {
             "v": "rigor",
-            "t": "Follow rigorous selection process despite delay",
+            "t": "Run the full selection process before naming a Lead Engineer",
             "invCost": 2,
             "lagWk": 3,
             "lagQual": 10,
@@ -542,7 +542,7 @@ const WEEKS = [
             "ok": true,
             "ch": "Ch 4.a (Recruitment)",
             "recT": "Followed Rigorous Selection Process",
-            "recI": "Compounded into +10% delivery quality in W3."
+            "recI": "Proper selection costs money and patience now. The right engineer lifts quality from Week 3."
           }
         ]
       },
@@ -554,10 +554,11 @@ const WEEKS = [
         "opts": [
           {
             "v": "vis",
-            "t": "Keep full status updates for complete visibility",
+            "t": "Keep status updates so every leader sees the full picture",
             "dWs": -6,
             "ok": false,
-            "ch": "Ch 1 (Meetings)"
+            "ch": "Ch 1 (Meetings)",
+            "recI": "Everyone is informed and little is decided. Leadership time disappears."
           },
           {
             "v": "short",
@@ -586,26 +587,29 @@ const WEEKS = [
         "opts": [
           {
             "v": "memo",
-            "t": "Issue a formal company-wide policy memo",
+            "t": "Issue a clear company-wide policy with defined consequences",
             "dBrand": -2,
             "lagWk": 2,
             "lagQual": -2,
             "ok": false,
-            "ch": "Ch 8 (CEO Mirror)"
+            "ch": "Ch 8 (CEO Mirror)",
+            "recI": "A memo asks for what conduct has not yet shown. Credibility slips, and quality follows in Week 2."
           },
           {
             "v": "hr",
-            "t": "Ask HR to run a reliability workshop for managers",
+            "t": "Have HR train all managers in reliability, starting this month",
             "dBrand": 1,
             "ok": false,
-            "ch": "Ch 8 (CEO Mirror)"
+            "ch": "Ch 8 (CEO Mirror)",
+            "recI": "A workshop raises awareness a little. Managers still watch what you do."
           },
           {
             "v": "model",
-            "t": "Model every commitment personally before asking others",
+            "t": "Apply the standard to your own commitments before theirs",
             "dBrand": 4,
             "ok": true,
-            "ch": "Ch 8 (CEO Mirror)"
+            "ch": "Ch 8 (CEO Mirror)",
+            "recI": "People copy the leader who keeps their word first. Credibility rises."
           }
         ]
       }
@@ -652,7 +656,7 @@ const WEEKS = [
         "opts": [
           {
             "v": "short",
-            "t": "1-day orientation and learn on the job",
+            "t": "One day of orientation, then learn on live work with the team",
             "dQual": -6,
             "lagWk": 4,
             "lagQual": -6,
@@ -661,21 +665,22 @@ const WEEKS = [
             "ok": false,
             "ch": "Ch 4.b (Training)",
             "recT": "1-Day Orientation Only",
-            "recI": "New hires copied shortcuts (-6% now, -6% in W4)."
+            "recI": "New hires copy whatever they see, shortcuts included. Quality drops now and again in Week 4."
           },
           {
             "v": "buddy",
-            "t": "Pair with a senior colleague for 3 days",
+            "t": "Shadow a senior colleague for three days before starting",
             "dQual": -1,
             "lagWk": 4,
             "lagQual": -2,
             "chainIdx": 1,
             "ok": false,
-            "ch": "Ch 4.b (Training)"
+            "ch": "Ch 4.b (Training)",
+            "recI": "Three days of shadowing passes on habits, good and bad. Quality still slips."
           },
           {
             "v": "rigor",
-            "t": "Structured multi-week training and onboarding",
+            "t": "Train and coach new hires for weeks before expecting full output",
             "invCost": 2.5,
             "dQual": 7,
             "lagWk": 4,
@@ -684,7 +689,7 @@ const WEEKS = [
             "ok": true,
             "ch": "Ch 4.b (Training)",
             "recT": "Structured Onboarding Coaching",
-            "recI": "Lifted capability (+7% now, +5% in W4)."
+            "recI": "Training costs money and time now, and repays you in quality now and again in Week 4."
           }
         ]
       },
@@ -696,7 +701,7 @@ const WEEKS = [
         "opts": [
           {
             "v": "sign",
-            "t": "Accept the order to boost top-line revenue",
+            "t": "Accept it: bank the revenue and solve delivery as it comes",
             "dBrand": -8,
             "lagWk": 4,
             "lagBrand": -6,
@@ -705,26 +710,27 @@ const WEEKS = [
             "ok": false,
             "ch": "Ch 4.d (Sales)",
             "recT": "Signed Wrong-Fit Custom Bid",
-            "recI": "Strained delivery (-8% Brand now, -6% in W4)."
+            "recI": "Wrong-fit work strains delivery. Credibility suffers now and in Week 4, when follow-up also rises."
           },
           {
             "v": "half",
-            "t": "Take a smaller trial batch to test the client",
+            "t": "Accept a smaller trial batch to learn what this client needs",
             "dBrand": -3,
             "dTax": 3,
             "chainIdx": 3,
             "ok": false,
-            "ch": "Ch 4.d (Sales)"
+            "ch": "Ch 4.d (Sales)",
+            "recI": "A smaller wrong-fit order is still wrong-fit. It adds follow-up and dents credibility."
           },
           {
             "v": "pass",
-            "t": "Decline cleanly and focus on right-fit accounts",
+            "t": "Turn the order down and keep to your right-fit work",
             "dBrand": 2,
             "chainIdx": 3,
             "ok": true,
             "ch": "Ch 4.d (Sales)",
             "recT": "Declined Wrong-Fit Bid",
-            "recI": "Protected margins and lifted Brand Credibility (+2%)."
+            "recI": "Saying no is hard when the order is large. Right-fit clients get your full attention, and credibility rises."
           }
         ]
       },
@@ -736,25 +742,28 @@ const WEEKS = [
         "opts": [
           {
             "v": "kpi",
-            "t": "Keep focus strictly on quarterly KPI targets",
+            "t": "Hold teams to quarterly targets and let results build belief",
             "dBrand": -3,
             "ok": false,
-            "ch": "Ch 2 (Purpose)"
+            "ch": "Ch 2 (Purpose)",
+            "recI": "Targets without meaning produce compliance. Clients notice the difference."
           },
           {
             "v": "poster",
-            "t": "Refresh office posters and quarterly newsletters",
+            "t": "Relaunch the purpose with townhalls, posters and newsletters",
             "dBrand": -1,
             "ok": false,
-            "ch": "Ch 2 (Purpose)"
+            "ch": "Ch 2 (Purpose)",
+            "recI": "People hear the words again but still cannot connect them to their work."
           },
           {
             "v": "trans",
-            "t": "Have managers translate the 'Why' into daily work",
+            "t": "Ask every manager to connect each day's work to why we exist",
             "dBrand": 2,
             "dQual": 3,
             "ok": true,
-            "ch": "Ch 2 (Purpose)"
+            "ch": "Ch 2 (Purpose)",
+            "recI": "Managers turn purpose into daily choices. Quality and credibility improve."
           }
         ]
       },
@@ -766,17 +775,19 @@ const WEEKS = [
         "opts": [
           {
             "v": "many",
-            "t": "Build a separate dashboard for each department",
+            "t": "Let each VP build the dashboard that their function needs",
             "dTax": 5,
             "ok": false,
-            "ch": "Ch 6 (Silos)"
+            "ch": "Ch 6 (Silos)",
+            "recI": "Each function optimises its own numbers, and someone must reconcile them. Follow-up rises."
           },
           {
             "v": "both",
-            "t": "Allow local dashboards plus a weekly summary",
+            "t": "Keep local dashboards and add one weekly company summary",
             "dTax": 2,
             "ok": false,
-            "ch": "Ch 6 (Silos)"
+            "ch": "Ch 6 (Silos)",
+            "recI": "Two versions of the truth still need reconciling. Follow-up creeps up."
           },
           {
             "v": "one",
@@ -831,30 +842,31 @@ const WEEKS = [
         "opts": [
           {
             "v": "all",
-            "t": "Keep all 5 lines active to protect revenue",
+            "t": "Keep all five lines, because every rupee counts while we grow",
             "dTax": 6,
             "ok": false,
             "ch": "Ch 3 (Strategy)",
             "recT": "Kept All 5 Business Lines",
-            "recI": "Diluted focus (+6% Follow-Up drag)."
+            "recI": "Five lines compete for the same people. Priorities clash and follow-up climbs."
           },
           {
             "v": "cut1",
-            "t": "Pause 1 minor line while keeping 4 running",
+            "t": "Pause the smallest line and keep the other four running",
             "dWs": 3,
             "dTax": -1,
             "ok": false,
-            "ch": "Ch 3 (Strategy)"
+            "ch": "Ch 3 (Strategy)",
+            "recI": "A small cut frees a little time, but the portfolio is still too wide."
           },
           {
             "v": "focus",
-            "t": "Exit 2 low-margin lines and double down on core",
+            "t": "Exit two low-margin lines and move their people to the rest",
             "dWs": 10,
             "dTax": -6,
             "ok": true,
             "ch": "Ch 3 (Saying NO)",
             "recT": "Exercised Discipline of Saying 'NO'",
-            "recI": "Freed Whitespace (+10%) and cut Follow-Up (-6%)."
+            "recI": "Giving up revenue takes nerve. It releases leadership time and sharply reduces follow-up."
           }
         ]
       },
@@ -866,7 +878,7 @@ const WEEKS = [
         "opts": [
           {
             "v": "tenure",
-            "t": "Promote top technical performer based on tenure",
+            "t": "Promote the senior engineer who has earned it through service",
             "dTax": 5,
             "dQual": -4,
             "lagWk": 5,
@@ -875,21 +887,22 @@ const WEEKS = [
             "ok": false,
             "ch": "Ch 4.c (Promotion)",
             "recT": "Promoted on Technical Skill Alone",
-            "recI": "Triggered Peter Principle bottlenecks in W3 & W5."
+            "recI": "You risk losing a fine engineer and gaining an unready manager. Follow-up rises and quality falls, again in Week 5."
           },
           {
             "v": "acting",
-            "t": "Make them Acting Manager for 60 days to see",
+            "t": "Name the engineer Acting Manager and review after 60 days",
             "dTax": 2,
             "lagWk": 5,
             "lagQual": -2,
             "chainIdx": 2,
             "ok": false,
-            "ch": "Ch 4.c (Promotion)"
+            "ch": "Ch 4.c (Promotion)",
+            "recI": "A trial without preparation leaves the team unsure who leads. The drag shows now and in Week 5."
           },
           {
             "v": "ready",
-            "t": "Promote strictly on demonstrated leadership readiness",
+            "t": "Appoint whoever has the strongest record of leading people",
             "dTax": -5,
             "dQual": 4,
             "lagWk": 5,
@@ -898,7 +911,7 @@ const WEEKS = [
             "ok": true,
             "ch": "Ch 4.c (Promotion)",
             "recT": "Promoted on Leadership Readiness",
-            "recI": "Strengthened plant leadership in W3 & W5."
+            "recI": "Leadership is chosen on evidence, with gains now and in Week 5. Take care of whoever you passed over."
           }
         ]
       },
@@ -910,25 +923,28 @@ const WEEKS = [
         "opts": [
           {
             "v": "wide",
-            "t": "Serve every segment that is willing to pay",
+            "t": "Serve every segment that will pay, and let demand guide us",
             "dTax": 4,
             "ok": false,
-            "ch": "Ch 3 (Strategy)"
+            "ch": "Ch 3 (Strategy)",
+            "recI": "Serving everyone means designing for no one. Complexity creates follow-up."
           },
           {
             "v": "three",
-            "t": "Keep 3 broad segments to hedge market risk",
+            "t": "Keep three broad segments so one bad market cannot sink us",
             "dTax": 1,
             "ok": false,
-            "ch": "Ch 3 (Strategy)"
+            "ch": "Ch 3 (Strategy)",
+            "recI": "The hedge keeps much of the complexity. Follow-up edges up."
           },
           {
             "v": "choice",
-            "t": "Commit to a clear 'Where to Play & How to Win'",
+            "t": "Choose where to play and how to win, and drop the rest",
             "dTax": -4,
             "dBrand": 5,
             "ok": true,
-            "ch": "Ch 3 (Strategy)"
+            "ch": "Ch 3 (Strategy)",
+            "recI": "A clear choice tells teams what to refuse. Credibility rises and follow-up falls."
           }
         ]
       },
@@ -940,24 +956,27 @@ const WEEKS = [
         "opts": [
           {
             "v": "run",
-            "t": "Approve now for immediate market visibility",
+            "t": "Start the refresh now while we still have the market momentum",
             "dWs": -5,
             "ok": false,
-            "ch": "Ch 2 (Purpose Filter)"
+            "ch": "Ch 2 (Purpose Filter)",
+            "recI": "Leadership time goes into the refresh, and thinking time shrinks."
           },
           {
             "v": "ext",
-            "t": "Outsource to an agency with weekly CEO reviews",
+            "t": "Hand it to an agency and review progress yourself weekly",
             "dWs": -2,
             "ok": false,
-            "ch": "Ch 2 (Purpose Filter)"
+            "ch": "Ch 2 (Purpose Filter)",
+            "recI": "Weekly reviews keep the refresh on your desk. Some leadership time is lost."
           },
           {
             "v": "defer",
-            "t": "Defer until core delivery and strategy are rock-solid",
+            "t": "Park the refresh for now and revisit it after this cycle",
             "dWs": 5,
             "ok": true,
-            "ch": "Ch 2 (Purpose Filter)"
+            "ch": "Ch 2 (Purpose Filter)",
+            "recI": "Time stays with delivery and strategy. Leadership gains room to think."
           }
         ]
       }
@@ -1004,27 +1023,28 @@ const WEEKS = [
         "opts": [
           {
             "v": "patch",
-            "t": "Quick-patch and expedite replacement immediately",
+            "t": "Ship a quick replacement and win back the client's goodwill",
             "dQual": -5,
             "dBrand": -5,
             "chainIdx": 4,
             "ok": false,
             "ch": "Ch 4.e (Delivery)",
             "recT": "Quick-Patched Delivery Defects",
-            "recI": "Left root causes broken (-5% Quality, -5% Brand)."
+            "recI": "The client gets a replacement and the cause stays. Quality and credibility fall."
           },
           {
             "v": "inspect",
-            "t": "Add an extra final inspection layer for now",
+            "t": "Add a final inspection gate so defects cannot reach clients",
             "dTax": 4,
             "dQual": 1,
             "chainIdx": 4,
             "ok": false,
-            "ch": "Ch 4.e (Delivery)"
+            "ch": "Ch 4.e (Delivery)",
+            "recI": "Inspection catches more but fixes nothing, and the extra checking raises follow-up."
           },
           {
             "v": "root",
-            "t": "Stop and eliminate the root process cause",
+            "t": "Halt the line and trace the fault before shipping any more",
             "invCost": 2.5,
             "dQual": 7,
             "dBrand": 5,
@@ -1032,7 +1052,7 @@ const WEEKS = [
             "ok": true,
             "ch": "Ch 4.e (Delivery)",
             "recT": "Fixed Root Process Causes",
-            "recI": "Lifted Quality (+7%) and Brand (+5%)."
+            "recI": "Stopping costs money now. Removing the cause lifts quality and credibility."
           }
         ]
       },
@@ -1044,20 +1064,21 @@ const WEEKS = [
         "opts": [
           {
             "v": "arb",
-            "t": "Step in and arbitrate the dispute yourself",
+            "t": "Hear both sides, then settle today's priorities yourself, fairly",
             "dTax": 6,
             "ok": false,
             "ch": "Ch 6 (Silos)",
             "recT": "Arbitrated Silo Disputes Yourself",
-            "recI": "Kept escalations flowing to your desk (+6% Follow-Up)."
+            "recI": "You settle today's dispute and invite the next one to your desk. Follow-up rises."
           },
           {
             "v": "comm",
-            "t": "Form a weekly joint Sales–Ops committee",
+            "t": "Form a weekly joint Sales–Production committee to align plans",
             "dTax": 3,
             "dWs": -3,
             "ok": false,
-            "ch": "Ch 6 (Silos)"
+            "ch": "Ch 6 (Silos)",
+            "recI": "A committee gives the clash a weekly slot. Follow-up rises and leadership time shrinks."
           },
           {
             "v": "rep",
@@ -1066,7 +1087,7 @@ const WEEKS = [
             "ok": true,
             "ch": "Ch 4.h (CEO's Rep)",
             "recT": "Aligned Managers as CEO's Representatives",
-            "recI": "Closed the Competency Chain (-8% Follow-Up)."
+            "recI": "People start deciding for the whole company. Escalations and follow-up fall sharply."
           }
         ]
       },
@@ -1078,25 +1099,28 @@ const WEEKS = [
         "opts": [
           {
             "v": "reorg",
-            "t": "Restructure reporting lines immediately",
+            "t": "Redraw reporting lines now to end the finger-pointing",
             "dTax": 4,
             "ok": false,
-            "ch": "Ch 6 (Culture First)"
+            "ch": "Ch 6 (Culture First)",
+            "recI": "New boxes, old distrust. People spend energy working out whom to chase."
           },
           {
             "v": "pilot",
-            "t": "Restructure Operations only as a pilot",
+            "t": "Pilot a new structure in Production first and learn from it",
             "dTax": 2,
             "ok": false,
-            "ch": "Ch 6 (Culture First)"
+            "ch": "Ch 6 (Culture First)",
+            "recI": "Even a pilot unsettles ownership when trust has not been built."
           },
           {
             "v": "cult",
-            "t": "Build cultural ownership and trust before restructuring",
+            "t": "Build joint ownership of problems before touching the chart",
             "dQual": 5,
             "dTax": -4,
             "ok": true,
-            "ch": "Ch 6 (Culture First)"
+            "ch": "Ch 6 (Culture First)",
+            "recI": "Trust comes before structure. Ownership grows, quality rises and follow-up falls."
           }
         ]
       },
@@ -1108,27 +1132,30 @@ const WEEKS = [
         "opts": [
           {
             "v": "fast",
-            "t": "Promise an aggressive date and renegotiate if needed",
+            "t": "Promise an early date to win them back, renegotiating if needed",
             "dBrand": -6,
             "chainIdx": 5,
             "ok": false,
-            "ch": "Ch 4.f (Brand)"
+            "ch": "Ch 4.f (Brand)",
+            "recI": "A date you may miss buys calm today and costs you credibility."
           },
           {
             "v": "vague",
-            "t": "Give a tentative window subject to plant load",
+            "t": "Offer a date window that depends on how loaded the plant is",
             "dBrand": -2,
             "chainIdx": 5,
             "ok": false,
-            "ch": "Ch 4.f (Brand)"
+            "ch": "Ch 4.f (Brand)",
+            "recI": "A tentative window leaves the client to manage you."
           },
           {
             "v": "honest",
-            "t": "Commit to a realistic date and honour it 100%",
+            "t": "Quote the later date that current plant load truly supports",
             "dBrand": 6,
             "chainIdx": 5,
             "ok": true,
-            "ch": "Ch 4.f (Brand)"
+            "ch": "Ch 4.f (Brand)",
+            "recI": "A kept date rebuilds trust, even when it is not the date the client wanted."
           }
         ]
       }
@@ -1175,32 +1202,33 @@ const WEEKS = [
         "opts": [
           {
             "v": "keep",
-            "t": "Keep calendar intact to stay visible to teams",
+            "t": "Keep every review, so that teams can see you engaged and present",
             "dWs": -6,
             "lagWk": 8,
             "lagBrand": -8,
             "ok": false,
             "ch": "Ch 9 (Phase 3)",
             "recT": "Kept Packed Calendar",
-            "recI": "Missed early market shift in W8 (-8% Brand)."
+            "recI": "You stay visible and miss the early signals. The cost arrives in Week 8."
           },
           {
             "v": "cut20",
-            "t": "Trim 20% of low-priority meetings",
+            "t": "Trim the least useful fifth of meetings and keep the rest",
             "dWs": 5,
             "ok": false,
-            "ch": "Ch 9 (Phase 3)"
+            "ch": "Ch 9 (Phase 3)",
+            "recI": "Useful trimming. Some space opens, but less than deep thinking needs."
           },
           {
             "v": "cut50",
-            "t": "Reclaim 50% of calendar for deep strategic thinking",
+            "t": "Cancel half your reviews and keep that time for deep thinking",
             "dWs": 20,
             "lagWk": 8,
             "lagBrand": 6,
             "ok": true,
             "ch": "Ch 9 (Project Whitespace)",
             "recT": "Executed Project Whitespace (-50%)",
-            "recI": "Reclaimed +20% Whitespace and spotted W8 rival early."
+            "recI": "Large blocks of thinking time open up and you read the market earlier. A further payoff arrives in Week 8."
           }
         ]
       },
@@ -1212,25 +1240,28 @@ const WEEKS = [
         "opts": [
           {
             "v": "down",
-            "t": "Share your views and issue clear directives",
+            "t": "Set out your views and give the team clear direction",
             "dQual": -4,
             "ok": false,
-            "ch": "Ch 5 (Listening)"
+            "ch": "Ch 5 (Listening)",
+            "recI": "The direction is clear, but what the front line knows stays unsaid. Quality suffers."
           },
           {
             "v": "qa",
-            "t": "Present your plan and take 10 minutes of Q&A",
+            "t": "Present your plan, then open ten minutes for questions",
             "dQual": -1,
             "ok": false,
-            "ch": "Ch 5 (Listening)"
+            "ch": "Ch 5 (Listening)",
+            "recI": "Ten minutes of questions invites polite ones. Little new surfaces."
           },
           {
             "v": "gen",
-            "t": "Practice empathic and generative listening",
+            "t": "Ask questions and hold your own view back until the very end",
             "dQual": 7,
             "dBrand": 4,
             "ok": true,
-            "ch": "Ch 5 (4 Levels of Listening)"
+            "ch": "Ch 5 (4 Levels of Listening)",
+            "recI": "Listening to understand brings real problems into the open. Quality and credibility rise."
           }
         ]
       },
@@ -1242,24 +1273,27 @@ const WEEKS = [
         "opts": [
           {
             "v": "top",
-            "t": "Host a motivational all-hands townhall",
+            "t": "Hold an energising all-hands to rally people around goals",
             "dQual": -4,
             "ok": false,
-            "ch": "Intro (3 Silences)"
+            "ch": "Intro (3 Silences)",
+            "recI": "Energy rises for a day. The silence returns and quality drifts."
           },
           {
             "v": "box",
-            "t": "Launch an anonymous online suggestion box",
+            "t": "Open an anonymous channel so anyone can safely raise ideas",
             "dQual": -1,
             "ok": false,
-            "ch": "Intro (3 Silences)"
+            "ch": "Intro (3 Silences)",
+            "recI": "Anonymity collects comments but leaves the fear untouched."
           },
           {
             "v": "sense",
-            "t": "Run a sensing journey and sponsor team prototypes",
+            "t": "Send managers to the front line and back team experiments",
             "dQual": 6,
             "ok": true,
-            "ch": "Ch 9 (Sensing Journey)"
+            "ch": "Ch 9 (Sensing Journey)",
+            "recI": "Leaders see the work first hand and back experiments. Ideas return and quality rises."
           }
         ]
       },
@@ -1271,24 +1305,27 @@ const WEEKS = [
         "opts": [
           {
             "v": "keep",
-            "t": "Keep all 6 signatures for financial safety",
+            "t": "Keep all six signatures, since they catch costly errors",
             "dTax": 5,
             "ok": false,
-            "ch": "Intro (Extractive)"
+            "ch": "Intro (Extractive)",
+            "recI": "Control stays and ownership goes. Chasing signatures becomes work."
           },
           {
             "v": "three",
-            "t": "Reduce from 6 signatures down to 3",
+            "t": "Cut to three signatures and review the risk next quarter",
             "dTax": -1,
             "ok": false,
-            "ch": "Intro (Extractive)"
+            "ch": "Intro (Extractive)",
+            "recI": "Fewer signatures help a little. Accountability is still shared."
           },
           {
             "v": "retire",
-            "t": "Retire legacy approvals and empower front-line owners",
+            "t": "Scrap the chain and let a single front-line owner decide",
             "dTax": -6,
             "ok": true,
-            "ch": "Intro (Source vs Resource)"
+            "ch": "Intro (Source vs Resource)",
+            "recI": "One owner decides and answers for the result. Follow-up falls sharply."
           }
         ]
       }
@@ -1335,25 +1372,28 @@ const WEEKS = [
         "opts": [
           {
             "v": "skip",
-            "t": "Leverage our proven historical playbook to maintain operational stability",
+            "t": "Stay with the proven playbook while the shock is handled",
             "dBrand": -4,
             "ok": false,
-            "ch": "Ch 5 (Assumptions)"
+            "ch": "Ch 5 (Assumptions)",
+            "recI": "The playbook feels safe while the market moves. Credibility slips."
           },
           {
             "v": "desk",
-            "t": "Ask Strategy to circulate a quick market report",
+            "t": "Ask Strategy for a quick market report to circulate to VPs",
             "dBrand": 1,
             "ok": false,
-            "ch": "Ch 5 (Assumptions)"
+            "ch": "Ch 5 (Assumptions)",
+            "recI": "A report informs but rarely challenges anyone. The gain is small."
           },
           {
             "v": "audit",
-            "t": "Conduct a deep assumptions audit with the core team",
+            "t": "Reopen each core assumption with your team during the shock",
             "dBrand": 6,
             "dWs": 6,
             "ok": true,
-            "ch": "Ch 5 (Assumptions Audit)"
+            "ch": "Ch 5 (Assumptions Audit)",
+            "recI": "Testing assumptions exposes blind spots early. Credibility and thinking space grow."
           }
         ]
       },
@@ -1365,24 +1405,27 @@ const WEEKS = [
         "opts": [
           {
             "v": "zero",
-            "t": "Keep full executive calendar flexibility and review strategy organically",
+            "t": "Keep the calendar flexible and review strategy as issues arise",
             "dWs": -4,
             "ok": false,
-            "ch": "Ch 5 (Mount Neverest)"
+            "ch": "Ch 5 (Mount Neverest)",
+            "recI": "Thinking waits for a quiet week that never comes."
           },
           {
             "v": "half",
-            "t": "Block one 2-hour slot when calendar allows",
+            "t": "Block a two-hour slot whenever the calendar allows it",
             "dWs": 3,
             "ok": false,
-            "ch": "Ch 5 (Mount Neverest)"
+            "ch": "Ch 5 (Mount Neverest)",
+            "recI": "A little space helps, but it is easily cancelled."
           },
           {
             "v": "two",
             "t": "Protect 2 dedicated reflection days each cycle",
             "dWs": 14,
             "ok": true,
-            "ch": "Ch 5 (Mount Neverest)"
+            "ch": "Ch 5 (Mount Neverest)",
+            "recI": "Protected days give leaders room to see patterns. Thinking time rises sharply."
           }
         ]
       },
@@ -1394,24 +1437,27 @@ const WEEKS = [
         "opts": [
           {
             "v": "dept",
-            "t": "Enforce tighter departmental SLAs",
+            "t": "Tighten each department's SLAs so accountability is clear",
             "dTax": 5,
             "ok": false,
-            "ch": "Ch 6 (Silos)"
+            "ch": "Ch 6 (Silos)",
+            "recI": "Each VP wins locally while the outage falls between departments. Follow-up rises."
           },
           {
             "v": "mix",
-            "t": "70% departmental KPIs, 30% company bonus",
+            "t": "Score VPs 70% on department KPIs and 30% on company results",
             "dTax": 1,
             "ok": false,
-            "ch": "Ch 6 (Silos)"
+            "ch": "Ch 6 (Silos)",
+            "recI": "Most of the reward still points inward. Follow-up edges up."
           },
           {
             "v": "shared",
-            "t": "Align all VPs on shared enterprise customer outcomes",
+            "t": "Score every VP on the same few customer outcomes",
             "dTax": -7,
             "ok": true,
-            "ch": "Ch 6 (Shared Ownership)"
+            "ch": "Ch 6 (Shared Ownership)",
+            "recI": "Shared customer outcomes make every handoff everyone's concern. Follow-up falls."
           }
         ]
       },
@@ -1423,26 +1469,29 @@ const WEEKS = [
         "opts": [
           {
             "v": "ego",
-            "t": "Enforce penalty clauses and demand compliance",
+            "t": "Invoke the penalty clauses and demand a formal recovery plan",
             "dQual": -4,
             "ok": false,
-            "ch": "Ch 8 (Ego vs Eco)"
+            "ch": "Ch 8 (Ego vs Eco)",
+            "recI": "You may enforce the clause and lose the partner's best effort. Quality suffers."
           },
           {
             "v": "swap",
-            "t": "Switch hastily to an unverified backup vendor",
+            "t": "Shift volume to a new backup vendor to protect due dates",
             "dQual": -2,
             "dTax": 3,
             "ok": false,
-            "ch": "Ch 7 (Ecosystem)"
+            "ch": "Ch 7 (Ecosystem)",
+            "recI": "An unproven vendor brings new defects and new chasing."
           },
           {
             "v": "eco",
-            "t": "Co-solve with the supplier as an ecosystem partner",
+            "t": "Send your people in to solve it jointly with the supplier",
             "dQual": 5,
             "dBrand": 4,
             "ok": true,
-            "ch": "Ch 7 & 8 (Eco-Centric)"
+            "ch": "Ch 7 & 8 (Eco-Centric)",
+            "recI": "Joint problem-solving restores supply and deepens trust. Quality and credibility rise."
           }
         ]
       }
@@ -1489,24 +1538,27 @@ const WEEKS = [
         "opts": [
           {
             "v": "inf",
-            "t": "Reinforce accountability standards personally during leadership reviews",
+            "t": "Check the standards yourself in every leadership review",
             "dTax": 5,
             "ok": false,
-            "ch": "Ch 6 & 8 (NFR)"
+            "ch": "Ch 6 & 8 (NFR)",
+            "recI": "Standards hold only where you are looking. Follow-up rises."
           },
           {
             "v": "audit",
-            "t": "Run quarterly spot-checks from the CEO's office",
+            "t": "Have your office spot-check supervisors every quarter",
             "dTax": 2,
             "ok": false,
-            "ch": "Ch 6 & 8 (NFR)"
+            "ch": "Ch 6 & 8 (NFR)",
+            "recI": "Spot-checks teach people to prepare for inspection. Follow-up rises."
           },
           {
             "v": "nfr",
-            "t": "Institute recurring leadership NFR certification",
+            "t": "Make leaders at each level qualify, and requalify, on reliability",
             "dTax": -8,
             "ok": true,
-            "ch": "Ch 6 & 8 (NFR Scaling)"
+            "ch": "Ch 6 & 8 (NFR Scaling)",
+            "recI": "Leaders at each level own the standard. Follow-up falls sharply."
           }
         ]
       },
@@ -1518,25 +1570,27 @@ const WEEKS = [
         "opts": [
           {
             "v": "wait",
-            "t": "Double down on optimizing our profitable core model before pivoting",
+            "t": "Sharpen the profitable core first, then pivot when signals are clear",
             "dBrand": -4,
             "lagWk": 9,
             "lagBrand": -8,
             "ok": false,
-            "ch": "Ch 7 (Paradigm Disruption)"
+            "ch": "Ch 7 (Paradigm Disruption)",
+            "recI": "Today's profit is protected while your exposure grows. It shows in Week 9."
           },
           {
             "v": "study",
-            "t": "Form a committee to study future trends next year",
+            "t": "Form a committee to test the trends before we invest",
             "dBrand": -1,
             "lagWk": 9,
             "lagBrand": -3,
             "ok": false,
-            "ch": "Ch 7 (Paradigm Disruption)"
+            "ch": "Ch 7 (Paradigm Disruption)",
+            "recI": "A committee delays the learning that only a pilot gives. Week 9 will notice."
           },
           {
             "v": "v2",
-            "t": "Proactively build and pilot a Version 2.0 offering",
+            "t": "Pilot a redesigned service now, paid for from today's profits",
             "invCost": 3,
             "dBrand": 7,
             "dQual": 5,
@@ -1545,7 +1599,7 @@ const WEEKS = [
             "ok": true,
             "ch": "Ch 7 (Leadership Creates)",
             "recT": "Preemptive Version 2.0 Creation",
-            "recI": "Buffered you strongly against W9's market shock."
+            "recI": "The pilot costs money now. It builds quality, credibility and a buffer for Week 9."
           }
         ]
       },
@@ -1557,24 +1611,27 @@ const WEEKS = [
         "opts": [
           {
             "v": "hero",
-            "t": "Rely on senior heroes to carry critical loads",
+            "t": "Back your proven senior people to carry the critical work",
             "dQual": -4,
             "ok": false,
-            "ch": "Ch 7 (Leaders)"
+            "ch": "Ch 7 (Leaders)",
+            "recI": "Heroes deliver until they are stretched thin. Quality depends on a few."
           },
           {
             "v": "ext",
-            "t": "Sponsor an intensive executive leadership seminar for all supervisors",
+            "t": "Send every supervisor to an intensive leadership seminar",
             "dQual": 1,
             "ok": false,
-            "ch": "Ch 7 (KASH)"
+            "ch": "Ch 7 (KASH)",
+            "recI": "A seminar adds knowledge, but habits change at work. The gain is small."
           },
           {
             "v": "kash",
             "t": "Build Leaders at every level",
             "dQual": 6,
             "ok": true,
-            "ch": "Ch 7 (KASH)"
+            "ch": "Ch 7 (KASH)",
+            "recI": "Capability spreads beyond a few people. Quality rises."
           }
         ]
       },
@@ -1586,24 +1643,27 @@ const WEEKS = [
         "opts": [
           {
             "v": "ge",
-            "t": "Stay comfortable with industry-average norms",
+            "t": "Hold industry-average standards and protect today's margins",
             "dBrand": -3,
             "ok": false,
-            "ch": "Ch 8 (Non-Negotiables)"
+            "ch": "Ch 8 (Non-Negotiables)",
+            "recI": "Average standards make you easy to replace. Credibility slips."
           },
           {
             "v": "sales",
-            "t": "Focus operational upgrades on Sales first to accelerate near-term revenue",
+            "t": "Raise Sales to world-class first to speed up near-term revenue",
             "dBrand": 1,
             "ok": false,
-            "ch": "Ch 8 (Non-Negotiables)"
+            "ch": "Ch 8 (Non-Negotiables)",
+            "recI": "One function improves while its promises still depend on all the others."
           },
           {
             "v": "wc",
-            "t": "Assert world-class best practices in every function",
+            "t": "Demand world-class practice from every function at once",
             "dBrand": 5,
             "ok": true,
-            "ch": "Ch 8 (4 Non-Negotiables)"
+            "ch": "Ch 8 (4 Non-Negotiables)",
+            "recI": "One high standard across every function lifts credibility."
           }
         ]
       }
@@ -1650,31 +1710,32 @@ const WEEKS = [
         "opts": [
           {
             "v": "keep",
-            "t": "Tolerate behaviour to protect short-term numbers",
+            "t": "Protect the numbers and manage around the behaviour for now",
             "dTax": 6,
             "dQual": -5,
             "ok": false,
             "ch": "Ch 10 (Cultural Attrition)",
             "recT": "Tolerated Toxic Solo-Player",
-            "recI": "Undermined team trust (+6% Follow-Up, -5% Quality)."
+            "recI": "The revenue stays, and so does the lesson that standards bend. Follow-up rises and quality falls."
           },
           {
             "v": "warn",
-            "t": "Give a quiet private warning and revisit next quarter",
+            "t": "Give a private warning and review progress next quarter",
             "dTax": 3,
             "dQual": -2,
             "ok": false,
-            "ch": "Ch 10 (Cultural Attrition)"
+            "ch": "Ch 10 (Cultural Attrition)",
+            "recI": "A quiet warning leaves colleagues waiting another quarter. The damage continues."
           },
           {
             "v": "letgo",
-            "t": "Hold the standard — transition them out cleanly",
+            "t": "Move the VP out now and reassign the accounts with care",
             "dTax": -5,
             "dQual": 7,
             "ok": true,
             "ch": "Ch 10 (Cultural Attrition)",
             "recT": "Managed Cultural Attrition Cleanly",
-            "recI": "Proved standards are non-negotiable (+7% Quality)."
+            "recI": "It is a hard call. Others see that the standard is real: quality rises and follow-up falls."
           }
         ]
       },
@@ -1686,24 +1747,27 @@ const WEEKS = [
         "opts": [
           {
             "v": "drop",
-            "t": "Cancel reflection — all hands on deck",
+            "t": "Cancel reflection and put every senior leader into the war room",
             "dWs": -10,
             "ok": false,
-            "ch": "Ch 5 (Reflection)"
+            "ch": "Ch 5 (Reflection)",
+            "recI": "The war room feels decisive. You lose room to think when you most need it."
           },
           {
             "v": "trim",
-            "t": "Cut reflection in half to attend war-room updates",
+            "t": "Halve the reflection block so you can join war-room updates",
             "dWs": -3,
             "ok": false,
-            "ch": "Ch 5 (Reflection)"
+            "ch": "Ch 5 (Reflection)",
+            "recI": "Half a reflection block, with updates pulling at it, loses much of its value."
           },
           {
             "v": "keep",
-            "t": "Protect reflection fully to rethink strategy calmly",
+            "t": "Keep the full block and let your VPs prepare the response",
             "dWs": 10,
             "ok": true,
-            "ch": "Ch 5 (Reflection)"
+            "ch": "Ch 5 (Reflection)",
+            "recI": "Calm thinking before the launch gives you better choices."
           }
         ]
       },
@@ -1723,10 +1787,11 @@ const WEEKS = [
           },
           {
             "v": "promo",
-            "t": "Run a short promotional bundle for hesitant buyers",
+            "t": "Run a short bundle offer for the clients who are wavering",
             "dBrand": -2,
             "ok": false,
-            "ch": "Ch 3 (Strategy)"
+            "ch": "Ch 3 (Strategy)",
+            "recI": "A bundle buys time and teaches clients to wait for offers."
           },
           {
             "v": "val",
