@@ -810,7 +810,7 @@ function init(fresh = false) {
   s = {
     phase: "intro", wk: 1, profit: 0, totRev: 0, totExp: 0, cash: 50, tax: 25, qual: 70, brand: 70, ws: 20,
     backlog: 0, delayed: [], rights: [], wrongs: [], choices: [], lastReview: null, history: [],
-    csat: 70, esat: 65, ee: 62, vsat: 68, esg: 66, npd: 45, newMkt: 45, ordersInHand: 10, hpoScore: 62,
+    csat: 70, ee: 62, vsat: 68, esg: 66, npd: 45, newMkt: 45, ordersInHand: 10, hpoScore: 62,
     ceoName: "", industry: "Manufacturing & Industrial", mode: "standard", teamCode: urlTeam,
     chain: [1, 1, 1, 1, 1, 1, 1], // 0=Red, 1=Amber, 2=Green across 7 links
     mondayPact: ""
@@ -920,8 +920,7 @@ function buildBalancedScorecardHTML() {
         <div style="border-left:3px solid #7c3aed;padding-left:10px">
           <div style="font-size:0.72rem;font-weight:800;color:#7c3aed;text-transform:uppercase;margin-bottom:6px">3. People &amp; Culture</div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
-            ${pill("ESAT Rating", s.esat + "%", "Employee Sat.")}
-            ${pill("Engagement", s.ee + "%", "EE Index")}
+            ${pill("Engagement", s.ee + "%", "Drives Quality")}
             ${pill("Follow-Up", s.tax + "%", "Target: 0%")}
             ${pill("Whitespace", s.ws + "%", "Target: 50%+")}
           </div>
@@ -1308,25 +1307,31 @@ function submitWeek(salesOpp = 10) {
   s.totExp += wkExp;
   s.profit += wkProfit;
   s.cash = Math.max(5, s.cash + wkProfit);
-  // V6.1 HPO Scorecard Engine — Directly tied to specific weekly decisions + organizational health
+  // V6.2 HPO Scorecard Engine — EE (±5%) -> Quality (±5%) -> Credibility -> Sales & Revenue
   const clamp = (v, lo=20, hi=100) => Math.max(lo, Math.min(hi, Math.round(v)));
-  let dEsat = 0, dEe = 0, dVsat = 0, dNpd = 0, dEsg = 0;
+  let dEe = 0, dVsat = 0, dNpd = 0, dEsg = 0;
   W.levers.filter(l => l.type === "opt").forEach(l => {
     const ch = l.opts.find(o => o.v === inp[l.id]);
     if (!ch) return;
     const id = l.id;
     const ok = !!ch.ok;
-    // Pillar 3: ESAT (Employee Satisfaction) & EE (Employee Engagement)
-    if (["coords","onboard","promo","restruct","style","cal","star","comm"].includes(id)) dEsat += ok ? 5 : -5;
-    if (["meet","std","listen","nfrScale","nextTier","auth","succ","stop"].includes(id)) dEe += ok ? 5 : -5;
-    // Pillar 4: VSAT (Vendor Satisfaction), NPD (New Product Dev) & ESG (Env/Soc/Gov)
+    // Pillar 3: Employee Engagement (EE) -> cascades directly into Quality & Credibility!
+    if (["coords","onboard","promo","restruct","style","cal","star","comm","meet","std","listen","nfrScale","nextTier","auth","succ","stop"].includes(id)) dEe += ok ? 5 : -5;
+    // Pillar 4: VSAT, NPD & ESG
     if (["outage","eco","defect","date"].includes(id)) dVsat += ok ? 7 : -6;
     if (["hire","focus","assump","legacy","bench","proto"].includes(id)) dNpd += ok ? 7 : -5;
     if (["star","comm","outage","board","eco","succ","score"].includes(id)) dEsg += ok ? 5 : -5;
   });
+  const prevEe = s.ee;
+  s.ee = clamp(s.ee + dEe + (s.tax <= 10 ? 2 : s.tax >= 30 ? -2 : 0));
+  const netEeDelta = s.ee - prevEe;
+  // Causal Cascade: EE -> Quality -> Credibility (which drives Sales Opportunity & Unit Price)
+  if (netEeDelta !== 0) {
+    s.qual = Math.max(30, Math.min(100, s.qual + netEeDelta));
+    if (netEeDelta > 0 && s.qual >= 80) s.brand = Math.min(100, s.brand + 2);
+    else if (netEeDelta < 0 && s.qual < 70) s.brand = Math.max(15, s.brand - 3);
+  }
   s.csat   = clamp(s.csat + (missed === 0 ? 4 : -missed * 4) + (s.qual >= 85 ? 3 : s.qual < 65 ? -3 : 0));
-  s.esat   = clamp(s.esat + dEsat + (s.tax <= 15 ? 2 : s.tax >= 30 ? -3 : 0) + (s.ws >= 40 ? 2 : s.ws < 20 ? -2 : 0));
-  s.ee     = clamp(s.ee + dEe + (s.tax <= 10 ? 2 : s.tax >= 30 ? -2 : 0));
   s.vsat   = clamp(s.vsat + dVsat + (missed === 0 ? 2 : -3));
   s.esg    = clamp(s.esg + dEsg + (s.qual >= 80 ? 1 : -1));
   s.npd    = clamp(s.npd + dNpd + (s.ws >= 40 ? 3 : 0));
@@ -1335,7 +1340,7 @@ function submitWeek(salesOpp = 10) {
   const cumMaxByWk = [11, 26, 49, 78, 111, 144, 184, 227, 279, 331];
   const finScore = clamp((s.profit / Math.max(1, cumMaxByWk[s.wk - 1] || 331)) * 100, 10, 100);
   const custScore = Math.round((s.csat + s.brand + s.newMkt) / 3);
-  const pplScore = Math.round((s.esat + s.ee + (100 - s.tax) + s.ws) / 4);
+  const pplScore = Math.round((s.ee + (100 - s.tax) + s.ws) / 3);
   const futScore = Math.round((s.npd + s.vsat + s.esg + s.qual) / 4);
   s.hpoScore = Math.round(finScore * 0.30 + custScore * 0.25 + pplScore * 0.25 + futScore * 0.20);
 
