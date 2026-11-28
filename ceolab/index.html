@@ -240,7 +240,7 @@ th { font-size: 0.74rem; text-transform: uppercase; color: var(--muted); backgro
     <div class="brand">
       <img src="assets/emblem_circle.png" alt="Lion Emblem" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #f59e0b;background:#fff">
       <div>
-        <strong>The KILL BUSYness Engine</strong>
+        <strong>KILL BUSYness. Build High Performance Organizations</strong>
         <span>Management Innovations • 10-Week Executive Simulation</span>
       </div>
     </div>
@@ -315,12 +315,14 @@ async function pushRunToSupabase(note = "", rating = null) {
 }
 const RUNS_KEY = "kbe_v6_ceolab_runs";
 const GLOSSARY = {
-  "NFR (No Follow-Up Required)": "The ultimate operational standard (Ch 8): a commitment made is a commitment honoured—eliminating the Chase Machine across Leader (NFRL), Team (NFRT), Department (NFRD), Company (NFRC), and Ecosystem (NFRE).",
-  "The Competency Chain": "Not seven independent problems, but one causal chain (Ch 4): Recruitment → Training → Promotion → Sales → Delivery → Brand → Future. A chain fails everywhere downstream of its weakest link.",
-  "CEO's Representative": "Closing the Competency Chain (Ch 4.h): every manager and supervisor leads on the CEO's behalf, making enterprise-first decisions rather than defending department convenience.",
-  "Project Whitespace": "Phase 3 of the First 90 Days (Ch 9): reclaiming 50% of the leadership calendar from habitual busyness to protect deep strategic thinking.",
-  "Mount Neverest": "Institutionalizing recurring, dedicated leadership reflection days (Ch 5 & 10) so the organization never mistakes achievement for arrival.",
-  "The Three Silences": "Silence of the Soul (missing purpose), Silence of the Heart (compliance instead of care), and Silence of the Head (suppressed independent thinking) — Intro & Ch 1."
+  "NFR (No Follow-Up Required)": "The ultimate operational standard (Ch 8): a commitment made is a commitment honoured, so nobody has to chase it. It scales from Leader (NFRL) to Team (NFRT), Department (NFRD), Company (NFRC) and Ecosystem (NFRE), and puts the Chase Machine out of work.",
+  "The Competency Chain": "Seven links, one causal chain (Ch 4): Recruitment → Training → Promotion → Sales → Delivery → Brand → Future. A weak link damages everything downstream of it.",
+  "CEO's Representative": "Closing the Competency Chain (Ch 4.h): every manager and supervisor acts on the CEO's behalf and decides for the whole company, not for one department's convenience.",
+  "Project Whitespace": "Phase 3 of the First 90 Days (Ch 9): taking back 50% of the leadership calendar from habitual busyness and protecting it for deep strategic thinking.",
+  "Mount Neverest": "Recurring, dedicated leadership reflection days (Ch 5 & 10), so that the organization never mistakes achievement for arrival.",
+  "The Three Silences": "Silence of the Soul (missing purpose), Silence of the Heart (compliance instead of care), and Silence of the Head (suppressed independent thinking) — Intro & Ch 1.",
+  "Chase Machine": "The people, meetings and trackers that exist mainly to chase commitments already made (Ch 1).",
+  "Follow-Up Load": "The share of delivery capacity lost to chasing. The lower it is, the more orders you can deliver."
 };
 
 let s = {}, inp = {}, soundOn = true, audioCtx = null, ambGain = null, ambStarted = false, lastMonkText = "";
@@ -436,354 +438,1671 @@ function fireConfetti() {
 
 const WEEKS = [
   {
-    wk: 1, focus: "Week 1 Kickoff", kicker: "Week 1 of 10 • Q1 Kickoff & Rising Demand",
-    title: "Strong Demand, Tight Deadlines",
-    lead: "<p>You are the CEO. We are at the start of Week 1.</p><p>Market demand is healthy. Some internal friction is there as in most companies.</p><p>Your Operations Head reports spending half her week chasing overdue handoffs and wants to hire coordinators immediately.</p><p>Meanwhile, a flagship project kicks off soon without a Lead Engineer, weekly meetings end without named owners, and VPs are watching how you personally model standards.</p><p>Decide how you will set the operating tone from Day 1.</p>",
-    whispers: [
-      { who: "Production Head", txt: "“Give me 2 coordinators for the next 8 weeks so deliveries do not slip while we catch up.”" },
-      { who: "Sales Head", txt: "“Demand is strong—take every order we can get so Q1 starts ahead of target.”" },
-      { who: "Quality Head", txt: "“I am concerned about rushing this Lead Engineer hire—cutting corners on selection rarely ends well.”" }
+    "wk": 1,
+    "focus": "Week 1 Kickoff",
+    "kicker": "Week 1 of 10 • Week 1 Kickoff & Rising Demand",
+    "title": "Strong Demand, Tight Deadlines",
+    "lead": "<p>Monday, Week 1. You are the CEO.</p><p>Demand is healthy. Your company is busy, perhaps too busy. Like many companies, it runs on reminders.</p><p>Your Production Head spends half the week chasing overdue handoffs and wants to hire coordinators now. A flagship project starts soon, and it has no Lead Engineer. Meetings run long, and they end without owners.</p><p>What you decide today becomes the operating tone.</p>",
+    "whispers": [
+      {
+        "who": "Production Head",
+        "txt": "“I lose half my week to chasing. Give me two coordinators and I can get back to running production.”"
+      },
+      {
+        "who": "Sales Head",
+        "txt": "“Demand has not looked this good all year. Book it now. We have always found a way to deliver.”"
+      },
+      {
+        "who": "Quality Head",
+        "txt": "“A wrong Lead Engineer hurts us for months. An empty chair at kickoff hurts us on day one, and the client is watching.”"
+      }
     ],
-    levers: [
-      { id: "orders", type: "slider", label: "1. Weekly Order Intake", desc: "Orders accepted this week.", min: 2, max: 10, val: 7, unit: " Orders" },
-      { id: "coords", type: "opt", label: "2. Follow-Up Support", desc: "Operations asks for coordinators to track overdue handoffs.", opts: [
-        { v: "no", t: "Decline coordinators — implement No Follow Up Required (NFR) Culture", dTax: -7, ok: true, ch: "Ch 1 & 8 (NFR)", recT: "Eliminated Accountability Tax", recI: "Cut Follow-Up (-7%) and established direct ownership." },
-        { v: "one", t: "Approve 1 temporary coordinator for 30 days", dTax: 3, ok: false, ch: "Ch 1 (Chase Machine)", recT: "Hired 1 Temporary Coordinator", recI: "Still signalled that chasing is acceptable (+3% Follow-Up)." },
-        { v: "yes", t: "Approve 2 full-time coordinators for daily tracking", dTax: 10, ok: false, ch: "Ch 1 (Chase Machine)", recT: "Hired 2 Coordinators", recI: "Expanded the Chase Machine (+10% Follow-Up)." }
-      ]},
-      { id: "hire", type: "opt", label: "3. Urgent Engineering Hire", desc: "A key project needs a Lead Engineer before kickoff.", opts: [
-        { v: "fast", t: "Hire the available candidate to start Monday", lagWk: 3, lagQual: -12, lagBrand: -5, chainIdx: 0, ok: false, ch: "Ch 4.a (Recruitment)", recT: "Hired Available Fast (W1)", recI: "Triggered a 2-week delayed quality drop (-12%) in W3." },
-        { v: "contract", t: "Bring in a short-term contractor to bridge the gap", lagWk: 3, lagQual: -4, chainIdx: 0, ok: false, ch: "Ch 4.a (Recruitment)", recT: "Used Short-Term Contractor (W1)", recI: "Created handoff friction in W3 (-4% Quality)." },
-        { v: "rigor", t: "Follow rigorous selection process despite delay", invCost: 2, lagWk: 3, lagQual: 10, chainIdx: 0, ok: true, ch: "Ch 4.a (Recruitment)", recT: "Followed Rigorous Selection Process", recI: "Compounded into +10% delivery quality in W3." }
-      ]},
-      { id: "meet", type: "opt", label: "4. Executive Meeting Design", desc: "Weekly meetings currently run long with no clear owners.", opts: [
-        { v: "vis", t: "Keep full status updates for complete visibility", dWs: -6, ok: false, ch: "Ch 1 (Meetings)" },
-        { v: "short", t: "Shorten status meetings to 45 minutes", dWs: -2, ok: false, ch: "Ch 1 (Meetings)" },
-        { v: "dec", t: "Convert to decision-only meetings with named owners", dWs: 6, dTax: -4, ok: true, ch: "Ch 1 (Decision Meetings)" }
-      ]},
-      { id: "mirror", type: "opt", label: "5. Rolling Out Standards", desc: "How do you introduce higher reliability to your VPs?", opts: [
-        { v: "memo", t: "Issue a formal company-wide policy memo", dBrand: -2, lagWk: 2, lagQual: -2, ok: false, ch: "Ch 8 (CEO Mirror)" },
-        { v: "hr", t: "Ask HR to run a reliability workshop for managers", dBrand: 1, ok: false, ch: "Ch 8 (CEO Mirror)" },
-        { v: "model", t: "Model every commitment personally before asking others", dBrand: 4, ok: true, ch: "Ch 8 (CEO Mirror)" }
-      ]}
+    "levers": [
+      {
+        "id": "orders",
+        "type": "slider",
+        "label": "1. Weekly Order Intake",
+        "desc": "Orders accepted this week.",
+        "min": 2,
+        "max": 10,
+        "val": 7,
+        "unit": " Orders"
+      },
+      {
+        "id": "coords",
+        "type": "opt",
+        "label": "2. Follow-Up Support",
+        "desc": "Operations asks for coordinators to track overdue handoffs.",
+        "opts": [
+          {
+            "v": "no",
+            "t": "No coordinators: each owner must close their own handoffs",
+            "dTax": -7,
+            "ok": true,
+            "ch": "Ch 1 & 8 (NFR)",
+            "recT": "Eliminated Accountability Tax",
+            "recI": "This is the first step to No Follow-Up Required (NFR): owners keep their own promises, and capacity returns to delivery."
+          },
+          {
+            "v": "one",
+            "t": "One coordinator for 30 days while owners reset handoffs",
+            "dTax": 3,
+            "ok": false,
+            "ch": "Ch 1 (Chase Machine)",
+            "recT": "Hired 1 Temporary Coordinator",
+            "recI": "A temporary chaser tells owners that someone else will remember. Follow-up rises."
+          },
+          {
+            "v": "yes",
+            "t": "Two coordinators to track handoffs daily and protect dates",
+            "dTax": 10,
+            "ok": false,
+            "ch": "Ch 1 (Chase Machine)",
+            "recT": "Hired 2 Coordinators",
+            "recI": "Two full-time chasers make late handoffs normal. The Chase Machine grows and eats capacity."
+          }
+        ]
+      },
+      {
+        "id": "hire",
+        "type": "opt",
+        "label": "3. Urgent Engineering Hire",
+        "desc": "A key project needs a Lead Engineer before kickoff.",
+        "opts": [
+          {
+            "v": "fast",
+            "t": "Hire the available candidate now so kickoff starts on time",
+            "lagWk": 3,
+            "lagQual": -12,
+            "lagBrand": -5,
+            "chainIdx": 0,
+            "ok": false,
+            "ch": "Ch 4.a (Recruitment)",
+            "recT": "Hired Available Fast (W1)",
+            "recI": "The chair is filled today. The skill gap surfaces in Week 3 as weaker quality and credibility."
+          },
+          {
+            "v": "contract",
+            "t": "Bring in a short-term contractor to bridge the gap",
+            "lagWk": 3,
+            "lagQual": -4,
+            "chainIdx": 0,
+            "ok": false,
+            "ch": "Ch 4.a (Recruitment)",
+            "recT": "Used Short-Term Contractor (W1)",
+            "recI": "Created handoff friction in W3 (-4% Quality)."
+          },
+          {
+            "v": "rigor",
+            "t": "Follow rigorous selection process despite delay",
+            "invCost": 2,
+            "lagWk": 3,
+            "lagQual": 10,
+            "chainIdx": 0,
+            "ok": true,
+            "ch": "Ch 4.a (Recruitment)",
+            "recT": "Followed Rigorous Selection Process",
+            "recI": "Compounded into +10% delivery quality in W3."
+          }
+        ]
+      },
+      {
+        "id": "meet",
+        "type": "opt",
+        "label": "4. Executive Meeting Design",
+        "desc": "Weekly meetings currently run long with no clear owners.",
+        "opts": [
+          {
+            "v": "vis",
+            "t": "Keep full status updates for complete visibility",
+            "dWs": -6,
+            "ok": false,
+            "ch": "Ch 1 (Meetings)"
+          },
+          {
+            "v": "short",
+            "t": "Cap each status meeting at 45 minutes with a strict agenda",
+            "dWs": -2,
+            "ok": false,
+            "ch": "Ch 1 (Meetings)",
+            "recI": "Shorter status meetings still produce status. Calendars stay crowded."
+          },
+          {
+            "v": "dec",
+            "t": "Replace status updates with meetings held only for decisions",
+            "dWs": 6,
+            "dTax": -4,
+            "ok": true,
+            "ch": "Ch 1 (Decision Meetings)",
+            "recI": "Meetings now end in decisions with owners. Leadership time opens up and fewer things need chasing."
+          }
+        ]
+      },
+      {
+        "id": "mirror",
+        "type": "opt",
+        "label": "5. Rolling Out Standards",
+        "desc": "How do you introduce higher reliability to your VPs?",
+        "opts": [
+          {
+            "v": "memo",
+            "t": "Issue a formal company-wide policy memo",
+            "dBrand": -2,
+            "lagWk": 2,
+            "lagQual": -2,
+            "ok": false,
+            "ch": "Ch 8 (CEO Mirror)"
+          },
+          {
+            "v": "hr",
+            "t": "Ask HR to run a reliability workshop for managers",
+            "dBrand": 1,
+            "ok": false,
+            "ch": "Ch 8 (CEO Mirror)"
+          },
+          {
+            "v": "model",
+            "t": "Model every commitment personally before asking others",
+            "dBrand": 4,
+            "ok": true,
+            "ch": "Ch 8 (CEO Mirror)"
+          }
+        ]
+      }
     ],
-    monkGood: "When the leader models reliability before writing a single memo, the organization learns faster from your conduct than from your commands.",
-    monkBad: "When you hire chasers to guard broken promises and rush entry to please the clock, you do not cure the leak—you build a monument to it."
+    "monkGood": "When a leader keeps a promise before writing a memo, people learn from the conduct, not the command. Which promise of yours is your team watching today?",
+    "monkBad": "When urgency chooses for you, you do not cure the leak; you build a monument to it. Where in your company is someone paid to remind others of their word?"
   },
   {
-    wk: 2, focus: "Purpose & Friction", kicker: "Week 2 of 10 • Growth Friction & Purpose",
-    title: "New Hires, Purpose Gap & A Tempting Bid",
-    lead: "<p>Week 2 brings normal growth friction.</p><p>New hires are joining the floor, and Operations wants them productive quickly rather than spending weeks in formal coaching.</p><p>Your company purpose looks inspiring on the wall, yet two levels down it has evaporated into dry KPI checklists.</p><p>At the same time, Sales brings in a large custom order outside your standard capability—margins are thin, though top-line volume is attractive.</p><p>Make your calls for Week 2.</p>",
-    whispers: [
-      { who: "Sales Head", txt: "“This custom bid keeps our top-line ahead—let us sign it and figure out delivery later.”" },
-      { who: "CFO", txt: "“Full cost accounting shows that low-margin custom order will actually bleed cash and overload the plant.”" },
-      { who: "HR Head", txt: "“1-day orientation gets new hires onto billable work immediately.”" }
+    "wk": 2,
+    "focus": "Purpose & Friction",
+    "kicker": "Week 2 of 10 • Growth Friction & Purpose",
+    "title": "New Hires, Purpose Gap & A Tempting Bid",
+    "lead": "<p>Week 2. Growth is starting to hurt.</p><p>New hires are joining, and Production needs them productive this week, not after weeks of coaching. Your purpose still looks inspiring on the wall. Two levels down, it has become a KPI checklist.</p><p>Sales has brought in your largest custom order of the quarter. It sits outside your standard capability, and the margin is thin. Make your calls.</p>",
+    "whispers": [
+      {
+        "who": "Sales Head",
+        "txt": "“It is the biggest order of the quarter. Sign it. Our people always rise to a challenge.”"
+      },
+      {
+        "who": "CFO",
+        "txt": "“On paper it covers its direct costs and keeps the plant loaded. What it does to our standard orders is not in my spreadsheet.”"
+      },
+      {
+        "who": "Production Head",
+        "txt": "“We are short-handed today. Give new hires one day of orientation and they start earning tomorrow. They learn fastest on the job.”"
+      }
     ],
-    levers: [
-      { id: "orders", type: "slider", label: "1. Weekly Order Intake", desc: "Orders accepted this week.", min: 3, max: 10, val: 6, unit: " Orders" },
-      { id: "train", type: "opt", label: "2. New-Hire Onboarding", desc: "How are new hires integrated into the team?", opts: [
-        { v: "short", t: "1-day orientation and learn on the job", dQual: -6, lagWk: 4, lagQual: -6, lagBrand: -2, chainIdx: 1, ok: false, ch: "Ch 4.b (Training)", recT: "1-Day Orientation Only", recI: "New hires copied shortcuts (-6% now, -6% in W4)." },
-        { v: "buddy", t: "Pair with a senior colleague for 3 days", dQual: -1, lagWk: 4, lagQual: -2, chainIdx: 1, ok: false, ch: "Ch 4.b (Training)" },
-        { v: "rigor", t: "Structured multi-week training and onboarding", invCost: 2.5, dQual: 7, lagWk: 4, lagQual: 5, chainIdx: 1, ok: true, ch: "Ch 4.b (Training)", recT: "Structured Onboarding Coaching", recI: "Lifted capability (+7% now, +5% in W4)." }
-      ]},
-      { id: "bid", type: "opt", label: "3. Low-Margin Custom Bid", desc: "A large order outside your standard capability.", opts: [
-        { v: "sign", t: "Accept the order to boost top-line revenue", dBrand: -8, lagWk: 4, lagBrand: -6, lagTax: 5, chainIdx: 3, ok: false, ch: "Ch 4.d (Sales)", recT: "Signed Wrong-Fit Custom Bid", recI: "Strained delivery (-8% Brand now, -6% in W4)." },
-        { v: "half", t: "Take a smaller trial batch to test the client", dBrand: -3, dTax: 3, chainIdx: 3, ok: false, ch: "Ch 4.d (Sales)" },
-        { v: "pass", t: "Decline cleanly and focus on right-fit accounts", dBrand: 2, chainIdx: 3, ok: true, ch: "Ch 4.d (Sales)", recT: "Declined Wrong-Fit Bid", recI: "Protected margins and lifted Brand Credibility (+2%)." }
-      ]},
-      { id: "purpGap", type: "opt", label: "4. The Purpose Transmission Gap", desc: "Purpose is evaporating into dry KPIs on the floor.", opts: [
-        { v: "kpi", t: "Keep focus strictly on quarterly KPI targets", dBrand: -3, ok: false, ch: "Ch 2 (Purpose)" },
-        { v: "poster", t: "Refresh office posters and quarterly newsletters", dBrand: -1, ok: false, ch: "Ch 2 (Purpose)" },
-        { v: "trans", t: "Have managers translate the 'Why' into daily work", dBrand: 2, dQual: 3, ok: true, ch: "Ch 2 (Purpose)" }
-      ]},
-      { id: "dash", type: "opt", label: "5. Performance Reporting", desc: "Every VP wants their own custom KPI dashboard.", opts: [
-        { v: "many", t: "Build a separate dashboard for each department", dTax: 5, ok: false, ch: "Ch 6 (Silos)" },
-        { v: "both", t: "Allow local dashboards plus a weekly summary", dTax: 2, ok: false, ch: "Ch 6 (Silos)" },
-        { v: "one", t: "Maintain one shared company-wide truth board", dTax: -4, ok: true, ch: "Ch 6 (Alignment)" }
-      ]}
+    "levers": [
+      {
+        "id": "orders",
+        "type": "slider",
+        "label": "1. Weekly Order Intake",
+        "desc": "Orders accepted this week.",
+        "min": 3,
+        "max": 10,
+        "val": 6,
+        "unit": " Orders"
+      },
+      {
+        "id": "train",
+        "type": "opt",
+        "label": "2. New-Hire Onboarding",
+        "desc": "How are new hires integrated into the team?",
+        "opts": [
+          {
+            "v": "short",
+            "t": "1-day orientation and learn on the job",
+            "dQual": -6,
+            "lagWk": 4,
+            "lagQual": -6,
+            "lagBrand": -2,
+            "chainIdx": 1,
+            "ok": false,
+            "ch": "Ch 4.b (Training)",
+            "recT": "1-Day Orientation Only",
+            "recI": "New hires copied shortcuts (-6% now, -6% in W4)."
+          },
+          {
+            "v": "buddy",
+            "t": "Pair with a senior colleague for 3 days",
+            "dQual": -1,
+            "lagWk": 4,
+            "lagQual": -2,
+            "chainIdx": 1,
+            "ok": false,
+            "ch": "Ch 4.b (Training)"
+          },
+          {
+            "v": "rigor",
+            "t": "Structured multi-week training and onboarding",
+            "invCost": 2.5,
+            "dQual": 7,
+            "lagWk": 4,
+            "lagQual": 5,
+            "chainIdx": 1,
+            "ok": true,
+            "ch": "Ch 4.b (Training)",
+            "recT": "Structured Onboarding Coaching",
+            "recI": "Lifted capability (+7% now, +5% in W4)."
+          }
+        ]
+      },
+      {
+        "id": "bid",
+        "type": "opt",
+        "label": "3. Low-Margin Custom Bid",
+        "desc": "A large order outside your standard capability.",
+        "opts": [
+          {
+            "v": "sign",
+            "t": "Accept the order to boost top-line revenue",
+            "dBrand": -8,
+            "lagWk": 4,
+            "lagBrand": -6,
+            "lagTax": 5,
+            "chainIdx": 3,
+            "ok": false,
+            "ch": "Ch 4.d (Sales)",
+            "recT": "Signed Wrong-Fit Custom Bid",
+            "recI": "Strained delivery (-8% Brand now, -6% in W4)."
+          },
+          {
+            "v": "half",
+            "t": "Take a smaller trial batch to test the client",
+            "dBrand": -3,
+            "dTax": 3,
+            "chainIdx": 3,
+            "ok": false,
+            "ch": "Ch 4.d (Sales)"
+          },
+          {
+            "v": "pass",
+            "t": "Decline cleanly and focus on right-fit accounts",
+            "dBrand": 2,
+            "chainIdx": 3,
+            "ok": true,
+            "ch": "Ch 4.d (Sales)",
+            "recT": "Declined Wrong-Fit Bid",
+            "recI": "Protected margins and lifted Brand Credibility (+2%)."
+          }
+        ]
+      },
+      {
+        "id": "purpGap",
+        "type": "opt",
+        "label": "4. The Purpose Transmission Gap",
+        "desc": "Purpose is evaporating into dry KPIs on the floor.",
+        "opts": [
+          {
+            "v": "kpi",
+            "t": "Keep focus strictly on quarterly KPI targets",
+            "dBrand": -3,
+            "ok": false,
+            "ch": "Ch 2 (Purpose)"
+          },
+          {
+            "v": "poster",
+            "t": "Refresh office posters and quarterly newsletters",
+            "dBrand": -1,
+            "ok": false,
+            "ch": "Ch 2 (Purpose)"
+          },
+          {
+            "v": "trans",
+            "t": "Have managers translate the 'Why' into daily work",
+            "dBrand": 2,
+            "dQual": 3,
+            "ok": true,
+            "ch": "Ch 2 (Purpose)"
+          }
+        ]
+      },
+      {
+        "id": "dash",
+        "type": "opt",
+        "label": "5. Performance Reporting",
+        "desc": "Every VP wants their own custom KPI dashboard.",
+        "opts": [
+          {
+            "v": "many",
+            "t": "Build a separate dashboard for each department",
+            "dTax": 5,
+            "ok": false,
+            "ch": "Ch 6 (Silos)"
+          },
+          {
+            "v": "both",
+            "t": "Allow local dashboards plus a weekly summary",
+            "dTax": 2,
+            "ok": false,
+            "ch": "Ch 6 (Silos)"
+          },
+          {
+            "v": "one",
+            "t": "Run on one shared scoreboard and retire department versions",
+            "dTax": -4,
+            "ok": true,
+            "ch": "Ch 6 (Alignment)",
+            "recI": "One scoreboard ends the argument over whose numbers are right. Follow-up falls."
+          }
+        ]
+      }
     ],
-    monkGood: "Not every order is business; some are merely noise wearing the mask of revenue. When managers translate purpose daily, work becomes a temple rather than a brickyard.",
-    monkBad: "A river that flows into every ditch loses the force to reach the ocean. When purpose evaporates into dry checklists, effort rises while meaning fades."
+    "monkGood": "Not every order is business; some are noise wearing the mask of revenue. When managers carry purpose into daily work, a brickyard becomes a temple. What did you last say no to?",
+    "monkBad": "A river that flows into every ditch loses the force to reach the ocean. Can your newest colleague say why today's work matters?"
   },
   {
-    wk: 3, focus: "Strategy & Promo", kicker: "Week 3 of 10 • Strategy & Portfolio Focus",
-    title: "Strategic Choices & A Key Promotion",
-    lead: "<p>You are now in the early phase of the 10-week cycle.</p><p>Your teams are currently supporting five business lines and pursuing multiple customer segments at once.</p><p>A senior Plant Manager role has opened up, and your strongest technical engineer expects the promotion based on tenure.</p><p>Meanwhile, marketing is asking for 20% of leadership bandwidth for a visible brand refresh.</p>",
-    whispers: [
-      { who: "Marketing Head", txt: "“A fresh logo and deck will impress clients right now—give us 20% of team bandwidth.”" },
-      { who: "Production Head", txt: "“Promote our senior engineer; he knows the machines better than anyone.”" },
-      { who: "HR Head", txt: "“Domain mastery is not people leadership—let us promote strictly on leadership readiness.”" }
+    "wk": 3,
+    "focus": "Strategy & Promo",
+    "kicker": "Week 3 of 10 • Strategy & Portfolio Focus",
+    "title": "Strategic Choices & A Key Promotion",
+    "lead": "<p>Your teams serve five business lines and chase several customer segments at once.</p><p>The Plant Manager role is open, and your strongest engineer expects it after years of service. Marketing wants 20% of leadership bandwidth for a brand refresh.</p><p>Every demand has a sponsor. Your leaders have only so many hours.</p>",
+    "whispers": [
+      {
+        "who": "Marketing Head",
+        "txt": "“Prospects judge us before they meet us. Give us a fifth of leadership time and we will look like the company we are becoming.”"
+      },
+      {
+        "who": "Production Head",
+        "txt": "“Promote our senior engineer. Nobody knows the machines better, and we may lose that knowledge if the job goes to someone else.”"
+      },
+      {
+        "who": "HR Head",
+        "txt": "“We have people who know the machines and people who can run a shift. Whoever we choose, someone good will feel overlooked.”"
+      }
     ],
-    levers: [
-      { id: "orders", type: "slider", label: "1. Weekly Order Intake", desc: "Orders accepted this week.", min: 3, max: 10, val: 6, unit: " Orders" },
-      { id: "lines", type: "opt", label: "2. Portfolio Focus", desc: "How many business lines will your team support?", opts: [
-        { v: "all", t: "Keep all 5 lines active to protect revenue", dTax: 6, ok: false, ch: "Ch 3 (Strategy)", recT: "Kept All 5 Business Lines", recI: "Diluted focus (+6% Follow-Up drag)." },
-        { v: "cut1", t: "Pause 1 minor line while keeping 4 running", dWs: 3, dTax: -1, ok: false, ch: "Ch 3 (Strategy)" },
-        { v: "focus", t: "Exit 2 low-margin lines and double down on core", dWs: 10, dTax: -6, ok: true, ch: "Ch 3 (Saying NO)", recT: "Exercised Discipline of Saying 'NO'", recI: "Freed Whitespace (+10%) and cut Follow-Up (-6%)." }
-      ]},
-      { id: "promo", type: "opt", label: "3. Plant Manager Promotion", desc: "How do you select the new Plant Manager?", opts: [
-        { v: "tenure", t: "Promote top technical performer based on tenure", dTax: 5, dQual: -4, lagWk: 5, lagQual: -5, chainIdx: 2, ok: false, ch: "Ch 4.c (Promotion)", recT: "Promoted on Technical Skill Alone", recI: "Triggered Peter Principle bottlenecks in W3 & W5." },
-        { v: "acting", t: "Make them Acting Manager for 60 days to see", dTax: 2, lagWk: 5, lagQual: -2, chainIdx: 2, ok: false, ch: "Ch 4.c (Promotion)" },
-        { v: "ready", t: "Promote strictly on demonstrated leadership readiness", dTax: -5, dQual: 4, lagWk: 5, lagQual: 5, chainIdx: 2, ok: true, ch: "Ch 4.c (Promotion)", recT: "Promoted on Leadership Readiness", recI: "Strengthened plant leadership in W3 & W5." }
-      ]},
-      { id: "strat", type: "opt", label: "4. Market Positioning", desc: "Sales wants to chase 4 unrelated customer segments.", opts: [
-        { v: "wide", t: "Serve every segment that is willing to pay", dTax: 4, ok: false, ch: "Ch 3 (Strategy)" },
-        { v: "three", t: "Keep 3 broad segments to hedge market risk", dTax: 1, ok: false, ch: "Ch 3 (Strategy)" },
-        { v: "choice", t: "Commit to a clear 'Where to Play & How to Win'", dTax: -4, dBrand: 5, ok: true, ch: "Ch 3 (Strategy)" }
-      ]},
-      { id: "filter", type: "opt", label: "5. Brand Refresh Request", desc: "Marketing requests 20% bandwidth for a visual refresh.", opts: [
-        { v: "run", t: "Approve now for immediate market visibility", dWs: -5, ok: false, ch: "Ch 2 (Purpose Filter)" },
-        { v: "ext", t: "Outsource to an agency with weekly CEO reviews", dWs: -2, ok: false, ch: "Ch 2 (Purpose Filter)" },
-        { v: "defer", t: "Defer until core delivery and strategy are rock-solid", dWs: 5, ok: true, ch: "Ch 2 (Purpose Filter)" }
-      ]}
+    "levers": [
+      {
+        "id": "orders",
+        "type": "slider",
+        "label": "1. Weekly Order Intake",
+        "desc": "Orders accepted this week.",
+        "min": 3,
+        "max": 10,
+        "val": 6,
+        "unit": " Orders"
+      },
+      {
+        "id": "lines",
+        "type": "opt",
+        "label": "2. Portfolio Focus",
+        "desc": "How many business lines will your team support?",
+        "opts": [
+          {
+            "v": "all",
+            "t": "Keep all 5 lines active to protect revenue",
+            "dTax": 6,
+            "ok": false,
+            "ch": "Ch 3 (Strategy)",
+            "recT": "Kept All 5 Business Lines",
+            "recI": "Diluted focus (+6% Follow-Up drag)."
+          },
+          {
+            "v": "cut1",
+            "t": "Pause 1 minor line while keeping 4 running",
+            "dWs": 3,
+            "dTax": -1,
+            "ok": false,
+            "ch": "Ch 3 (Strategy)"
+          },
+          {
+            "v": "focus",
+            "t": "Exit 2 low-margin lines and double down on core",
+            "dWs": 10,
+            "dTax": -6,
+            "ok": true,
+            "ch": "Ch 3 (Saying NO)",
+            "recT": "Exercised Discipline of Saying 'NO'",
+            "recI": "Freed Whitespace (+10%) and cut Follow-Up (-6%)."
+          }
+        ]
+      },
+      {
+        "id": "promo",
+        "type": "opt",
+        "label": "3. Plant Manager Promotion",
+        "desc": "How do you select the new Plant Manager?",
+        "opts": [
+          {
+            "v": "tenure",
+            "t": "Promote top technical performer based on tenure",
+            "dTax": 5,
+            "dQual": -4,
+            "lagWk": 5,
+            "lagQual": -5,
+            "chainIdx": 2,
+            "ok": false,
+            "ch": "Ch 4.c (Promotion)",
+            "recT": "Promoted on Technical Skill Alone",
+            "recI": "Triggered Peter Principle bottlenecks in W3 & W5."
+          },
+          {
+            "v": "acting",
+            "t": "Make them Acting Manager for 60 days to see",
+            "dTax": 2,
+            "lagWk": 5,
+            "lagQual": -2,
+            "chainIdx": 2,
+            "ok": false,
+            "ch": "Ch 4.c (Promotion)"
+          },
+          {
+            "v": "ready",
+            "t": "Promote strictly on demonstrated leadership readiness",
+            "dTax": -5,
+            "dQual": 4,
+            "lagWk": 5,
+            "lagQual": 5,
+            "chainIdx": 2,
+            "ok": true,
+            "ch": "Ch 4.c (Promotion)",
+            "recT": "Promoted on Leadership Readiness",
+            "recI": "Strengthened plant leadership in W3 & W5."
+          }
+        ]
+      },
+      {
+        "id": "strat",
+        "type": "opt",
+        "label": "4. Market Positioning",
+        "desc": "Sales wants to chase 4 unrelated customer segments.",
+        "opts": [
+          {
+            "v": "wide",
+            "t": "Serve every segment that is willing to pay",
+            "dTax": 4,
+            "ok": false,
+            "ch": "Ch 3 (Strategy)"
+          },
+          {
+            "v": "three",
+            "t": "Keep 3 broad segments to hedge market risk",
+            "dTax": 1,
+            "ok": false,
+            "ch": "Ch 3 (Strategy)"
+          },
+          {
+            "v": "choice",
+            "t": "Commit to a clear 'Where to Play & How to Win'",
+            "dTax": -4,
+            "dBrand": 5,
+            "ok": true,
+            "ch": "Ch 3 (Strategy)"
+          }
+        ]
+      },
+      {
+        "id": "filter",
+        "type": "opt",
+        "label": "5. Brand Refresh Request",
+        "desc": "Marketing requests 20% bandwidth for a visual refresh.",
+        "opts": [
+          {
+            "v": "run",
+            "t": "Approve now for immediate market visibility",
+            "dWs": -5,
+            "ok": false,
+            "ch": "Ch 2 (Purpose Filter)"
+          },
+          {
+            "v": "ext",
+            "t": "Outsource to an agency with weekly CEO reviews",
+            "dWs": -2,
+            "ok": false,
+            "ch": "Ch 2 (Purpose Filter)"
+          },
+          {
+            "v": "defer",
+            "t": "Defer until core delivery and strategy are rock-solid",
+            "dWs": 5,
+            "ok": true,
+            "ch": "Ch 2 (Purpose Filter)"
+          }
+        ]
+      }
     ],
-    monkGood: "Strategy is not what you say yes to—it is what you have the courage to refuse. Pruning distractions lets your core strengths compound.",
-    monkBad: "You tried to carry five stones in two hands and elevated a craftsman without teaching him to guide others. What feels generous today becomes weight tomorrow."
+    "monkGood": "Strategy is not what you say yes to; it is what you have the courage to refuse. What do you still carry only because you once chose it?",
+    "monkBad": "Two hands cannot carry every stone. What feels generous today becomes weight tomorrow. Which one will you set down?"
   },
   {
-    wk: 4, focus: "Ownership & Chain", kicker: "Week 4 of 10 • First Client Escalation",
-    title: "Defects, Silos & Culture Before Structure",
-    lead: "<p>A key client has escalated a quality defect on a recent shipment.</p><p>In your office, Sales points to rigid plant schedules, while Operations points to tight delivery promises.</p><p>A consultant suggests immediately redrawing the org chart to fix the friction, even though departmental trust and ownership are still low.</p><p>Decide how you will handle the escalation and your team.</p>",
-    whispers: [
-      { who: "Sales Head", txt: "“Patch this shipment fast so the client calms down by Friday.”" },
-      { who: "Quality Head", txt: "“Patching hides the defect. If we stop and fix the root cause now, our rework cost drops to zero.”" },
-      { who: "Production Head", txt: "“Redraw the org chart and tell Sales to stop promising impossible dates.”" }
+    "wk": 4,
+    "focus": "Ownership & Chain",
+    "kicker": "Week 4 of 10 • First Client Escalation",
+    "title": "Defects, Silos & Culture Before Structure",
+    "lead": "<p>A key client has escalated a defect in a recent shipment.</p><p>In your office, Sales blames rigid plant schedules and Production blames impossible delivery promises. A consultant recommends redrawing the org chart now.</p><p>The client expects your answer today.</p>",
+    "whispers": [
+      {
+        "who": "Sales Head",
+        "txt": "“Replace the shipment by Friday and the client calms down. We can hold the post-mortem when the account is safe.”"
+      },
+      {
+        "who": "Quality Head",
+        "txt": "“Tracing this to its source costs production time. Replacing the goods is quicker. Either way, my team has to sign off what ships next.”"
+      },
+      {
+        "who": "Production Head",
+        "txt": "“Put Sales and Production under one head and the finger-pointing stops. We have talked about this long enough.”"
+      }
     ],
-    levers: [
-      { id: "orders", type: "slider", label: "1. Weekly Order Intake", desc: "Orders accepted this week.", min: 3, max: 10, val: 6, unit: " Orders" },
-      { id: "rework", type: "opt", label: "2. Handling the Defect", desc: "How should Operations respond to the client issue?", opts: [
-        { v: "patch", t: "Quick-patch and expedite replacement immediately", dQual: -5, dBrand: -5, chainIdx: 4, ok: false, ch: "Ch 4.e (Delivery)", recT: "Quick-Patched Delivery Defects", recI: "Left root causes broken (-5% Quality, -5% Brand)." },
-        { v: "inspect", t: "Add an extra final inspection layer for now", dTax: 4, dQual: 1, chainIdx: 4, ok: false, ch: "Ch 4.e (Delivery)" },
-        { v: "root", t: "Stop and eliminate the root process cause", invCost: 2.5, dQual: 7, dBrand: 5, chainIdx: 4, ok: true, ch: "Ch 4.e (Delivery)", recT: "Fixed Root Process Causes", recI: "Lifted Quality (+7%) and Brand (+5%)." }
-      ]},
-      { id: "role", type: "opt", label: "3. Sales vs. Operations Clash", desc: "How do you resolve the blame game in your office?", opts: [
-        { v: "arb", t: "Step in and arbitrate the dispute yourself", dTax: 6, ok: false, ch: "Ch 6 (Silos)", recT: "Arbitrated Silo Disputes Yourself", recI: "Kept escalations flowing to your desk (+6% Follow-Up)." },
-        { v: "comm", t: "Form a weekly joint Sales–Ops committee", dTax: 3, dWs: -3, ok: false, ch: "Ch 6 (Silos)" },
-        { v: "rep", t: "Develop everyone to think as a company and not as a department", dTax: -8, ok: true, ch: "Ch 4.h (CEO's Rep)", recT: "Aligned Managers as CEO's Representatives", recI: "Closed the Competency Chain (-8% Follow-Up)." }
-      ]},
-      { id: "cult", type: "opt", label: "4. Org Chart Restructuring", desc: "Consultant recommends redrawing reporting lines now.", opts: [
-        { v: "reorg", t: "Restructure reporting lines immediately", dTax: 4, ok: false, ch: "Ch 6 (Culture First)" },
-        { v: "pilot", t: "Restructure Operations only as a pilot", dTax: 2, ok: false, ch: "Ch 6 (Culture First)" },
-        { v: "cult", t: "Build cultural ownership and trust before restructuring", dQual: 5, dTax: -4, ok: true, ch: "Ch 6 (Culture First)" }
-      ]},
-      { id: "promise", type: "opt", label: "5. Client Replacement Date", desc: "What delivery date do you commit to the client?", opts: [
-        { v: "fast", t: "Promise an aggressive date and renegotiate if needed", dBrand: -6, chainIdx: 5, ok: false, ch: "Ch 4.f (Brand)" },
-        { v: "vague", t: "Give a tentative window subject to plant load", dBrand: -2, chainIdx: 5, ok: false, ch: "Ch 4.f (Brand)" },
-        { v: "honest", t: "Commit to a realistic date and honour it 100%", dBrand: 6, chainIdx: 5, ok: true, ch: "Ch 4.f (Brand)" }
-      ]}
+    "levers": [
+      {
+        "id": "orders",
+        "type": "slider",
+        "label": "1. Weekly Order Intake",
+        "desc": "Orders accepted this week.",
+        "min": 3,
+        "max": 10,
+        "val": 6,
+        "unit": " Orders"
+      },
+      {
+        "id": "rework",
+        "type": "opt",
+        "label": "2. Handling the Defect",
+        "desc": "How should Operations respond to the client issue?",
+        "opts": [
+          {
+            "v": "patch",
+            "t": "Quick-patch and expedite replacement immediately",
+            "dQual": -5,
+            "dBrand": -5,
+            "chainIdx": 4,
+            "ok": false,
+            "ch": "Ch 4.e (Delivery)",
+            "recT": "Quick-Patched Delivery Defects",
+            "recI": "Left root causes broken (-5% Quality, -5% Brand)."
+          },
+          {
+            "v": "inspect",
+            "t": "Add an extra final inspection layer for now",
+            "dTax": 4,
+            "dQual": 1,
+            "chainIdx": 4,
+            "ok": false,
+            "ch": "Ch 4.e (Delivery)"
+          },
+          {
+            "v": "root",
+            "t": "Stop and eliminate the root process cause",
+            "invCost": 2.5,
+            "dQual": 7,
+            "dBrand": 5,
+            "chainIdx": 4,
+            "ok": true,
+            "ch": "Ch 4.e (Delivery)",
+            "recT": "Fixed Root Process Causes",
+            "recI": "Lifted Quality (+7%) and Brand (+5%)."
+          }
+        ]
+      },
+      {
+        "id": "role",
+        "type": "opt",
+        "label": "3. Sales vs. Operations Clash",
+        "desc": "How do you resolve the blame game in your office?",
+        "opts": [
+          {
+            "v": "arb",
+            "t": "Step in and arbitrate the dispute yourself",
+            "dTax": 6,
+            "ok": false,
+            "ch": "Ch 6 (Silos)",
+            "recT": "Arbitrated Silo Disputes Yourself",
+            "recI": "Kept escalations flowing to your desk (+6% Follow-Up)."
+          },
+          {
+            "v": "comm",
+            "t": "Form a weekly joint Sales–Ops committee",
+            "dTax": 3,
+            "dWs": -3,
+            "ok": false,
+            "ch": "Ch 6 (Silos)"
+          },
+          {
+            "v": "rep",
+            "t": "Develop everyone to think as a company and not as a department",
+            "dTax": -8,
+            "ok": true,
+            "ch": "Ch 4.h (CEO's Rep)",
+            "recT": "Aligned Managers as CEO's Representatives",
+            "recI": "Closed the Competency Chain (-8% Follow-Up)."
+          }
+        ]
+      },
+      {
+        "id": "cult",
+        "type": "opt",
+        "label": "4. Org Chart Restructuring",
+        "desc": "Consultant recommends redrawing reporting lines now.",
+        "opts": [
+          {
+            "v": "reorg",
+            "t": "Restructure reporting lines immediately",
+            "dTax": 4,
+            "ok": false,
+            "ch": "Ch 6 (Culture First)"
+          },
+          {
+            "v": "pilot",
+            "t": "Restructure Operations only as a pilot",
+            "dTax": 2,
+            "ok": false,
+            "ch": "Ch 6 (Culture First)"
+          },
+          {
+            "v": "cult",
+            "t": "Build cultural ownership and trust before restructuring",
+            "dQual": 5,
+            "dTax": -4,
+            "ok": true,
+            "ch": "Ch 6 (Culture First)"
+          }
+        ]
+      },
+      {
+        "id": "promise",
+        "type": "opt",
+        "label": "5. Client Replacement Date",
+        "desc": "What delivery date do you commit to the client?",
+        "opts": [
+          {
+            "v": "fast",
+            "t": "Promise an aggressive date and renegotiate if needed",
+            "dBrand": -6,
+            "chainIdx": 5,
+            "ok": false,
+            "ch": "Ch 4.f (Brand)"
+          },
+          {
+            "v": "vague",
+            "t": "Give a tentative window subject to plant load",
+            "dBrand": -2,
+            "chainIdx": 5,
+            "ok": false,
+            "ch": "Ch 4.f (Brand)"
+          },
+          {
+            "v": "honest",
+            "t": "Commit to a realistic date and honour it 100%",
+            "dBrand": 6,
+            "chainIdx": 5,
+            "ok": true,
+            "ch": "Ch 4.f (Brand)"
+          }
+        ]
+      }
     ],
-    monkGood: "Structure without ownership is merely rearranging furniture in a leaking house. When managers walk as the CEO's representatives, silos dissolve from within.",
-    monkBad: "When leaders defend their own rooms while the house leaks, the client must manage you. Restructuring without trust only creates faster blame."
+    "monkGood": "Structure without ownership is furniture rearranged in a leaking house. When managers walk as the CEO's representatives, silos dissolve from within. Who in your company answers for the whole?",
+    "monkBad": "While each leader guards a room, the house leaks and the client must manage you. When did you last remove a cause instead of calming a complaint?"
   },
   {
-    wk: 5, focus: "Whitespace & Listening", kicker: "Week 5 of 10 • Reflection & The Three Silences",
-    title: "Packed Calendars, Red Tape & Deep Listening",
-    lead: "<p>Your calendar is running at 65 hours a week with recurring internal reviews and approvals.</p><p>Even routine operational purchases currently require six signatures for control.</p><p>In meetings, leaders listen only to confirm what they already believe, and a mid-level manager quietly admits that teams have stopped bringing forward new ideas.</p><p>Decide how you will reclaim space and break the silence this week.</p>",
-    whispers: [
-      { who: "CFO", txt: "“Six signatures protect us from leakages—do not touch financial controls.”" },
-      { who: "R&D Head", txt: "“If we reclaim 50% of our calendar and listen deeply to front-line teams, we will unlock real breakthroughs.”" },
-      { who: "HR Head", txt: "“A lively townhall speech and suggestion box will lift morale quickly.”" }
+    "wk": 5,
+    "focus": "Whitespace & Listening",
+    "kicker": "Week 5 of 10 • Reflection & The Three Silences",
+    "title": "Packed Calendars, Red Tape & Deep Listening",
+    "lead": "<p>You are working 65 hours a week, much of it in recurring reviews and approvals. A routine purchase needs six signatures.</p><p>In meetings, leaders listen mainly to confirm what they already believe. A middle manager tells you quietly that people have stopped bringing ideas.</p><p>What will you give up to hear them?</p>",
+    "whispers": [
+      {
+        "who": "CFO",
+        "txt": "“Those six signatures have caught expensive mistakes. Remove them and tell me who answers when money leaks.”"
+      },
+      {
+        "who": "R&D Head",
+        "txt": "“The ideas are there; people have stopped offering them. Hearing them takes the one thing you say you do not have: time.”"
+      },
+      {
+        "who": "HR Head",
+        "txt": "“People want to hear from you. A strong townhall and an anonymous channel can be running by Friday at very little cost.”"
+      }
     ],
-    levers: [
-      { id: "orders", type: "slider", label: "1. Weekly Order Intake", desc: "Orders accepted this week.", min: 3, max: 10, val: 6, unit: " Orders" },
-      { id: "calCut", type: "opt", label: "2. Executive Calendar", desc: "Recurring internal meetings fill 65 hours/week.", opts: [
-        { v: "keep", t: "Keep calendar intact to stay visible to teams", dWs: -6, lagWk: 8, lagBrand: -8, ok: false, ch: "Ch 9 (Phase 3)", recT: "Kept Packed Calendar", recI: "Missed early market shift in W8 (-8% Brand)." },
-        { v: "cut20", t: "Trim 20% of low-priority meetings", dWs: 5, ok: false, ch: "Ch 9 (Phase 3)" },
-        { v: "cut50", t: "Reclaim 50% of calendar for deep strategic thinking", dWs: 20, lagWk: 8, lagBrand: 6, ok: true, ch: "Ch 9 (Project Whitespace)", recT: "Executed Project Whitespace (-50%)", recI: "Reclaimed +20% Whitespace and spotted W8 rival early." }
-      ]},
-      { id: "listen", type: "opt", label: "3. Leadership Style", desc: "How do you conduct your next leadership dialogue?", opts: [
-        { v: "down", t: "Share your views and issue clear directives", dQual: -4, ok: false, ch: "Ch 5 (Listening)" },
-        { v: "qa", t: "Present your plan and take 10 minutes of Q&A", dQual: -1, ok: false, ch: "Ch 5 (Listening)" },
-        { v: "gen", t: "Practice empathic and generative listening", dQual: 7, dBrand: 4, ok: true, ch: "Ch 5 (4 Levels of Listening)" }
-      ]},
-      { id: "silences", type: "opt", label: "4. Quiet Middle Managers", desc: "Teams are polite in meetings but withholding ideas.", opts: [
-        { v: "top", t: "Host a motivational all-hands townhall", dQual: -4, ok: false, ch: "Intro (3 Silences)" },
-        { v: "box", t: "Launch an anonymous online suggestion box", dQual: -1, ok: false, ch: "Intro (3 Silences)" },
-        { v: "sense", t: "Run a sensing journey and sponsor team prototypes", dQual: 6, ok: true, ch: "Ch 9 (Sensing Journey)" }
-      ]},
-      { id: "rules", type: "opt", label: "5. Six-Signature Approvals", desc: "Legacy internal approval chains slow execution.", opts: [
-        { v: "keep", t: "Keep all 6 signatures for financial safety", dTax: 5, ok: false, ch: "Intro (Extractive)" },
-        { v: "three", t: "Reduce from 6 signatures down to 3", dTax: -1, ok: false, ch: "Intro (Extractive)" },
-        { v: "retire", t: "Retire legacy approvals and empower front-line owners", dTax: -6, ok: true, ch: "Intro (Source vs Resource)" }
-      ]}
+    "levers": [
+      {
+        "id": "orders",
+        "type": "slider",
+        "label": "1. Weekly Order Intake",
+        "desc": "Orders accepted this week.",
+        "min": 3,
+        "max": 10,
+        "val": 6,
+        "unit": " Orders"
+      },
+      {
+        "id": "calCut",
+        "type": "opt",
+        "label": "2. Executive Calendar",
+        "desc": "Recurring internal meetings fill 65 hours/week.",
+        "opts": [
+          {
+            "v": "keep",
+            "t": "Keep calendar intact to stay visible to teams",
+            "dWs": -6,
+            "lagWk": 8,
+            "lagBrand": -8,
+            "ok": false,
+            "ch": "Ch 9 (Phase 3)",
+            "recT": "Kept Packed Calendar",
+            "recI": "Missed early market shift in W8 (-8% Brand)."
+          },
+          {
+            "v": "cut20",
+            "t": "Trim 20% of low-priority meetings",
+            "dWs": 5,
+            "ok": false,
+            "ch": "Ch 9 (Phase 3)"
+          },
+          {
+            "v": "cut50",
+            "t": "Reclaim 50% of calendar for deep strategic thinking",
+            "dWs": 20,
+            "lagWk": 8,
+            "lagBrand": 6,
+            "ok": true,
+            "ch": "Ch 9 (Project Whitespace)",
+            "recT": "Executed Project Whitespace (-50%)",
+            "recI": "Reclaimed +20% Whitespace and spotted W8 rival early."
+          }
+        ]
+      },
+      {
+        "id": "listen",
+        "type": "opt",
+        "label": "3. Leadership Style",
+        "desc": "How do you conduct your next leadership dialogue?",
+        "opts": [
+          {
+            "v": "down",
+            "t": "Share your views and issue clear directives",
+            "dQual": -4,
+            "ok": false,
+            "ch": "Ch 5 (Listening)"
+          },
+          {
+            "v": "qa",
+            "t": "Present your plan and take 10 minutes of Q&A",
+            "dQual": -1,
+            "ok": false,
+            "ch": "Ch 5 (Listening)"
+          },
+          {
+            "v": "gen",
+            "t": "Practice empathic and generative listening",
+            "dQual": 7,
+            "dBrand": 4,
+            "ok": true,
+            "ch": "Ch 5 (4 Levels of Listening)"
+          }
+        ]
+      },
+      {
+        "id": "silences",
+        "type": "opt",
+        "label": "4. Quiet Middle Managers",
+        "desc": "Teams are polite in meetings but withholding ideas.",
+        "opts": [
+          {
+            "v": "top",
+            "t": "Host a motivational all-hands townhall",
+            "dQual": -4,
+            "ok": false,
+            "ch": "Intro (3 Silences)"
+          },
+          {
+            "v": "box",
+            "t": "Launch an anonymous online suggestion box",
+            "dQual": -1,
+            "ok": false,
+            "ch": "Intro (3 Silences)"
+          },
+          {
+            "v": "sense",
+            "t": "Run a sensing journey and sponsor team prototypes",
+            "dQual": 6,
+            "ok": true,
+            "ch": "Ch 9 (Sensing Journey)"
+          }
+        ]
+      },
+      {
+        "id": "rules",
+        "type": "opt",
+        "label": "5. Six-Signature Approvals",
+        "desc": "Legacy internal approval chains slow execution.",
+        "opts": [
+          {
+            "v": "keep",
+            "t": "Keep all 6 signatures for financial safety",
+            "dTax": 5,
+            "ok": false,
+            "ch": "Intro (Extractive)"
+          },
+          {
+            "v": "three",
+            "t": "Reduce from 6 signatures down to 3",
+            "dTax": -1,
+            "ok": false,
+            "ch": "Intro (Extractive)"
+          },
+          {
+            "v": "retire",
+            "t": "Retire legacy approvals and empower front-line owners",
+            "dTax": -6,
+            "ok": true,
+            "ch": "Intro (Source vs Resource)"
+          }
+        ]
+      }
     ],
-    monkGood: "Empty space in the cup is what makes the cup useful. When you stop downloading old answers and listen with an open mind, the future speaks through your people.",
-    monkBad: "A mind packed from dawn to midnight cannot hear what is emerging. Where six signatures guard small tasks, silence quietly replaces care."
+    "monkGood": "The empty space is what makes a cup useful. When you stop downloading old answers and listen with an open mind, the future speaks through your people. What did you hear this week that surprised you?",
+    "monkBad": "A mind packed from dawn to midnight cannot hear what is emerging. Where have your people fallen politely silent?"
   },
   {
-    wk: 6, focus: "Assumptions & Black Swan", kicker: "Week 6 of 10 • Mid-Point Audit + Unexpected Curveball",
-    title: "Challenging Assumptions & A Sudden Supplier Shock",
-    lead: "<p>You have reached the halfway mark—and an unexpected Black Swan hits: a Tier-1 supplier just suffered a sudden outage, threatening 20% of deliveries.</p><p>Meanwhile, your core market assumptions have not been audited in five years, and the Board is reviewing executive scorecards.</p><p>Set your direction for the second half while absorbing the supplier shock.</p>",
-    whispers: [
-      { who: "Board Chair", txt: "“Tighter departmental SLAs will keep VPs accountable during this supplier outage.”" },
-      { who: "Supply Chain Head", txt: "“Instead of penalizing our Tier-1 supplier, let us co-solve this outage as ecosystem partners.”" },
-      { who: "CFO", txt: "“Postpone your protected reflection days until the supplier issue clears.”" }
+    "wk": 6,
+    "focus": "Assumptions & Black Swan",
+    "kicker": "Week 6 of 10 • Mid-Point Audit + Unexpected Curveball",
+    "title": "Challenging Assumptions & A Sudden Supplier Shock",
+    "lead": "<p>Halfway. Orders are surging, and a Tier-1 supplier has suffered a sudden outage that puts 20% of your deliveries at risk.</p><p>Nobody has audited your core market assumptions in five years, and the Board is reviewing how your VPs are measured.</p><p>Set the direction for the second half while the shock is still unfolding.</p>",
+    "whispers": [
+      {
+        "who": "Board Chair",
+        "txt": "“In a crisis I want to know exactly who missed what. Tighten every department's SLAs.”"
+      },
+      {
+        "who": "Supply Chain Head",
+        "txt": "“We are within our rights to invoke penalties. If we send our engineers in instead, we take on part of their problem.”"
+      },
+      {
+        "who": "CFO",
+        "txt": "“Every day away this month is a day not spent on the outage. Reflection can wait; delivery penalties will not.”"
+      }
     ],
-    levers: [
-      { id: "orders", type: "slider", label: "1. Weekly Order Intake", desc: "Orders accepted this week.", min: 3, max: 10, val: 6, unit: " Orders" },
-      { id: "audit", type: "opt", label: "2. Market Assumptions", desc: "Your core market assumptions are 5 years old.", opts: [
-        { v: "skip", t: "Leverage our proven historical playbook to maintain operational stability", dBrand: -4, ok: false, ch: "Ch 5 (Assumptions)" },
-        { v: "desk", t: "Ask Strategy to circulate a quick market report", dBrand: 1, ok: false, ch: "Ch 5 (Assumptions)" },
-        { v: "audit", t: "Conduct a deep assumptions audit with the core team", dBrand: 6, dWs: 6, ok: true, ch: "Ch 5 (Assumptions Audit)" }
-      ]},
-      { id: "reflect", type: "opt", label: "3. Monthly Reflection Cadence", desc: "Protected off-site strategic reflection.", opts: [
-        { v: "zero", t: "Keep full executive calendar flexibility and review strategy organically", dWs: -4, ok: false, ch: "Ch 5 (Mount Neverest)" },
-        { v: "half", t: "Block one 2-hour slot when calendar allows", dWs: 3, ok: false, ch: "Ch 5 (Mount Neverest)" },
-        { v: "two", t: "Protect 2 dedicated reflection days each cycle", dWs: 14, ok: true, ch: "Ch 5 (Mount Neverest)" }
-      ]},
-      { id: "kpi", type: "opt", label: "4. Executive Scorecards", desc: "How are VPs evaluated in the second half?", opts: [
-        { v: "dept", t: "Enforce tighter departmental SLAs", dTax: 5, ok: false, ch: "Ch 6 (Silos)" },
-        { v: "mix", t: "70% departmental KPIs, 30% company bonus", dTax: 1, ok: false, ch: "Ch 6 (Silos)" },
-        { v: "shared", t: "Align all VPs on shared enterprise customer outcomes", dTax: -7, ok: true, ch: "Ch 6 (Shared Ownership)" }
-      ]},
-      { id: "eco", type: "opt", label: "5. Supplier Outage Response", desc: "How do you handle the Tier-1 supplier shock?", opts: [
-        { v: "ego", t: "Enforce penalty clauses and demand compliance", dQual: -4, ok: false, ch: "Ch 8 (Ego vs Eco)" },
-        { v: "swap", t: "Switch hastily to an unverified backup vendor", dQual: -2, dTax: 3, ok: false, ch: "Ch 7 (Ecosystem)" },
-        { v: "eco", t: "Co-solve with the supplier as an ecosystem partner", dQual: 5, dBrand: 4, ok: true, ch: "Ch 7 & 8 (Eco-Centric)" }
-      ]}
+    "levers": [
+      {
+        "id": "orders",
+        "type": "slider",
+        "label": "1. Weekly Order Intake",
+        "desc": "Orders accepted this week.",
+        "min": 3,
+        "max": 10,
+        "val": 6,
+        "unit": " Orders"
+      },
+      {
+        "id": "audit",
+        "type": "opt",
+        "label": "2. Market Assumptions",
+        "desc": "Your core market assumptions are 5 years old.",
+        "opts": [
+          {
+            "v": "skip",
+            "t": "Leverage our proven historical playbook to maintain operational stability",
+            "dBrand": -4,
+            "ok": false,
+            "ch": "Ch 5 (Assumptions)"
+          },
+          {
+            "v": "desk",
+            "t": "Ask Strategy to circulate a quick market report",
+            "dBrand": 1,
+            "ok": false,
+            "ch": "Ch 5 (Assumptions)"
+          },
+          {
+            "v": "audit",
+            "t": "Conduct a deep assumptions audit with the core team",
+            "dBrand": 6,
+            "dWs": 6,
+            "ok": true,
+            "ch": "Ch 5 (Assumptions Audit)"
+          }
+        ]
+      },
+      {
+        "id": "reflect",
+        "type": "opt",
+        "label": "3. Monthly Reflection Cadence",
+        "desc": "Protected off-site strategic reflection.",
+        "opts": [
+          {
+            "v": "zero",
+            "t": "Keep full executive calendar flexibility and review strategy organically",
+            "dWs": -4,
+            "ok": false,
+            "ch": "Ch 5 (Mount Neverest)"
+          },
+          {
+            "v": "half",
+            "t": "Block one 2-hour slot when calendar allows",
+            "dWs": 3,
+            "ok": false,
+            "ch": "Ch 5 (Mount Neverest)"
+          },
+          {
+            "v": "two",
+            "t": "Protect 2 dedicated reflection days each cycle",
+            "dWs": 14,
+            "ok": true,
+            "ch": "Ch 5 (Mount Neverest)"
+          }
+        ]
+      },
+      {
+        "id": "kpi",
+        "type": "opt",
+        "label": "4. Executive Scorecards",
+        "desc": "How are VPs evaluated in the second half?",
+        "opts": [
+          {
+            "v": "dept",
+            "t": "Enforce tighter departmental SLAs",
+            "dTax": 5,
+            "ok": false,
+            "ch": "Ch 6 (Silos)"
+          },
+          {
+            "v": "mix",
+            "t": "70% departmental KPIs, 30% company bonus",
+            "dTax": 1,
+            "ok": false,
+            "ch": "Ch 6 (Silos)"
+          },
+          {
+            "v": "shared",
+            "t": "Align all VPs on shared enterprise customer outcomes",
+            "dTax": -7,
+            "ok": true,
+            "ch": "Ch 6 (Shared Ownership)"
+          }
+        ]
+      },
+      {
+        "id": "eco",
+        "type": "opt",
+        "label": "5. Supplier Outage Response",
+        "desc": "How do you handle the Tier-1 supplier shock?",
+        "opts": [
+          {
+            "v": "ego",
+            "t": "Enforce penalty clauses and demand compliance",
+            "dQual": -4,
+            "ok": false,
+            "ch": "Ch 8 (Ego vs Eco)"
+          },
+          {
+            "v": "swap",
+            "t": "Switch hastily to an unverified backup vendor",
+            "dQual": -2,
+            "dTax": 3,
+            "ok": false,
+            "ch": "Ch 7 (Ecosystem)"
+          },
+          {
+            "v": "eco",
+            "t": "Co-solve with the supplier as an ecosystem partner",
+            "dQual": 5,
+            "dBrand": 4,
+            "ok": true,
+            "ch": "Ch 7 & 8 (Eco-Centric)"
+          }
+        ]
+      }
     ],
-    monkGood: "Two days of stillness each month save two hundred days of wandering. Treating partners as an ecosystem turns even a sudden shock into deeper trust.",
-    monkBad: "If you are married to your department, you are divorced from the company. Yesterday's assumptions are the quietest path to tomorrow's obsolescence."
+    "monkGood": "Two days of stillness can save two hundred days of wandering. A partner helped in a storm remembers it in calm. Which belief about your market have you not tested this year?",
+    "monkBad": "If you are married to your department, you are divorced from the company. Which old assumption would hurt you most if it were wrong?"
   },
   {
-    wk: 7, focus: "Leadership Creates", kicker: "Week 7 of 10 • Creating Version 2.0 Reality",
-    title: "Scaling NFR & Disrupting Your Own Model",
-    lead: "<p>Your senior team is more aligned now, though consistency still varies two levels down at the supervisor layer.</p><p>You also see an opportunity to proactively redesign your own legacy service model before any competitor forces your hand.</p><p>Several functions still operate at industry-average norms rather than world-class standards.</p><p>Decide how you will scale reliability and create your Version 2.0 future.</p>",
-    whispers: [
-      { who: "CFO", txt: "“Why disrupt our own cash-cow model when it is still profitable?”" },
-      { who: "R&D Head", txt: "“If we proactively pilot our Version 2.0 offering now, no competitor can ambush us later.”" },
-      { who: "Sales Head", txt: "“Industry-average standards are good enough for most clients.”" }
+    "wk": 7,
+    "focus": "Leadership Creates",
+    "kicker": "Week 7 of 10 • Creating Version 2.0 Reality",
+    "title": "Scaling NFR & Disrupting Your Own Model",
+    "lead": "<p>Your senior team is better aligned, but consistency still breaks two levels down, with supervisors.</p><p>Your legacy service model still makes money, and you can redesign it before a competitor forces you to. Several functions run at industry-average standards.</p><p>Decide what you will change while the choice is still yours.</p>",
+    "whispers": [
+      {
+        "who": "CFO",
+        "txt": "“This model pays for everything else. Why weaken our own best earner to chase a service no client has asked for?”"
+      },
+      {
+        "who": "R&D Head",
+        "txt": "“A pilot will cost money and borrow our best people. Waiting is cheaper, until the day a competitor decides the timing for us.”"
+      },
+      {
+        "who": "Sales Head",
+        "txt": "“Our clients renew at today's standards. Raise them everywhere at once and we may price ourselves out. Start where the revenue is.”"
+      }
     ],
-    levers: [
-      { id: "orders", type: "slider", label: "1. Weekly Order Intake", desc: "Orders accepted this week.", min: 3, max: 10, val: 7, unit: " Orders" },
-      { id: "cert", type: "opt", label: "2. Scaling Reliability", desc: "How do you extend zero-follow-up two levels down?", opts: [
-        { v: "inf", t: "Reinforce accountability standards personally during leadership reviews", dTax: 5, ok: false, ch: "Ch 6 & 8 (NFR)" },
-        { v: "audit", t: "Run quarterly spot-checks from the CEO's office", dTax: 2, ok: false, ch: "Ch 6 & 8 (NFR)" },
-        { v: "nfr", t: "Institute recurring leadership NFR certification", dTax: -8, ok: true, ch: "Ch 6 & 8 (NFR Scaling)" }
-      ]},
-      { id: "disrupt", type: "opt", label: "3. Legacy Service Model", desc: "Redesign your own legacy model before rivals do?", opts: [
-        { v: "wait", t: "Double down on optimizing our profitable core model before pivoting", dBrand: -4, lagWk: 9, lagBrand: -8, ok: false, ch: "Ch 7 (Paradigm Disruption)" },
-        { v: "study", t: "Form a committee to study future trends next year", dBrand: -1, lagWk: 9, lagBrand: -3, ok: false, ch: "Ch 7 (Paradigm Disruption)" },
-        { v: "v2", t: "Proactively build and pilot a Version 2.0 offering", invCost: 3, dBrand: 7, dQual: 5, lagWk: 9, lagBrand: 10, ok: true, ch: "Ch 7 (Leadership Creates)", recT: "Preemptive Version 2.0 Creation", recI: "Buffered you strongly against W9's market shock." }
-      ]},
-      { id: "dev", type: "opt", label: "4. Next-Tier Leadership", desc: "Building capability across every level.", opts: [
-        { v: "hero", t: "Rely on senior heroes to carry critical loads", dQual: -4, ok: false, ch: "Ch 7 (Leaders)" },
-        { v: "ext", t: "Sponsor an intensive executive leadership seminar for all supervisors", dQual: 1, ok: false, ch: "Ch 7 (KASH)" },
-        { v: "kash", t: "Build Leaders at every level", dQual: 6, ok: true, ch: "Ch 7 (KASH)" }
-      ]},
-      { id: "std", type: "opt", label: "5. Functional Benchmarks", desc: "Setting standards across functions.", opts: [
-        { v: "ge", t: "Stay comfortable with industry-average norms", dBrand: -3, ok: false, ch: "Ch 8 (Non-Negotiables)" },
-        { v: "sales", t: "Focus operational upgrades on Sales first to accelerate near-term revenue", dBrand: 1, ok: false, ch: "Ch 8 (Non-Negotiables)" },
-        { v: "wc", t: "Assert world-class best practices in every function", dBrand: 5, ok: true, ch: "Ch 8 (4 Non-Negotiables)" }
-      ]}
+    "levers": [
+      {
+        "id": "orders",
+        "type": "slider",
+        "label": "1. Weekly Order Intake",
+        "desc": "Orders accepted this week.",
+        "min": 3,
+        "max": 10,
+        "val": 7,
+        "unit": " Orders"
+      },
+      {
+        "id": "cert",
+        "type": "opt",
+        "label": "2. Scaling Reliability",
+        "desc": "How do you extend zero-follow-up two levels down?",
+        "opts": [
+          {
+            "v": "inf",
+            "t": "Reinforce accountability standards personally during leadership reviews",
+            "dTax": 5,
+            "ok": false,
+            "ch": "Ch 6 & 8 (NFR)"
+          },
+          {
+            "v": "audit",
+            "t": "Run quarterly spot-checks from the CEO's office",
+            "dTax": 2,
+            "ok": false,
+            "ch": "Ch 6 & 8 (NFR)"
+          },
+          {
+            "v": "nfr",
+            "t": "Institute recurring leadership NFR certification",
+            "dTax": -8,
+            "ok": true,
+            "ch": "Ch 6 & 8 (NFR Scaling)"
+          }
+        ]
+      },
+      {
+        "id": "disrupt",
+        "type": "opt",
+        "label": "3. Legacy Service Model",
+        "desc": "Redesign your own legacy model before rivals do?",
+        "opts": [
+          {
+            "v": "wait",
+            "t": "Double down on optimizing our profitable core model before pivoting",
+            "dBrand": -4,
+            "lagWk": 9,
+            "lagBrand": -8,
+            "ok": false,
+            "ch": "Ch 7 (Paradigm Disruption)"
+          },
+          {
+            "v": "study",
+            "t": "Form a committee to study future trends next year",
+            "dBrand": -1,
+            "lagWk": 9,
+            "lagBrand": -3,
+            "ok": false,
+            "ch": "Ch 7 (Paradigm Disruption)"
+          },
+          {
+            "v": "v2",
+            "t": "Proactively build and pilot a Version 2.0 offering",
+            "invCost": 3,
+            "dBrand": 7,
+            "dQual": 5,
+            "lagWk": 9,
+            "lagBrand": 10,
+            "ok": true,
+            "ch": "Ch 7 (Leadership Creates)",
+            "recT": "Preemptive Version 2.0 Creation",
+            "recI": "Buffered you strongly against W9's market shock."
+          }
+        ]
+      },
+      {
+        "id": "dev",
+        "type": "opt",
+        "label": "4. Next-Tier Leadership",
+        "desc": "Building capability across every level.",
+        "opts": [
+          {
+            "v": "hero",
+            "t": "Rely on senior heroes to carry critical loads",
+            "dQual": -4,
+            "ok": false,
+            "ch": "Ch 7 (Leaders)"
+          },
+          {
+            "v": "ext",
+            "t": "Sponsor an intensive executive leadership seminar for all supervisors",
+            "dQual": 1,
+            "ok": false,
+            "ch": "Ch 7 (KASH)"
+          },
+          {
+            "v": "kash",
+            "t": "Build Leaders at every level",
+            "dQual": 6,
+            "ok": true,
+            "ch": "Ch 7 (KASH)"
+          }
+        ]
+      },
+      {
+        "id": "std",
+        "type": "opt",
+        "label": "5. Functional Benchmarks",
+        "desc": "Setting standards across functions.",
+        "opts": [
+          {
+            "v": "ge",
+            "t": "Stay comfortable with industry-average norms",
+            "dBrand": -3,
+            "ok": false,
+            "ch": "Ch 8 (Non-Negotiables)"
+          },
+          {
+            "v": "sales",
+            "t": "Focus operational upgrades on Sales first to accelerate near-term revenue",
+            "dBrand": 1,
+            "ok": false,
+            "ch": "Ch 8 (Non-Negotiables)"
+          },
+          {
+            "v": "wc",
+            "t": "Assert world-class best practices in every function",
+            "dBrand": 5,
+            "ok": true,
+            "ch": "Ch 8 (4 Non-Negotiables)"
+          }
+        ]
+      }
     ],
-    monkGood: "Managers administer yesterday; leaders invent tomorrow. Disrupting your own comfort before the market forces you is the rarest courage in business.",
-    monkBad: "Heroism at the top hides fragility below. Optimizing yesterday's playbook only makes you faster on the road to irrelevance."
+    "monkGood": "Managers administer yesterday; leaders invent tomorrow. To disrupt your own comfort before the market does is a rare courage. What would your boldest rival build to replace you?",
+    "monkBad": "Heroism at the top hides fragility below, and a sharper yesterday is still yesterday. Who could lead if your heroes rested?"
   },
   {
-    wk: 8, focus: "Cultural Attrition", kicker: "Week 8 of 10 • Rival Signals & Cultural Test",
-    title: "Market Rumours & A Brilliant Solo-Player",
-    lead: "<p>Market intelligence indicates a lean, well-funded competitor is preparing to launch in your core segment next week.</p><p>At the exact same moment, your highest-billing solo-performing VP openly refuses collaborative alignment, creating friction across two teams.</p><p>Several VPs suggest cancelling your reflection block for a war room and discounting early.</p><p>Decide how you will protect culture and prepare this week.</p>",
-    whispers: [
-      { who: "Sales Head", txt: "“We cannot lose our top biller right before a competitor launches—look the other way!”" },
-      { who: "Board Chair", txt: "“Cancel reflection days—we need an all-hands war room immediately.”" },
-      { who: "HR Head", txt: "“Two strong managers will resign if we keep tolerating solo-player behaviour.”" }
+    "wk": 8,
+    "focus": "Cultural Attrition",
+    "kicker": "Week 8 of 10 • Rival Signals & Cultural Test",
+    "title": "Market Rumours & A Brilliant Solo-Player",
+    "lead": "<p>Market intelligence says a lean, well-funded competitor will launch in your core segment next week.</p><p>The same morning, your highest-billing VP flatly refuses to work with peers, and two teams are paying for it. Several VPs want your reflection block turned into a war room and discounts out before the launch.</p>",
+    "whispers": [
+      {
+        "who": "Sales Head",
+        "txt": "“That VP brings in more than any two others, and a rival lands next week. Deal with the behaviour after the quarter.”"
+      },
+      {
+        "who": "Board Chair",
+        "txt": "“A well-funded rival lands next week. I expect every senior leader in a war room, not away thinking.”"
+      },
+      {
+        "who": "HR Head",
+        "txt": "“Two strong managers are close to resigning. Act now, though, and some key accounts may leave with that VP.”"
+      }
     ],
-    levers: [
-      { id: "orders", type: "slider", label: "1. Weekly Order Intake", desc: "Orders accepted this week.", min: 3, max: 10, val: 7, unit: " Orders" },
-      { id: "attrit", type: "opt", label: "2. The Brilliant Solo-Player", desc: "Top biller refuses collaborative alignment.", opts: [
-        { v: "keep", t: "Tolerate behaviour to protect short-term numbers", dTax: 6, dQual: -5, ok: false, ch: "Ch 10 (Cultural Attrition)", recT: "Tolerated Toxic Solo-Player", recI: "Undermined team trust (+6% Follow-Up, -5% Quality)." },
-        { v: "warn", t: "Give a quiet private warning and revisit next quarter", dTax: 3, dQual: -2, ok: false, ch: "Ch 10 (Cultural Attrition)" },
-        { v: "letgo", t: "Hold the standard — transition them out cleanly", dTax: -5, dQual: 7, ok: true, ch: "Ch 10 (Cultural Attrition)", recT: "Managed Cultural Attrition Cleanly", recI: "Proved standards are non-negotiable (+7% Quality)." }
-      ]},
-      { id: "wsHold", type: "opt", label: "3. Your Reflection Block", desc: "VPs want to cancel reflection for a war room.", opts: [
-        { v: "drop", t: "Cancel reflection — all hands on deck", dWs: -10, ok: false, ch: "Ch 5 (Reflection)" },
-        { v: "trim", t: "Cut reflection in half to attend war-room updates", dWs: -3, ok: false, ch: "Ch 5 (Reflection)" },
-        { v: "keep", t: "Protect reflection fully to rethink strategy calmly", dWs: 10, ok: true, ch: "Ch 5 (Reflection)" }
-      ]},
-      { id: "push", type: "opt", label: "4. Pre-Emptive Sales Push", desc: "Lock in clients before the rival launches?", opts: [
-        { v: "disc", t: "Offer early discounts to grab every account", dBrand: -6, ok: false, ch: "Ch 3 (Strategy)" },
-        { v: "promo", t: "Run a short promotional bundle for hesitant buyers", dBrand: -2, ok: false, ch: "Ch 3 (Strategy)" },
-        { v: "val", t: "Deepen value and service with core clients", dBrand: 6, ok: true, ch: "Ch 3 (Strategy)" }
-      ]},
-      { id: "comm", type: "opt", label: "5. Internal Rumours", desc: "Staff hear whispers about the incoming rival.", opts: [
-        { v: "hide", t: "Keep competitor intelligence at the CXO level to protect floor focus", dTax: 4, ok: false, ch: "Ch 6 (Ownership)" },
-        { v: "email", t: "Send a reassuring email saying everything is fine", dTax: 1, ok: false, ch: "Ch 6 (Ownership)" },
-        { v: "open", t: "Hold an honest, transparent strategic dialogue", dTax: -4, ok: true, ch: "Ch 6 (Ownership)" }
-      ]}
+    "levers": [
+      {
+        "id": "orders",
+        "type": "slider",
+        "label": "1. Weekly Order Intake",
+        "desc": "Orders accepted this week.",
+        "min": 3,
+        "max": 10,
+        "val": 7,
+        "unit": " Orders"
+      },
+      {
+        "id": "attrit",
+        "type": "opt",
+        "label": "2. The Brilliant Solo-Player",
+        "desc": "Top biller refuses collaborative alignment.",
+        "opts": [
+          {
+            "v": "keep",
+            "t": "Tolerate behaviour to protect short-term numbers",
+            "dTax": 6,
+            "dQual": -5,
+            "ok": false,
+            "ch": "Ch 10 (Cultural Attrition)",
+            "recT": "Tolerated Toxic Solo-Player",
+            "recI": "Undermined team trust (+6% Follow-Up, -5% Quality)."
+          },
+          {
+            "v": "warn",
+            "t": "Give a quiet private warning and revisit next quarter",
+            "dTax": 3,
+            "dQual": -2,
+            "ok": false,
+            "ch": "Ch 10 (Cultural Attrition)"
+          },
+          {
+            "v": "letgo",
+            "t": "Hold the standard — transition them out cleanly",
+            "dTax": -5,
+            "dQual": 7,
+            "ok": true,
+            "ch": "Ch 10 (Cultural Attrition)",
+            "recT": "Managed Cultural Attrition Cleanly",
+            "recI": "Proved standards are non-negotiable (+7% Quality)."
+          }
+        ]
+      },
+      {
+        "id": "wsHold",
+        "type": "opt",
+        "label": "3. Your Reflection Block",
+        "desc": "VPs want to cancel reflection for a war room.",
+        "opts": [
+          {
+            "v": "drop",
+            "t": "Cancel reflection — all hands on deck",
+            "dWs": -10,
+            "ok": false,
+            "ch": "Ch 5 (Reflection)"
+          },
+          {
+            "v": "trim",
+            "t": "Cut reflection in half to attend war-room updates",
+            "dWs": -3,
+            "ok": false,
+            "ch": "Ch 5 (Reflection)"
+          },
+          {
+            "v": "keep",
+            "t": "Protect reflection fully to rethink strategy calmly",
+            "dWs": 10,
+            "ok": true,
+            "ch": "Ch 5 (Reflection)"
+          }
+        ]
+      },
+      {
+        "id": "push",
+        "type": "opt",
+        "label": "4. Pre-Emptive Sales Push",
+        "desc": "Lock in clients before the rival launches?",
+        "opts": [
+          {
+            "v": "disc",
+            "t": "Offer early-renewal discounts now to lock in your accounts",
+            "dBrand": -6,
+            "ok": false,
+            "ch": "Ch 3 (Strategy)",
+            "recI": "Early discounts tell clients your price was never firm. Credibility falls."
+          },
+          {
+            "v": "promo",
+            "t": "Run a short promotional bundle for hesitant buyers",
+            "dBrand": -2,
+            "ok": false,
+            "ch": "Ch 3 (Strategy)"
+          },
+          {
+            "v": "val",
+            "t": "Skip discounts and deepen service to your core clients",
+            "dBrand": 6,
+            "ok": true,
+            "ch": "Ch 3 (Strategy)",
+            "recI": "Core clients get more value, and your credibility rises."
+          }
+        ]
+      },
+      {
+        "id": "comm",
+        "type": "opt",
+        "label": "5. Internal Rumours",
+        "desc": "Staff hear whispers about the incoming rival.",
+        "opts": [
+          {
+            "v": "hide",
+            "t": "Keep the intelligence at CXO level so the floor stays focused",
+            "dTax": 4,
+            "ok": false,
+            "ch": "Ch 6 (Ownership)",
+            "recI": "Silence leaves rumour to do the briefing. Follow-up rises."
+          },
+          {
+            "v": "email",
+            "t": "Send a reassuring note that the company is in a strong position",
+            "dTax": 1,
+            "ok": false,
+            "ch": "Ch 6 (Ownership)",
+            "recI": "Reassurance without facts invites more questions and checking."
+          },
+          {
+            "v": "open",
+            "t": "Share what you know and what you don't, and plan the response together",
+            "dTax": -4,
+            "ok": true,
+            "ch": "Ch 6 (Ownership)",
+            "recI": "Honesty turns rumour into joint action. Follow-up falls."
+          }
+        ]
+      }
     ],
-    monkGood: "Your culture is defined by the worst behaviour you tolerate, even in a star performer. Holding stillness and integrity before the storm makes you unshakeable.",
-    monkBad: "Tolerating a solo player for short-term numbers teaches the whole house that standards are negotiable. Panic is the twin brother of BUSYness."
+    "monkGood": "Your culture is defined by the worst behaviour you tolerate, even in a star. Stillness and integrity before a storm keep you standing. What are you tolerating today?",
+    "monkBad": "When fear sets the agenda, the whole house learns that standards are negotiable. Panic is the twin of BUSYness. What would calm choose today?"
   },
   {
-    wk: 9, focus: "Market Shock", kicker: "Week 9 of 10 • Market Disruption Hits",
-    title: "The Rival Launches — Board Pressure Peaks",
-    lead: "<p>The competitor has officially launched, undercutting your pricing by 15% and pitching your top accounts.</p><p>Board directors are concerned and suggest reinstating daily check-ins, centralizing crisis decisions in your office, and matching discounts to protect volume.</p><p>They also ask for a comprehensive deck showing all 40 active company projects.</p><p>Make your executive calls under pressure.</p>",
-    whispers: [
-      { who: "Board Chair", txt: "“Match their 15% discount and show us a 40-project control tracker until this settles.”" },
-      { who: "Sales Head", txt: "“A 7% compromise discount might save two nervous accounts.”" },
-      { who: "Production Head", txt: "“Our 100% reliability is our real moat—if we panic and discount, we lose what took 8 weeks to build.”" }
+    "wk": 9,
+    "focus": "Market Shock",
+    "kicker": "Week 9 of 10 • Market Disruption Hits",
+    "title": "The Rival Launches — Board Pressure Peaks",
+    "lead": "<p>The competitor has launched at 15% below your price and is calling your best accounts. Orders have softened.</p><p>Directors want daily check-ins, crisis decisions routed through your office, discounts to protect volume and a deck on all 40 active projects.</p><p>The pressure is on you, and everyone can see it.</p>",
+    "whispers": [
+      {
+        "who": "Board Chair",
+        "txt": "“Match their 15% discount, and until this settles show us a tracker on all 40 projects.”"
+      },
+      {
+        "who": "Sales Head",
+        "txt": "“A 7% discount for just two nervous accounts is cheap insurance. Lose either one and the quarter goes with it.”"
+      },
+      {
+        "who": "Production Head",
+        "txt": "“My floor needs a steady week. If volume falls, though, I will have idle capacity, and that costs us every day.”"
+      }
     ],
-    levers: [
-      { id: "orders", type: "slider", label: "1. Weekly Order Intake", desc: "Orders accepted this week.", min: 3, max: 10, val: 7, unit: " Orders" },
-      { id: "nfrHold", type: "opt", label: "2. Standards Under Fire", desc: "How do you manage execution during the storm?", opts: [
-        { v: "relax", t: "Reinstate daily check-ins until the storm passes", dTax: 8, ok: false, ch: "Ch 8 (Non-Negotiables)" },
-        { v: "twice", t: "Add twice-weekly escalation trackers for safety", dTax: 3, ok: false, ch: "Ch 8 (Non-Negotiables)" },
-        { v: "hold", t: "Hold the zero-follow-up standard firm", dTax: -5, ok: true, ch: "Ch 8 (4 Non-Negotiables)" }
-      ]},
-      { id: "stance", type: "opt", label: "3. Competitive Response", desc: "How do you respond to the 15% price undercut?", opts: [
-        { v: "old", t: "Match the 15% discount to defend volume", dBrand: -10, ok: false, ch: "Ch 3 (Incumbent Trap)" },
-        { v: "mid", t: "Offer selective 7% defensive discounts", dBrand: -4, ok: false, ch: "Ch 3 (Incumbent Trap)" },
-        { v: "v2", t: "Hold Pricing. Focus on deep business impact for target audience", dBrand: 10, ok: true, ch: "Ch 3 (Version 2.0)" }
-      ]},
-      { id: "board", type: "opt", label: "4. Board Update Deck", desc: "How do you brief anxious Board directors?", opts: [
-        { v: "busy", t: "Present a 40-project activity deck to show motion", dWs: -5, ok: false, ch: "Ch 1 (BUSYness)" },
-        { v: "dept", t: "Have every VP present their 10-slide department deck", dWs: -2, ok: false, ch: "Ch 1 (BUSYness)" },
-        { v: "clear", t: "Present 3 clear strategic outcomes and owners", dWs: 5, ok: true, ch: "Ch 1 (Outcomes)" }
-      ]},
-      { id: "auth", type: "opt", label: "5. Crisis Decision Authority", desc: "Who responds to urgent client concerns?", opts: [
-        { v: "ceo", t: "Centralize all client decisions in the CEO's office", dTax: 5, ok: false, ch: "Ch 4.h (CEO's Rep)" },
-        { v: "vp", t: "Route all responses through VPs for sign-off", dTax: 2, ok: false, ch: "Ch 4.h (CEO's Rep)" },
-        { v: "rep", t: "Empower front-line leaders as CEO's representatives", dTax: -4, dQual: 4, ok: true, ch: "Ch 10 (Decentralized)" }
-      ]}
+    "levers": [
+      {
+        "id": "orders",
+        "type": "slider",
+        "label": "1. Weekly Order Intake",
+        "desc": "Orders accepted this week.",
+        "min": 3,
+        "max": 10,
+        "val": 7,
+        "unit": " Orders"
+      },
+      {
+        "id": "nfrHold",
+        "type": "opt",
+        "label": "2. Standards Under Fire",
+        "desc": "How do you manage execution during the storm?",
+        "opts": [
+          {
+            "v": "relax",
+            "t": "Bring back daily check-ins until the competitive pressure passes",
+            "dTax": 8,
+            "ok": false,
+            "ch": "Ch 8 (Non-Negotiables)",
+            "recI": "Daily check-ins restart the Chase Machine at the worst moment."
+          },
+          {
+            "v": "twice",
+            "t": "Add a twice-weekly escalation tracker as a safety net",
+            "dTax": 3,
+            "ok": false,
+            "ch": "Ch 8 (Non-Negotiables)",
+            "recI": "A safety tracker signals doubt about owners. Follow-up rises."
+          },
+          {
+            "v": "hold",
+            "t": "Keep current routines, with each owner still fully in charge",
+            "dTax": -5,
+            "ok": true,
+            "ch": "Ch 8 (4 Non-Negotiables)",
+            "recI": "Trust under pressure keeps people delivering instead of reporting."
+          }
+        ]
+      },
+      {
+        "id": "stance",
+        "type": "opt",
+        "label": "3. Competitive Response",
+        "desc": "How do you respond to the 15% price undercut?",
+        "opts": [
+          {
+            "v": "old",
+            "t": "Match the 15% cut at once and defend your volume and market share",
+            "dBrand": -10,
+            "ok": false,
+            "ch": "Ch 3 (Incumbent Trap)",
+            "recI": "Matching the cut makes you look like the newcomer. Credibility falls sharply."
+          },
+          {
+            "v": "mid",
+            "t": "Offer a quiet 7% discount, but only to the accounts most at risk",
+            "dBrand": -4,
+            "ok": false,
+            "ch": "Ch 3 (Incumbent Trap)",
+            "recI": "Selective discounts spread by word of mouth. Credibility slips."
+          },
+          {
+            "v": "v2",
+            "t": "Hold pricing. Focus on deep business impact for your target audience",
+            "dBrand": 10,
+            "ok": true,
+            "ch": "Ch 3 (Version 2.0)",
+            "recI": "Holding price while deepening impact shows what you are worth. Credibility rises sharply."
+          }
+        ]
+      },
+      {
+        "id": "board",
+        "type": "opt",
+        "label": "4. Board Update Deck",
+        "desc": "How do you brief anxious Board directors?",
+        "opts": [
+          {
+            "v": "busy",
+            "t": "Show all 40 projects so the Board can see the effort under way",
+            "dWs": -5,
+            "ok": false,
+            "ch": "Ch 1 (BUSYness)",
+            "recI": "Forty projects show motion, not direction. Preparing them eats your time."
+          },
+          {
+            "v": "dept",
+            "t": "Have each VP present a ten-slide department response plan",
+            "dWs": -2,
+            "ok": false,
+            "ch": "Ch 1 (BUSYness)",
+            "recI": "Department decks multiply preparation and blur the real choices."
+          },
+          {
+            "v": "clear",
+            "t": "Bring three outcomes with owners and leave out everything else",
+            "dWs": 5,
+            "ok": true,
+            "ch": "Ch 1 (Outcomes)",
+            "recI": "Three outcomes with owners give the Board a real discussion and free your time."
+          }
+        ]
+      },
+      {
+        "id": "auth",
+        "type": "opt",
+        "label": "5. Crisis Decision Authority",
+        "desc": "Who responds to urgent client concerns?",
+        "opts": [
+          {
+            "v": "ceo",
+            "t": "Route every client decision to your office for consistency",
+            "dTax": 5,
+            "ok": false,
+            "ch": "Ch 4.h (CEO's Rep)",
+            "recI": "Every answer waits for you. Follow-up rises."
+          },
+          {
+            "v": "vp",
+            "t": "Let teams respond once the relevant VP has signed off",
+            "dTax": 2,
+            "ok": false,
+            "ch": "Ch 4.h (CEO's Rep)",
+            "recI": "Sign-offs slow the response and add chasing."
+          },
+          {
+            "v": "rep",
+            "t": "Let front-line leaders decide and answer for the outcome",
+            "dTax": -4,
+            "dQual": 4,
+            "ok": true,
+            "ch": "Ch 10 (Decentralized)",
+            "recI": "Those closest to clients act for the whole company. Follow-up falls and quality rises."
+          }
+        ]
+      }
     ],
-    monkGood: "Gold is tested only in fire. By holding your four non-negotiables when fear urged you to discount and micromanage, you proved your greatness is real.",
-    monkBad: "Under pressure, old habits knock loudly at the door. Letting them back inside turns a temporary storm into permanent strategic bankruptcy."
+    "monkGood": "Gold is tested in fire. When fear urged you to discount and micromanage, you held your four non-negotiables. Which one will fear test next?",
+    "monkBad": "Under pressure, old habits knock loudly. Let them back in and a passing storm leaves lasting damage. Which habit returns first when you are afraid?"
   },
   {
-    wk: 10, focus: "Sustaining Greatness", kicker: "Week 10 of 10 • The Long Game",
-    title: "Ecosystem Co-Creation & Never Arriving",
-    lead: "<p>You have reached the final week of the 10-week cycle.</p><p>Suppliers and external partners still operate on uneven schedules, and new initiatives are beginning to crowd the backlog again.</p><p>The Board asks whether the company's current performance depends on you personally or on a self-sustaining leadership bench.</p><p>Set your long-term operating stance.</p>",
-    whispers: [
-      { who: "Production Head", txt: "“We have arrived—let us lock these processes permanently so nothing changes.”" },
-      { who: "Board Chair", txt: "“We want to know this culture outlasts any single executive.”" },
-      { who: "Supply Chain Head", txt: "“Co-creating NFR standards with our suppliers will multiply our speed for the next 5 years.”" }
+    "wk": 10,
+    "focus": "Sustaining Greatness",
+    "kicker": "Week 10 of 10 • The Long Game",
+    "title": "Ecosystem Co-Creation & Never Arriving",
+    "lead": "<p>Final week. Orders are strong again. Suppliers still work to uneven schedules, and new initiatives are filling the backlog.</p><p>Your Board asks one question: does this performance depend on you, or on a leadership bench that can sustain it without you?</p>",
+    "whispers": [
+      {
+        "who": "Production Head",
+        "txt": "“We finally have processes that work. Change them again and we invite the old chaos back. Lock them.”"
+      },
+      {
+        "who": "Board Chair",
+        "txt": "“If you were away for three months, what would break? We need an answer we can trust.”"
+      },
+      {
+        "who": "Supply Chain Head",
+        "txt": "“Our suppliers set our real speed. Building one standard with them means sharing information, and some control.”"
+      }
     ],
-    levers: [
-      { id: "orders", type: "slider", label: "1. Final Order Intake", desc: "Orders accepted this week.", min: 3, max: 10, val: 8, unit: " Orders" },
-      { id: "eco", type: "opt", label: "2. Partner & Supplier Standards", desc: "Extend reliability standards outside?", opts: [
-        { v: "int", t: "Focus NFR standards internally first before involving external suppliers", dBrand: -3, chainIdx: 6, ok: false, ch: "Ch 7 & 8 (NFRE)" },
-        { v: "sla", t: "Add stricter penalty clauses to vendor contracts", dBrand: 1, chainIdx: 6, ok: false, ch: "Ch 7 & 8 (NFRE)" },
-        { v: "nfre", t: "Co-create a reliable NFR partner ecosystem", dBrand: 8, chainIdx: 6, ok: true, ch: "Ch 7 & 8 (NFRE)" }
-      ]},
-      { id: "proto", type: "opt", label: "3. Process Evolution", desc: "How will policies and processes stay sharp?", opts: [
-        { v: "stat", t: "Freeze our proven operating processes to guarantee predictable execution", dQual: -4, ok: false, ch: "Ch 9 (Phase 12)" },
-        { v: "ann", t: "Review processes once a year at the annual offsite", dQual: 1, ok: false, ch: "Ch 9 (Phase 12)" },
-        { v: "iter", t: "Treat systems as ongoing prototypes to refine", dQual: 6, ok: true, ch: "Ch 9 (Prototyping)" }
-      ]},
-      { id: "sub", type: "opt", label: "4. Preventing Busywork Drift", desc: "New initiatives are crowding the backlog again.", opts: [
-        { v: "none", t: "Celebrate success and greenlight new projects", dTax: 4, ok: false, ch: "Ch 10 (Long Game)" },
-        { v: "cap", t: "Ask departments to self-police their workload", dTax: 1, ok: false, ch: "Ch 10 (Long Game)" },
-        { v: "stop", t: "Institutionalize quarterly 'Stop Doing' & reflection", dTax: -5, ok: true, ch: "Ch 10 (Sustaining)" }
-      ]},
-      { id: "succ", type: "opt", label: "5. Leadership Continuity", desc: "Does greatness outlast any single executive?", opts: [
-        { v: "one", t: "Keep the CEO as the central decision hub", dWs: -5, ok: false, ch: "Ch 10 (Decentralized)" },
-        { v: "dep", t: "Designate a strong deputy to shadow the CEO on critical decisions", dWs: 1, ok: false, ch: "Ch 10 (Decentralized)" },
-        { v: "pipe", t: "Build strong eco-centric leadership across the organization", dWs: 6, ok: true, ch: "Ch 10 (Sustaining)" }
-      ]}
+    "levers": [
+      {
+        "id": "orders",
+        "type": "slider",
+        "label": "1. Final Order Intake",
+        "desc": "Orders accepted this week.",
+        "min": 3,
+        "max": 10,
+        "val": 8,
+        "unit": " Orders"
+      },
+      {
+        "id": "eco",
+        "type": "opt",
+        "label": "2. Partner & Supplier Standards",
+        "desc": "Extend reliability standards outside?",
+        "opts": [
+          {
+            "v": "int",
+            "t": "Perfect NFR inside the company first, then bring in suppliers",
+            "dBrand": -3,
+            "chainIdx": 6,
+            "ok": false,
+            "ch": "Ch 7 & 8 (NFRE)",
+            "recI": "Your promises still depend on partners who work differently. Credibility slips."
+          },
+          {
+            "v": "sla",
+            "t": "Write tighter delivery penalties into every supplier contract",
+            "dBrand": 1,
+            "chainIdx": 6,
+            "ok": false,
+            "ch": "Ch 7 & 8 (NFRE)",
+            "recI": "Penalties encourage compliance, not co-creation. The gain is small."
+          },
+          {
+            "v": "nfre",
+            "t": "Build one reliability standard with suppliers and share data",
+            "dBrand": 8,
+            "chainIdx": 6,
+            "ok": true,
+            "ch": "Ch 7 & 8 (NFRE)",
+            "recI": "Partners help design the standard they must keep. Credibility rises sharply."
+          }
+        ]
+      },
+      {
+        "id": "proto",
+        "type": "opt",
+        "label": "3. Process Evolution",
+        "desc": "How will policies and processes stay sharp?",
+        "opts": [
+          {
+            "v": "stat",
+            "t": "Lock the proven processes so that delivery stays predictable",
+            "dQual": -4,
+            "ok": false,
+            "ch": "Ch 9 (Phase 12)",
+            "recI": "Frozen processes age while customers move on. Quality falls."
+          },
+          {
+            "v": "ann",
+            "t": "Review all processes thoroughly at the annual offsite",
+            "dQual": 1,
+            "ok": false,
+            "ch": "Ch 9 (Phase 12)",
+            "recI": "A yearly review catches some problems, late."
+          },
+          {
+            "v": "iter",
+            "t": "Let teams keep changing their processes as they learn",
+            "dQual": 6,
+            "ok": true,
+            "ch": "Ch 9 (Prototyping)",
+            "recI": "Teams keep improving the systems they use. Quality rises."
+          }
+        ]
+      },
+      {
+        "id": "sub",
+        "type": "opt",
+        "label": "4. Preventing Busywork Drift",
+        "desc": "New initiatives are crowding the backlog again.",
+        "opts": [
+          {
+            "v": "none",
+            "t": "Celebrate the results and greenlight the strongest new initiatives",
+            "dTax": 4,
+            "ok": false,
+            "ch": "Ch 10 (Long Game)",
+            "recI": "Success refills the backlog. Follow-up returns."
+          },
+          {
+            "v": "cap",
+            "t": "Ask each department to police its own project workload",
+            "dTax": 1,
+            "ok": false,
+            "ch": "Ch 10 (Long Game)",
+            "recI": "Departments rarely stop their own favourites."
+          },
+          {
+            "v": "stop",
+            "t": "Decide every quarter what to stop before adding anything new",
+            "dTax": -5,
+            "ok": true,
+            "ch": "Ch 10 (Sustaining)",
+            "recI": "Stopping becomes a habit, and follow-up falls."
+          }
+        ]
+      },
+      {
+        "id": "succ",
+        "type": "opt",
+        "label": "5. Leadership Continuity",
+        "desc": "Does greatness outlast any single executive?",
+        "opts": [
+          {
+            "v": "one",
+            "t": "Stay the final decision-maker so that our standards never slip",
+            "dWs": -5,
+            "ok": false,
+            "ch": "Ch 10 (Decentralized)",
+            "recI": "Standards depend on one calendar. Your space to think shrinks."
+          },
+          {
+            "v": "dep",
+            "t": "Groom a strong deputy to shadow you on critical decisions",
+            "dWs": 1,
+            "ok": false,
+            "ch": "Ch 10 (Decentralized)",
+            "recI": "A deputy shares the load, but dependence simply gains a second name."
+          },
+          {
+            "v": "pipe",
+            "t": "Build strong eco-centric leadership across the organization",
+            "dWs": 6,
+            "ok": true,
+            "ch": "Ch 10 (Sustaining)",
+            "recI": "Leadership spreads across the organization, and your time opens up."
+          }
+        ]
+      }
     ],
-    monkGood: "Greatness is not a summit you conquer once; it is a garden you tend every season. You have built an ecosystem that thrives without frantic noise.",
-    monkBad: "Even a great temple collects dust if no one tends it. Mistaking achievement for arrival is how yesterday's triumph quietly becomes tomorrow's BUSYness."
+    "monkGood": "Greatness is not a summit you conquer once; it is a garden you tend every season. What will you tend when no crisis forces you to?",
+    "monkBad": "Even a great temple gathers dust if no one tends it. Mistake achievement for arrival and today's triumph becomes tomorrow's BUSYness. What have you stopped questioning?"
   }
 ];
 
@@ -964,14 +2283,14 @@ function showTrophyModal() {
   const tier = pct >= 90 ? "Platinum" : pct >= 75 ? "Gold" : pct >= 55 ? "Silver" : pct >= 35 ? "Bronze" : "Challenger";
   const fill = pct >= 90 ? "#f59e0b" : pct >= 75 ? "#fbbf24" : pct >= 55 ? "#94a3b8" : pct >= 35 ? "#b45309" : "#3b82f6";
   const headline = pct >= 90
-    ? "Congratulations! You are building a High Performance Organization"
+    ? "Outstanding! You are building a High Performance Organization. Now prove it can run without your follow-up."
     : pct >= 75
-    ? "Outstanding Leadership! You are well on your way to a High Performance Organization"
+    ? "Strong leadership! You are well on your way. A few habits still pull work back to your desk; your debrief shows which."
     : pct >= 55
-    ? "Strong Momentum! A few sharper systems will unlock exponential performance"
+    ? "Real progress. Follow-up, quality or focus is still leaking profit. Your debrief shows where to act first."
     : pct >= 35
-    ? "Great Start! You've spotted the BUSYness traps — now turn those insights into systems"
-    : "Valuable Breakthrough! Seeing where BUSYness drains profit is the first step to Version 2.0";
+    ? "Your company is busier than it is effective. Pick the one habit that cost you most and play again."
+    : "BUSYness won this round. Better to learn that here than in your company. Study your costliest choices and try again.";
   if (pct >= 75) fireConfetti();
   document.getElementById("trophy-content").innerHTML = `
     <div style="margin:0 auto 12px"><svg viewBox="0 0 64 64" width="120" height="120"><path d="M18 10h28v16c0 9-6 16-14 16s-14-7-14-16V10z" fill="${fill}" stroke="#0b2545" stroke-width="2.5"/><path d="M18 14H10c0 9 4 14 8 14M46 14h8c0 9-4 14-8 14" fill="none" stroke="#0b2545" stroke-width="2.5" stroke-linecap="round"/><rect x="28" y="42" width="8" height="10" fill="#0b2545"/><rect x="20" y="52" width="24" height="5" rx="2" fill="#0b2545"/><polygon points="32,16 34.5,21 40,21.5 36,25 37,30.5 32,27.8 27,30.5 28,25 24,21.5 29.5,21" fill="#fff"/></svg></div>
@@ -1025,12 +2344,14 @@ function render() {
       <div class="hero-grid">
         <div>
           <span class="kicker">Management Innovations • 10-Week Executive Simulation</span>
-          <h1>The KILL BUSYness Engine</h1>
-          <p class="lead">You are stepping into the CEO chair of a growing enterprise with strong market demand.</p>
-          <div class="callout">
-            <strong>What to Expect (⏱ Estimated Time: 12–15 Minutes):</strong><br>
-            Across <strong>10 weeks</strong>, you will read each Executive Situation Briefing and make <strong>5 leadership decisions per week</strong>.<br>
-            <strong>Study the dashboard too.</strong>
+          <h1>KILL BUSYness. Build High Performance Organizations</h1>
+          <p class="lead">You are the CEO of a growing company. Demand is strong. So is the BUSYness. You have ten weeks to decide which one wins.</p>
+          <div class="callout" style="font-size:0.9rem;line-height:1.55">
+            <strong>How the Game Works (⏱ 12–15 Minutes • 10 Weeks):</strong><br>
+            &bull; <strong>Weekly Loop:</strong> Choose how many orders to accept and make 4 leadership decisions.<br>
+            &bull; <strong>Capacity &amp; Growth:</strong> Follow-Up Load eats capacity (at 25% load, 10 base delivers 7). Base capacity grows: <strong>10 → 12 (W4) → 15 (W7) → 18 (W9)</strong>.<br>
+            &bull; <strong>Overload &amp; Trust:</strong> Missed orders carry forward, raise Follow-Up Load, and hurt Credibility. Credibility moves both your price and incoming demand.<br>
+            &bull; <strong>Delayed Time:</strong> Some choices cost money now and pay later. Others feel good now and hurt weeks afterwards.
           </div>
           <div class="setup-row">
             <div class="setup-field"><label>Your Name (Optional)</label><input type="text" placeholder="e.g., Manoj" value="${s.ceoName}" oninput="s.ceoName=this.value.trim()"></div>
@@ -1120,6 +2441,23 @@ function render() {
       </div>
       <h3 style="margin:26px 0 10px;font-family:var(--serif);font-size:1.25rem;color:var(--navy);border-top:2px solid var(--border);padding-top:18px">📊 10-Week Financial &amp; KPI Performance Summary</h3>
       <div style="overflow-x:auto"><table><thead><tr><th>Wk</th><th>Focus</th><th>Delivered</th><th>Missed</th><th>Follow-Up</th><th>Quality</th><th>Credibility</th><th>Revenue</th><th>Expense</th><th>Net Profit</th></tr></thead><tbody>${s.history.map(h => `<tr><td>W${h.wk}</td><td>${h.focus}</td><td>${h.delivered}</td><td style="color:${(h.missed||0)>0?'var(--crimson)':'var(--emerald)'};font-weight:700">${h.missed || 0}</td><td>${h.tax}%</td><td>${h.qual}%</td><td>${h.brand}%</td><td>₹${h.wkRev} Cr</td><td>₹${h.wkExp} Cr</td><td><strong>₹${h.wkProfit} Cr</strong></td></tr>`).join("")}</tbody></table></div>
+      <div style="background:var(--gold-bg);border:1.5px solid var(--gold-border);border-left:5px solid var(--gold);border-radius:12px;padding:18px 20px;margin:20px 0">
+        <div style="font-size:0.82rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:var(--navy);margin-bottom:8px">📝 Monday Morning Commitment &amp; Core Team Debrief</div>
+        <p style="font-size:0.9rem;color:var(--muted);margin-bottom:10px">Your simulation is over. Your company opens on Monday. Write down your commitments:</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-bottom:14px">
+          <div><label style="font-size:0.78rem;font-weight:700;color:var(--navy)">1. One follow-up I will stop doing (and its new owner):</label><input style="width:100%;padding:8px 10px;margin-top:4px;border:1px solid var(--border-strong);border-radius:8px;font-size:0.88rem" placeholder="e.g., Weekly dispatch chase → Production Head"></div>
+          <div><label style="font-size:0.78rem;font-weight:700;color:var(--navy)">2. One meeting I will end or turn into a decision meeting:</label><input style="width:100%;padding:8px 10px;margin-top:4px;border:1px solid var(--border-strong);border-radius:8px;font-size:0.88rem" placeholder="e.g., Monday 2-hr status review"></div>
+          <div><label style="font-size:0.78rem;font-weight:700;color:var(--navy)">3. One thing we will stop this quarter:</label><input style="width:100%;padding:8px 10px;margin-top:4px;border:1px solid var(--border-strong);border-radius:8px;font-size:0.88rem" placeholder="e.g., Low-margin custom bids"></div>
+          <div><label style="font-size:0.78rem;font-weight:700;color:var(--navy)">4. Who will check on me, and when (within 30 days):</label><input style="width:100%;padding:8px 10px;margin-top:4px;border:1px solid var(--border-strong);border-radius:8px;font-size:0.88rem" placeholder="e.g., CFO on 15th of next month"></div>
+        </div>
+        <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-size:0.88rem;line-height:1.55">
+          <strong style="color:var(--navy)">Core Team Debrief (30 Minutes):</strong><br>
+          1. Which decision did we argue about most, and what does that reveal about us?<br>
+          2. Where is a Chase Machine running in our company today, and what feeds it?<br>
+          3. Which choice looked sensible in the game but cost us later? Where are we making it now?<br>
+          4. What will each of us stop by next Monday, and how will the others know?
+        </div>
+      </div>
       <div class="callout" style="background:var(--subtle);border-color:var(--border);border-left-color:var(--sapphire)">
         <strong>Share Quick Feedback:</strong>
         <div class="setup-row" style="margin-top:8px">
