@@ -1,11 +1,16 @@
 {
   "redirects": [
-    { "source": "/ceolab", "destination": "/ceolab/", "permanent": false },
+    { "source": "/sim", "destination": "/sim/", "permanent": false },
     { "source": "/lab", "destination": "/lab/", "permanent": false },
+    { "source": "/ceolab", "destination": "/ceolab/", "permanent": false },
     { "source": "/game", "destination": "/game/", "permanent": false }
   ],
   "rewrites": [
-    { "source": "/lab/", "destination": "/game/index.html" },
-    { "source": "/lab/(.*)", "destination": "/game/$1" }
+    { "source": "/sim/", "destination": "/game/index.html" },
+    { "source": "/sim/(.*)", "destination": "/game/$1" },
+    { "source": "/lab/", "destination": "/ceolab/index.html" },
+    { "source": "/lab/facilitator.html", "destination": "/game/facilitator.html" },
+    { "source": "/lab/(.*)", "destination": "/game/$1" },
+    { "source": "/ceolab/facilitator.html", "destination": "/game/facilitator.html" }
   ]
 }
