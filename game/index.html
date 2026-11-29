@@ -2234,7 +2234,8 @@ function updateHUD() {
   document.getElementById("k-tax").style.color = s.tax >= 35 ? "var(--crimson)" : s.tax <= 10 ? "var(--emerald)" : "var(--navy)";
   document.getElementById("k-qual").textContent = `${s.qual}%`;
   document.getElementById("k-brand").textContent = `${s.brand}%`;
-  document.getElementById("k-brand-sub").textContent = s.brand >= 85 ? "Trusted Partner" : s.brand < 55 ? "“Have to manage them”" : "Stable";
+  const bLbl = s.brand >= 90 ? "Trusted Market Leader" : s.brand >= 80 ? "Reliable Partner" : s.brand >= 70 ? "Acceptable Vendor" : s.brand >= 60 ? "“Have to manage them”" : s.brand >= 50 ? "Unreliable Supplier" : "Not Worth Doing Business With";
+  document.getElementById("k-brand-sub").textContent = bLbl;
   document.getElementById("k-ws").textContent = `${s.ws}%`;
 
   const completed = s.phase === "intro" ? 0 : s.phase === "final" ? 10 : (s.phase === "review" ? s.wk : s.wk - 1);
@@ -2769,7 +2770,7 @@ function submitWeek(salesOpp = 10) {
     {
       k: `Brand Credibility (${prevBrand}% → ${s.brand}%)`,
       why: s.brand > prevBrand ? `Rose by +${s.brand - prevBrand}% from reliable delivery and disciplined leadership.` : s.brand < prevBrand ? `Fell by ${s.brand - prevBrand}% from missed deliveries, shortcuts, or reactive discounting.` : `Held steady at ${s.brand}%.`,
-      future: `Credibility directly sets your pricing power (currently ₹${unitPrice.toFixed(2)} Cr/order). Every +10% Credibility adds +2% revenue on every future order.`
+      future: `Client perception: ${s.brand >= 90 ? "Trusted Market Leader" : s.brand >= 80 ? "Reliable Partner" : s.brand >= 70 ? "Acceptable Vendor" : s.brand >= 60 ? "Have to Manage Them" : s.brand >= 50 ? "Unreliable Supplier" : "Not Worth Doing Business With"}. Credibility directly sets your pricing power (currently ₹${unitPrice.toFixed(2)} Cr/order). Every +10% Credibility adds +2% revenue on every future order.`
     },
     {
       k: `CEO Whitespace (${prevWs}% → ${s.ws}%)`,
