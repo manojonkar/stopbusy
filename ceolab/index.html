@@ -472,7 +472,7 @@ const WEEKS = [
         "id": "coords",
         "type": "opt",
         "label": "2. Follow-Up Support",
-        "desc": "Operations asks for coordinators to track overdue handoffs.",
+        "desc": "Production asks for coordinators to track overdue handoffs.",
         "opts": [
           {
             "v": "no",
@@ -1019,7 +1019,7 @@ const WEEKS = [
         "id": "rework",
         "type": "opt",
         "label": "2. Handling the Defect",
-        "desc": "How should Operations respond to the client issue?",
+        "desc": "How should Production respond to the defect?",
         "opts": [
           {
             "v": "patch",
@@ -1059,7 +1059,7 @@ const WEEKS = [
       {
         "id": "role",
         "type": "opt",
-        "label": "3. Sales vs. Operations Clash",
+        "label": "3. Sales vs. Production Clash",
         "desc": "How do you resolve the blame game in your office?",
         "opts": [
           {
@@ -1198,7 +1198,7 @@ const WEEKS = [
         "id": "calCut",
         "type": "opt",
         "label": "2. Executive Calendar",
-        "desc": "Recurring internal meetings fill 65 hours/week.",
+        "desc": "Recurring reviews are driving your 65-hour week.",
         "opts": [
           {
             "v": "keep",
@@ -1401,7 +1401,7 @@ const WEEKS = [
         "id": "reflect",
         "type": "opt",
         "label": "3. Monthly Reflection Cadence",
-        "desc": "Protected off-site strategic reflection.",
+        "desc": "How much time will you set aside to think?",
         "opts": [
           {
             "v": "zero",
@@ -2416,7 +2416,7 @@ function render() {
             &bull; <strong>Weekly Loop:</strong> Choose how many orders to accept and make 4 leadership decisions.<br>
             &bull; <strong>Capacity &amp; Growth:</strong> Follow-Up Load eats capacity (at 25% load, 10 base delivers 7). Base capacity grows: <strong>10 → 12 (W4) → 15 (W7) → 18 (W9)</strong>.<br>
             &bull; <strong>Overload &amp; Trust:</strong> Missed orders carry forward, raise Follow-Up Load, and hurt Credibility. Credibility moves both your price and incoming demand.<br>
-            &bull; <strong>Delayed Time:</strong> Some choices cost money now and pay later. Others feel good now and hurt weeks afterwards.
+            &bull; <strong>Delayed Time:</strong> Some choices cost money now and pay later. Others feel good now and hurt weeks afterwards.<br>&bull; <strong>HPO Score:</strong> Financial Health 30%, Customer &amp; Market 25%, People &amp; Culture 25%, Future &amp; Ecosystem 20%.
           </div>
           <div class="setup-row">
             <div class="setup-field"><label>Your Name (Optional)</label><input type="text" placeholder="e.g., Manoj" value="${s.ceoName}" oninput="s.ceoName=this.value.trim()"></div>
