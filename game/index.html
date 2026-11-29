@@ -2731,29 +2731,67 @@ function submitWeek(salesOpp = 10) {
   const pctMax = Math.min(100, Math.max(0, Math.round((wkProfit / maxPossible) * 100)));
 
   const badItems = logic.filter(l => l.cls === "bad" && !l.title.startsWith("Delivery Bottleneck") && !l.title.startsWith("Delayed"));
+  const wkIdx = (s.wk - 1) % 10;
+  const repeatedHabit = s.wk >= 6 && s.wrongs.length >= 4;
+  const mixedLines = [
+    "You made encouraging strides in Week 1, my friend—every journey out of BUSYness begins with a few brave choices.",
+    "Real clarity is emerging, dear friend; notice how much lighter the week felt where you trusted ownership.",
+    "You are finding your rhythm, my friend—each deliberate 'no' is quietly carving space for your best work.",
+    "Steady progress, dear friend; even partial discipline begins to quiet the noise of firefighting.",
+    "Halfway through, my friend, and your instincts are sharpening—keep trusting stillness over hurry.",
+    repeatedHabit ? "A familiar habit returned this week, dear friend—notice why the hand still reaches for urgency when a shock arrives." : "You held steady through much of the storm, my friend, though one old shortcut slipped back in.",
+    repeatedHabit ? "We have walked past this same stone before, my friend—scaling greatness asks us to choose differently the second time." : "Strong vision in Week 7, dear friend; one small compromise still echoes from the past.",
+    repeatedHabit ? "This pattern has visited us before, dear friend—calm leadership is proven when we refuse to repeat yesterday's convenience." : "Courage showed up in parts of Week 8, my friend; watch the quiet place where fear still negotiated.",
+    repeatedHabit ? "Under pressure, an old reflex knocked again, my friend—and you opened the door just a crack." : "You stood firm on much of Week 9, dear friend, even while the storm tested your resolve.",
+    repeatedHabit ? "Even near the finish line, dear friend, a familiar busywork habit tried to return—stay watchful." : "A thoughtful closing week, my friend; carry the clarity forward and leave the last small compromise behind."
+  ];
+  const weakCompanion = [
+    "Take heart, my friend—seeing the Chase Machine clearly in Week 1 is already half the awakening.",
+    "Do not be discouraged, dear friend; noticing where busyness disguises itself as growth is a priceless lesson.",
+    "Every leader learns by feeling the weight of too many yeses, my friend—next week offers a fresh slate.",
+    "Pause and breathe, dear friend; today's friction is simply showing you which root cause wants your care.",
+    "You are learning what most CEOs take years to see, my friend: a full calendar rarely leaves room for wisdom.",
+    "We have met this same hurry before, dear friend—when the storm hits, old habits feel safe even as they drain you.",
+    "Notice the pattern gently, my friend: this mistake has been repeated, and each time it asks for more of your peace.",
+    "Fear spoke loudly this week, dear friend—remember that tolerating friction today always bills you tomorrow.",
+    "A familiar reflex returned under Board pressure, my friend; true mastery begins the moment you pause before reacting.",
+    "Even in Week 10, dear friend, the lesson is generous: greatness is never lost, only waiting for a calmer choice."
+  ];
+  const onTimeLines = [
+    "Every commitment in Week 1 landed on schedule—a calm first step toward a No Follow-Up culture.",
+    "Clean, on-time execution in Week 2 shows that quiet discipline outperforms frantic chasing.",
+    "Every order arrived as promised; when reliability becomes second nature, trust sells on your behalf.",
+    "Your expanded plant flowed without a single slip—systems are beginning to carry the weight.",
+    "Zero missed deliveries this week freed your mind from apologies and returned it to strategy.",
+    "Even amidst a supplier shock, every promise held—that is the quiet strength of an eco-centric team.",
+    "Scaling smoothly with zero backlog proves that growth does not require chaos.",
+    "Drama-free delivery is the unmistakable signature of a High-Performance Organization.",
+    "While rivals discounted in haste, your unbroken reliability spoke louder than any price cut.",
+    "Ten weeks of honoured commitments—stillness and excellence now walk hand in hand."
+  ];
+  const overloadLines = [
+    `Warm reminder, my friend: ${missed} orders slipped past capacity—honouring your true limit is also leadership.`,
+    `${missed} missed deliveries this week, dear friend—saying yes beyond capacity quietly taxes tomorrow's trust.`,
+    `Overload claimed ${missed} orders; a calm 'no' at intake protects both your team and your brand.`,
+    `${missed} commitments carried into backlog, my friend—expansion only helps when intake respects real capacity.`,
+    `Notice how ${missed} slipped orders immediately pulled Follow-Up back up, dear friend.`,
+    `In a week of shocks, ${missed} missed deliveries remind us, my friend, that margin of safety is wisdom.`,
+    `This overload has visited us before, dear friend—${missed} missed orders cost far more than the revenue they promised.`,
+    `${missed} orders went unfulfilled, my friend; true courage is refusing work your system cannot honour cleanly.`,
+    `Even under market pressure, dear friend, promising ${missed} orders beyond capacity only deepens the storm.`,
+    `A gentle closing mirror, my friend: ${missed} missed orders show why sustainable pace always outlasts hurry.`
+  ];
   const monkLines = [];
   if (goodChoices === 4) { monkLines.push(W.monkGood); }
   else if (goodChoices >= 2) {
-    monkLines.push(`You planted ${goodChoices} seeds of clarity in Week ${s.wk}, yet old habits still pulled at your sleeve.`);
-    if (badItems.length) monkLines.push(`Look closely at ${badItems[0].title.split(":")[0]}—what feels convenient in the moment quietly adds weight to the weeks ahead.`);
+    monkLines.push(mixedLines[wkIdx]);
+    if (badItems.length) monkLines.push(`Reflect gently on ${badItems[0].title.split(":")[0]}—notice how a small convenience today adds quiet weight tomorrow.`);
   } else {
     monkLines.push(W.monkBad);
-    monkLines.push("Motion is not progress; when every urgent request is indulged, the organization grows busier while growing weaker.");
+    monkLines.push(weakCompanion[wkIdx]);
   }
-  const onTimeLines = [
-    "Every commitment in Week 1 was honoured on time—the quiet foundation of a No Follow-Up culture.",
-    "Zero missed deliveries in Week 2 proves that discipline, not frantic chasing, keeps promises.",
-    "Ten for ten delivered on time—when reliability becomes habit, credibility begins selling for you.",
-    "Your expanded capacity ran cleanly with zero backlog—systems are beginning to carry the load.",
-    "Consistent on-time execution frees the CEO's calendar for strategy instead of apologies.",
-    "Even through a Week 6 shock, every delivery landed on schedule—that is operational resilience.",
-    "At 15 orders a week with zero slippage, your team is scaling without adding chaos.",
-    "Steady, drama-free delivery is the clearest sign of a High-Performance Organization.",
-    "While rivals discount in panic, your 100% delivery reliability holds the room.",
-    "Ten weeks of honoured commitments—greatness is now built into your operating rhythm."
-  ];
-  if (missed > 0) monkLines.push(`Even a strong vessel takes on water when loaded beyond its waterline—${missed} missed deliveries remind us that saying no to overload is also courage.`);
-  else monkLines.push(onTimeLines[(s.wk - 1) % onTimeLines.length]);
+  if (missed > 0) monkLines.push(overloadLines[wkIdx]);
+  else monkLines.push(onTimeLines[wkIdx]);
   const monk = monkLines.join("\n");
 
   const nextCap = Math.max(2, Math.floor(baseCapFor(Math.min(10, s.wk + 1)) * (1 - s.tax / 100)));
