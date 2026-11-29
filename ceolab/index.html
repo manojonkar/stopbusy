@@ -428,6 +428,48 @@ const CXO_CAST = {
   "Board Chair":      { icon: "🏛️", img: "assets/cxo_board.jpg",      col: "#92400e", pitch: 0.82, rate: 0.90 }
 };
 
+function enrichCXOQuote(role, baseTxt) {
+  if (s.wk <= 1) return baseTxt;
+  const r = role.toLowerCase();
+  const crisis = s.tax >= 30 || s.backlog >= 3 || s.qual < 65;
+  const strong = s.wk >= 3 && s.tax <= 12 && s.qual >= 85 && s.backlog === 0;
+  let lead = "";
+  if (r.includes("production")) {
+    if (s.backlog >= 2) lead = `With ${s.backlog} orders still in backlog, the plant is under real strain. `;
+    else if (s.tax >= 30) lead = `At ${s.tax}% follow-up load, my supervisors are spending half their day chasing. `;
+    else if (strong) lead = `Zero backlog has given the floor real breathing room. `;
+  } else if (r.includes("sales")) {
+    if (s.brand < 60) lead = `Clients are pushing back hard with credibility down at ${s.brand}%. `;
+    else if (s.brand >= 85) lead = `Our ${s.brand}% credibility is making every client conversation easier. `;
+    else if (s.backlog >= 2) lead = `Accounts are calling me about delayed shipments. `;
+  } else if (r.includes("cfo")) {
+    if (s.profit < 0 || s.cash < 25) lead = `Cash is tight at ₹${s.cash} Cr and expenses are outpacing revenue. `;
+    else if (crisis) lead = `Hidden rework and chasing overhead are quietly eroding our P&L. `;
+    else if (strong) lead = `Margins look healthy at ₹${s.profit} Cr cumulative profit, so protect what is working. `;
+  } else if (r.includes("quality")) {
+    if (s.qual < 70) lead = `Quality has slipped to ${s.qual}%—defects are surfacing faster than we can patch them. `;
+    else if (s.qual >= 90) lead = `At ${s.qual}% quality, our standards are finally holding firm. `;
+  } else if (r.includes("hr")) {
+    if (s.ws < 20 || s.tax >= 30) lead = `Leaders are running on fumes with ${s.ws}% whitespace and constant firefighting. `;
+    else if (strong) lead = `Morale is noticeably calmer now that ownership is taking root. `;
+  } else if (r.includes("r&d")) {
+    if (s.ws < 20) lead = `With calendars packed at ${s.ws}% whitespace, innovation has barely any oxygen. `;
+    else if (s.qual >= 85) lead = `Our strong ${s.qual}% capability gives us a real window to build ahead. `;
+  } else if (r.includes("marketing")) {
+    if (s.brand < 65) lead = `Market perception is softening at ${s.brand}% credibility. `;
+    else if (s.brand >= 85) lead = `Our ${s.brand}% brand reputation is turning heads in the market. `;
+  } else if (r.includes("supply")) {
+    if (s.backlog >= 2 || s.tax >= 30) lead = `Urgent schedule changes are straining our supplier relationships. `;
+    else if (strong) lead = `Our predictable schedules have earned real goodwill with key vendors. `;
+  } else if (r.includes("board")) {
+    if (crisis || s.profit < s.wk * 8) lead = `The Board is uneasy with Follow-Up at ${s.tax}% and profit lagging expectations. `;
+    else if (strong) lead = `The Board is impressed with ₹${s.profit} Cr profit and zero backlog—now show us it lasts. `;
+  }
+  if (!lead) return baseTxt;
+  const cleanBase = baseTxt.replace(/^[“"]/, "").replace(/[”"]$/, "");
+  return `“${lead}${cleanBase}”`;
+}
+
 function getCXO(role) {
   for (const k of Object.keys(CXO_CAST)) {
     if (role.toLowerCase().includes(k.toLowerCase().split(" ")[0])) return { name: role, ...CXO_CAST[k] };
@@ -2688,13 +2730,14 @@ function render() {
       <div class="whisper-grid">
         ${W.whispers.map((w, wi) => {
           const c = getCXO(w.who);
-          const safeTxt = w.txt.replace(/'/g, "\'");
-          const safeWho = w.who.replace(/'/g, "\'");
+          const dynTxt = enrichCXOQuote(w.who, w.txt);
+          const safeTxt = dynTxt.replace(/'/g, "\\'");
+          const safeWho = w.who.replace(/'/g, "\\'");
           return `<div class="cxo-card" style="border-top-color:${c.col}">
             <div class="cxo-av" style="border-color:${c.col};background:${c.col}"><img src="${c.img}" alt="${w.who}"></div>
             <div class="cxo-info">
               <div class="cxo-head"><strong>${w.who}</strong><button class="cxo-spk" onclick="speakCXO('${safeWho}','${safeTxt}')">🔊 Listen</button></div>
-              <div class="cxo-txt">${w.txt}</div>
+              <div class="cxo-txt">${dynTxt}</div>
             </div>
           </div>`;
         }).join("")}
