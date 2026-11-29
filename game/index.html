@@ -280,13 +280,13 @@ img { -webkit-user-drag: none; pointer-events: none; }
 <main class="wrap">
   <div style="display:flex;align-items:stretch;gap:10px;margin-bottom:20px;flex-wrap:wrap">
   <div class="kpis" style="flex:1;min-width:260px;margin-bottom:0;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:7px">
-    <div class="kpi"><div class="lbl">Follow-Up Load</div><div class="val" id="k-tax">25%</div><div class="sub">Capacity chasing</div></div>
-    <div class="kpi"><div class="lbl">Competency Chain</div><div class="val" id="k-qual">70%</div><div class="sub">End-to-end quality</div></div>
+    <div class="kpi"><div class="lbl">Follow-Up Load</div><div class="val" id="k-tax">25%</div><div class="sub" id="k-tax-sub">Moderate Chasing</div></div>
+    <div class="kpi"><div class="lbl">Competency Chain</div><div class="val" id="k-qual">70%</div><div class="sub" id="k-qual-sub">Workable, Some Rework</div></div>
     <div class="kpi"><div class="lbl">Revenue</div><div class="val" id="k-rev">₹0 Cr</div><div class="sub">Total sales billed</div></div>
     <div class="kpi"><div class="lbl">Expenses</div><div class="val" id="k-exp">₹0 Cr</div><div class="sub">Fixed + Rework + Chase</div></div>
     <div class="kpi"><div class="lbl">Net Profit</div><div class="val" id="k-prof">₹0 Cr</div><div class="sub" id="k-cash">Cash: ₹50 Cr</div></div>
     <div class="kpi"><div class="lbl">Brand Credibility</div><div class="val" id="k-brand">70%</div><div class="sub" id="k-brand-sub">Stable</div></div>
-    <div class="kpi"><div class="lbl">CEO Whitespace</div><div class="val" id="k-ws">20%</div><div class="sub">Target: 50%+</div></div>
+    <div class="kpi"><div class="lbl">CEO Whitespace</div><div class="val" id="k-ws">20%</div><div class="sub" id="k-ws-sub">Calendar Crowded</div></div>
   </div>
   <a href="https://www.KILLBUSYness.com" target="_blank" rel="noopener" title="Visit www.KILLBUSYness.com" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;background:var(--bg);border:1.5px solid #f59e0b;border-radius:12px;padding:6px 10px;box-shadow:0 4px 14px rgba(11,37,69,0.08);flex-shrink:0">
     <img src="assets/book-cover.jpg" alt="Kill BUSYness Book Cover" style="height:86px;border-radius:5px;box-shadow:0 3px 10px rgba(0,0,0,0.25);pointer-events:auto">
@@ -2236,6 +2236,12 @@ function updateHUD() {
   document.getElementById("k-brand").textContent = `${s.brand}%`;
   const bLbl = s.brand >= 90 ? "Trusted Market Leader" : s.brand >= 80 ? "Reliable Partner" : s.brand >= 70 ? "Acceptable Vendor" : s.brand >= 60 ? "“Have to manage them”" : s.brand >= 50 ? "Unreliable Supplier" : "Not Worth Doing Business With";
   document.getElementById("k-brand-sub").textContent = bLbl;
+  const tSub = document.getElementById("k-tax-sub");
+  if (tSub) tSub.textContent = s.tax === 0 ? "True NFR Culture" : s.tax <= 10 ? "High Ownership" : s.tax <= 25 ? "Moderate Chasing" : s.tax <= 45 ? "Chase Machine Active" : "Firefighting Crisis";
+  const qSub = document.getElementById("k-qual-sub");
+  if (qSub) qSub.textContent = s.qual >= 90 ? "World-Class Execution" : s.qual >= 80 ? "Strong & Consistent" : s.qual >= 70 ? "Workable, Some Rework" : s.qual >= 55 ? "Fragile — High Rework" : "Broken Chain";
+  const wSub = document.getElementById("k-ws-sub");
+  if (wSub) wSub.textContent = s.ws >= 60 ? "Strategic Architect" : s.ws >= 50 ? "Clarity Dividend Active" : s.ws >= 30 ? "Building Space" : s.ws >= 20 ? "Calendar Crowded" : "11 PM Boardroom Trap";
   document.getElementById("k-ws").textContent = `${s.ws}%`;
 
   const completed = s.phase === "intro" ? 0 : s.phase === "final" ? 10 : (s.phase === "review" ? s.wk : s.wk - 1);
