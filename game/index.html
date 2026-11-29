@@ -239,6 +239,10 @@ img { -webkit-user-drag: none; pointer-events: none; }
   .cert-printable { position: absolute; left: 0; top: 0; width: 100%; }
 }
 
+.kpi { padding: 8px 9px !important; }
+.kpi .lbl { font-size: 0.62rem !important; letter-spacing: 0.04em !important; }
+.kpi .val { font-size: 1.25rem !important; }
+.kpi .sub { font-size: 0.65rem !important; }
 </style>
 </head>
 <body>
@@ -274,8 +278,8 @@ img { -webkit-user-drag: none; pointer-events: none; }
 </div>
 
 <main class="wrap">
-  <div style="display:flex;align-items:stretch;gap:14px;margin-bottom:20px;flex-wrap:wrap">
-  <div class="kpis" style="flex:1;min-width:260px;margin-bottom:0;grid-template-columns:repeat(auto-fit,minmax(115px,1fr))">
+  <div style="display:flex;align-items:stretch;gap:10px;margin-bottom:20px;flex-wrap:wrap">
+  <div class="kpis" style="flex:1;min-width:260px;margin-bottom:0;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:7px">
     <div class="kpi"><div class="lbl">Follow-Up Load</div><div class="val" id="k-tax">25%</div><div class="sub">Capacity chasing</div></div>
     <div class="kpi"><div class="lbl">Competency Chain</div><div class="val" id="k-qual">70%</div><div class="sub">End-to-end quality</div></div>
     <div class="kpi"><div class="lbl">Revenue</div><div class="val" id="k-rev">₹0 Cr</div><div class="sub">Total sales billed</div></div>
