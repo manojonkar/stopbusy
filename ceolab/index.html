@@ -256,7 +256,6 @@ img { -webkit-user-drag: none; pointer-events: none; }
       </div>
     </div>
     <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-      <a href="https://www.KILLBUSYness.com" target="_blank" rel="noopener" title="Visit www.KILLBUSYness.com" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none;background:rgba(255,255,255,0.1);padding:3px 8px 3px 4px;border-radius:7px;border:1px solid rgba(255,255,255,0.22)"><img src="assets/book-cover.jpg" alt="Kill BUSYness Book" style="height:30px;border-radius:3px;box-shadow:0 2px 6px rgba(0,0,0,0.3)"><span style="color:#fde68a;font-size:0.72rem;font-weight:700">Book ↗</span></a>
       <img src="assets/mi-logo.jpeg" alt="MI Logo" style="height:30px;border-radius:5px;background:#fff;padding:2px 5px">
       <button class="nav-btn" id="theme-btn" onclick="toggleTheme()">🌙 Dark</button>
       <button class="nav-btn" id="snd-btn" onclick="toggleSound()">🔊 Sound &amp; Monk: ON</button>
@@ -276,7 +275,8 @@ img { -webkit-user-drag: none; pointer-events: none; }
 </div>
 
 <main class="wrap">
-  <div class="kpis">
+  <div style="display:flex;align-items:stretch;gap:14px;margin-bottom:20px;flex-wrap:wrap">
+  <div class="kpis" style="flex:1;min-width:260px;margin-bottom:0;grid-template-columns:repeat(auto-fit,minmax(115px,1fr))">
     <div class="kpi"><div class="lbl">Follow-Up Load</div><div class="val" id="k-tax">25%</div><div class="sub">Capacity chasing</div></div>
     <div class="kpi"><div class="lbl">Competency Chain</div><div class="val" id="k-qual">70%</div><div class="sub">End-to-end quality</div></div>
     <div class="kpi"><div class="lbl">Revenue</div><div class="val" id="k-rev">₹0 Cr</div><div class="sub">Total sales billed</div></div>
@@ -285,6 +285,11 @@ img { -webkit-user-drag: none; pointer-events: none; }
     <div class="kpi"><div class="lbl">Brand Credibility</div><div class="val" id="k-brand">70%</div><div class="sub" id="k-brand-sub">Stable</div></div>
     <div class="kpi"><div class="lbl">CEO Whitespace</div><div class="val" id="k-ws">20%</div><div class="sub">Target: 50%+</div></div>
     <div class="kpi" style="border-top:3px solid #f59e0b;background:rgba(245,158,11,0.12)"><div class="lbl" style="color:#b45309">HPO Score</div><div class="val" id="k-hpo" style="color:#b45309">62/100</div><div class="sub">4-Pillar Scorecard</div></div>
+  </div>
+  <a href="https://www.KILLBUSYness.com" target="_blank" rel="noopener" title="Visit www.KILLBUSYness.com" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;background:var(--bg);border:1.5px solid #f59e0b;border-radius:12px;padding:6px 10px;box-shadow:0 4px 14px rgba(11,37,69,0.08);flex-shrink:0">
+    <img src="assets/book-cover.jpg" alt="Kill BUSYness Book Cover" style="height:86px;border-radius:5px;box-shadow:0 3px 10px rgba(0,0,0,0.25);pointer-events:auto">
+    <span style="font-size:0.68rem;font-weight:800;color:var(--navy);margin-top:4px;letter-spacing:0.03em">The Book ↗</span>
+  </a>
   </div>
 
   <section class="screen" id="stage"></section>
