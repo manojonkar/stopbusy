@@ -577,7 +577,7 @@ const WEEKS = [
     "focus": "Week 1 Kickoff",
     "kicker": "Week 1 of 10 • Week 1 Kickoff & Rising Demand",
     "title": "Strong Demand, Tight Deadlines",
-    "lead": "<p>Monday, Week 1. You are the CEO.</p><p>Demand is healthy. Your company is busy, perhaps too busy. Like many companies, it runs on reminders.</p><p>Your Production Head spends half the week chasing overdue handoffs and wants to hire coordinators now. A flagship project starts soon, and it has no Lead Engineer. Meetings run long, and they end without owners.</p><p>What you decide today becomes the operating tone.</p>",
+    "lead": "<p>Monday, Week 1. You are the CEO.</p><p>Demand is healthy. Your company is busy, perhaps too busy. Like many companies, it runs on reminders.</p><p>Your Production Head spends half the week chasing overdue commitments and wants to hire coordinators now. A flagship project starts soon, and it has no Lead Engineer. Meetings run long, and they end without owners.</p><p>What you decide today becomes the operating tone.</p>",
     "whispers": [
       {
         "who": "Production Head",
@@ -607,11 +607,11 @@ const WEEKS = [
         "id": "coords",
         "type": "opt",
         "label": "2. Follow-Up Support",
-        "desc": "Production asks for coordinators to track overdue handoffs.",
+        "desc": "Production asks for coordinators to track overdue commitments.",
         "opts": [
           {
             "v": "no",
-            "t": "No coordinators: each owner must close their own handoffs",
+            "t": "No coordinators: each owner must close their own commitments",
             "dTax": -7,
             "ok": true,
             "ch": "Ch 1 & 8 (NFR)",
@@ -620,7 +620,7 @@ const WEEKS = [
           },
           {
             "v": "one",
-            "t": "One coordinator for 30 days while owners reset handoffs",
+            "t": "One coordinator for 30 days while owners reset commitments",
             "dTax": 3,
             "ok": false,
             "ch": "Ch 1 (Chase Machine)",
@@ -629,12 +629,12 @@ const WEEKS = [
           },
           {
             "v": "yes",
-            "t": "Two coordinators to track handoffs daily and protect dates",
+            "t": "Two coordinators to track commitments daily and protect dates",
             "dTax": 10,
             "ok": false,
             "ch": "Ch 1 (Chase Machine)",
             "recT": "Hired 2 Coordinators",
-            "recI": "Two full-time chasers make late handoffs normal. The Chase Machine grows and eats capacity."
+            "recI": "Two full-time chasers make late commitments normal. The Chase Machine grows and eats capacity."
           }
         ]
       },
@@ -1592,7 +1592,7 @@ const WEEKS = [
             "dTax": -7,
             "ok": true,
             "ch": "Ch 6 (Shared Ownership)",
-            "recI": "Shared customer outcomes make every handoff everyone's concern. Follow-up falls."
+            "recI": "Shared customer outcomes make every commitment everyone's concern. Follow-up falls."
           }
         ]
       },
