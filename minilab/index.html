@@ -235,10 +235,30 @@ body { -webkit-user-select: none; -moz-user-select: none; user-select: none; }
 input, textarea, select { -webkit-user-select: text; -moz-user-select: text; user-select: text; }
 img { -webkit-user-drag: none; pointer-events: none; }
 @media print {
+  @page { size: A5 landscape; margin: 0; }
   body * { visibility: hidden !important; }
-  .cert-printable, .cert-printable * { visibility: visible !important; }
-  .cert-printable { position: absolute; left: 0; top: 0; width: 100%; }
+  #a5-cert-print, #a5-cert-print * { visibility: visible !important; }
+  #a5-cert-print {
+    display: block !important;
+    position: fixed !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 210mm !important;
+    height: 148mm !important;
+    background: radial-gradient(circle at 50% 35%, #ffffff 0%, #fffdf7 70%, #fef9e7 100%) !important;
+    padding: 7mm !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
 }
+#a5-cert-print { display: none; }
+.a5-outer { width: 100%; height: 100%; border: 2.5px solid #0b2545; padding: 2.5mm; position: relative; }
+.a5-inner { width: 100%; height: 100%; border: 1.5px solid #d97706; padding: 6.5mm 10mm 6mm; display: flex; flex-direction: column; justify-content: space-between; position: relative; }
+.a5-corner { position: absolute; width: 12px; height: 12px; border-color: #d97706; border-style: solid; }
+.a5-tl { top: -2px; left: -2px; border-width: 3px 0 0 3px; }
+.a5-tr { top: -2px; right: -2px; border-width: 3px 3px 0 0; }
+.a5-bl { bottom: -2px; left: -2px; border-width: 0 0 3px 3px; }
+.a5-br { bottom: -2px; right: -2px; border-width: 0 3px 3px 0; }
 
 .kpi { padding: 8px 9px !important; }
 .kpi .lbl { font-size: 0.62rem !important; letter-spacing: 0.04em !important; }
@@ -2835,7 +2855,45 @@ function render() {
         <a href="https://www.stopbusy.com/ceolab/" style="display:inline-block;padding:12px 18px;border-radius:10px;background:#d97706;color:#fff;font-weight:700;text-decoration:none;font-size:0.92rem">🚀 Play Full 10-Week CEO Lab &rarr;</a>
         <button class="btn-sec" onclick="shareWhatsApp()">💬 Share on WhatsApp</button>
         <button class="btn-sec" onclick="shareLinkedIn()">💼 Share on LinkedIn</button>
-        <button class="btn-sec" onclick="window.print()">🖨 Download Certificate</button>
+        <button class="btn-sec" onclick="window.print()">🖨 Download A5 Certificate</button>
+      </div>
+      <div id="a5-cert-print">
+        <div class="a5-outer"><div class="a5-inner">
+          <div class="a5-corner a5-tl"></div><div class="a5-corner a5-tr"></div><div class="a5-corner a5-bl"></div><div class="a5-corner a5-br"></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e2e8f0;padding-bottom:3.5mm">
+            <div style="width:34mm;display:flex;align-items:center;flex-shrink:0"><img src="assets/emblem_circle.png" alt="KILL BUSYness Emblem" style="width:14.5mm;height:14.5mm;border-radius:50%;border:2px solid #d97706;object-fit:cover;background:#fff"></div>
+            <div style="text-align:center;flex:1;padding:0 6px">
+              <div style="font-family:'Playfair Display',serif;font-size:16pt;font-weight:700;color:#0b2545;line-height:1.1">KILL <em style="font-style:normal;color:#dc2626">BUSY</em>ness</div>
+              <div style="font-size:7.8pt;font-weight:700;color:#475569;letter-spacing:0.08em;text-transform:uppercase;margin-top:2px">Build High Performance Organizations</div>
+            </div>
+            <div style="width:34mm;display:flex;align-items:center;justify-content:flex-end;flex-shrink:0"><img src="assets/mi-logo.jpeg" alt="Management Innovations" style="height:10.5mm;border-radius:4px;background:#fff;padding:1.5px 4px;border:none"></div>
+          </div>
+          <div style="text-align:center;padding:2mm 4mm">
+            <div style="font-size:8.5pt;font-weight:800;letter-spacing:0.22em;text-transform:uppercase;color:#b45309;margin-bottom:2.5mm">Certificate of Executive Completion</div>
+            <div style="font-size:9.5pt;color:#475569;font-style:italic;font-family:'Playfair Display',serif;margin-bottom:2mm">This is proudly presented to</div>
+            <div style="font-family:'Playfair Display',serif;font-size:25pt;font-weight:700;color:#0b2545;line-height:1.15;display:inline-block;border-bottom:1.5px solid #d97706;padding:0 12mm 1.5mm;margin-bottom:3.5mm">${(s.ceoName || "Executive Leader").replace(/</g, "&lt;")}</div>
+            <p style="font-size:9.2pt;line-height:1.55;color:#1e293b;max-width:158mm;margin:0 auto">for successfully completing the <strong style="color:#0b2545">KILL BUSYness Executive Simulation</strong>, demonstrating leadership commitment to eliminating operational BUSYness, building No-Follow-Up accountability, and architecting a High-Performance Organization.</p>
+          </div>
+          <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:10mm;padding-top:3mm;border-top:1px solid #e2e8f0">
+            <div style="flex:1;text-align:center">
+              <div style="border-bottom:1px solid #0b2545;height:7mm;margin-bottom:1.5mm;display:flex;align-items:flex-end;justify-content:center;font-family:'Playfair Display',serif;font-style:italic;font-size:11pt;color:#0b2545;padding-bottom:1mm">${new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</div>
+              <div style="font-size:7.5pt;font-weight:700;color:#0b2545;text-transform:uppercase;letter-spacing:0.05em">Date of Completion</div>
+              <div style="font-size:6.8pt;color:#64748b">Executive Leadership Cohort</div>
+            </div>
+            <div style="flex:0 0 auto;display:flex;align-items:center;gap:3.5mm">
+              <img src="assets/book-cover.jpg" alt="KILL BUSYness Book Cover" style="height:19mm;border-radius:3px;border:1.5px solid #d97706;box-shadow:0 3px 8px rgba(11,37,69,0.2)">
+              <div style="text-align:left">
+                <div style="display:inline-block;background:linear-gradient(135deg,#0b2545,#1e3a8a);color:#fde68a;font-size:7pt;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;padding:2mm 4.5mm;border-radius:999px;border:1.5px solid #f59e0b">★ Verified Completion ★</div>
+                <div style="font-size:7.2pt;font-weight:700;color:#0b2545;margin-top:1.5mm">www.KILLBUSYness.com</div>
+              </div>
+            </div>
+            <div style="flex:1;text-align:center">
+              <div style="border-bottom:1px solid #0b2545;height:7mm;margin-bottom:1.5mm;display:flex;align-items:flex-end;justify-content:center;font-family:'Playfair Display',serif;font-style:italic;font-size:11pt;color:#0b2545;padding-bottom:1mm">Manoj Onkar</div>
+              <div style="font-size:7.5pt;font-weight:700;color:#0b2545;text-transform:uppercase;letter-spacing:0.05em">Author &amp; Founder</div>
+              <div style="font-size:6.8pt;color:#64748b">Management Innovations</div>
+            </div>
+          </div>
+        </div></div>
       </div>`;
     return;
   }
