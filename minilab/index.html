@@ -2531,19 +2531,45 @@ const SIM_START_TS = Date.now();
 function copyPromoCode() {
   navigator.clipboard.writeText("CEOLAB").then(() => alert("Discount code CEOLAB copied! Use it at www.KILLBUSYness.com for 10% off."));
 }
-function shareWhatsApp() {
-  const url = `${window.location.origin}${window.location.pathname}`;
-  const msg = `I just completed the KILL BUSYness CEO Simulation (Net Profit: ₹${s.profit} Cr / ₹111 Cr Max)! Test your leadership against BUSYness in 12 minutes: ${url}`;
-  window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+let lastShareTs = 0;
+function isHumanShareAllowed(ev) {
+  if (ev && ev.isTrusted === false) return false;
+  if (Date.now() - SIM_START_TS < 15000) return false;
+  if (Date.now() - lastShareTs < 2500) return false;
+  lastShareTs = Date.now();
+  return true;
 }
-function shareLinkedIn() {
-  const url = `${window.location.origin}${window.location.pathname}`;
-  window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`, "_blank");
+function getShareUrl() {
+  const path = window.location.pathname || "";
+  if (path.includes("minilab")) return "https://www.stopbusy.com/minilab/";
+  return "https://www.KILLBUSYness.com/ceolab";
 }
-
-function copyShare() {
-  const txt = `I just completed The KILL BUSYness Engine (${s.industry})!\n🏆 Profit: ₹${s.profit} Cr / ₹111 Cr Max\n⚡ Follow-Up Load: ${s.tax}% | 🌟 Credibility: ${s.brand}% | 🧭 Reflection Space: ${s.ws}%\nPlay here: ${window.location.origin}${window.location.pathname}${s.teamCode ? '?team=' + encodeURIComponent(s.teamCode) : ''}`;
-  navigator.clipboard.writeText(txt).then(() => alert("Executive Scorecard copied! Paste it into WhatsApp or LinkedIn."));
+function shareWhatsApp(ev) {
+  if (!isHumanShareAllowed(ev)) return;
+  const url = getShareUrl();
+  const msg = `Just completed the KILL BUSYness Executive Simulation — and I genuinely enjoyed it!\n\nIt's a sharp, eye-opening leadership mirror that shows how everyday "sensible" habits quietly create follow-up overload, rework, and firefighting — and what it really takes to build a calm, High-Performance Organization.\n\nWorth 15 minutes of your week. Try it out and see how your leadership instincts hold up:\n${url}`;
+  window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+}
+function shareLinkedIn(ev) {
+  if (!isHumanShareAllowed(ev)) return;
+  const url = getShareUrl();
+  const post = `I just completed the KILL BUSYness Executive Simulation (based on Kill BUSYness: Build High-Performance Organizations by Manoj Onkar).\n\nWhat made it genuinely valuable — and surprisingly fun — was seeing how small, well-intentioned leadership shortcuts quietly compound into a "Chase Machine," while disciplined ownership, quality, and reflection space transform the entire organization.\n\nIf you lead a business or a core team, I highly recommend experiencing it yourself (and sharing it with your leadership team for a 30-minute debrief):\n${url}\n\n#KillBUSYness #HighPerformanceOrganizations #ExecutiveLeadership #NoFollowUp`;
+  try { navigator.clipboard.writeText(post); } catch (e) {}
+  window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`, "_blank", "noopener");
+  alert("Your LinkedIn post text has been copied! Paste it into LinkedIn (and attach your A5 Certificate if you like).");
+}
+function shareEmail(ev) {
+  if (!isHumanShareAllowed(ev)) return;
+  const url = getShareUrl();
+  const subj = "I just tried the KILL BUSYness Executive Simulation — worth 15 minutes!";
+  const body = `I just completed the KILL BUSYness Executive Simulation (based on Kill BUSYness: Build High-Performance Organizations by Manoj Onkar).\n\nWhat made it genuinely valuable — and surprisingly fun — was seeing how small, well-intentioned leadership shortcuts quietly compound into a "Chase Machine," while disciplined ownership, quality, and reflection space transform the entire organization.\n\nIf you lead a business or a core team, I highly recommend experiencing it yourself (and sharing it with your leadership team for a 30-minute debrief):\n${url}`;
+  window.location.href = `mailto:?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+}
+function copyShare(ev) {
+  if (!isHumanShareAllowed(ev)) return;
+  const url = getShareUrl();
+  const txt = `Just completed the KILL BUSYness Executive Simulation — and I genuinely enjoyed it!\n\nIt's a sharp, eye-opening leadership mirror that shows how everyday "sensible" habits quietly create follow-up overload, rework, and firefighting — and what it really takes to build a calm, High-Performance Organization.\n\nTry it out here: ${url}`;
+  navigator.clipboard.writeText(txt).then(() => alert("Share message copied (no scores included)! Paste it anywhere or attach your A5 Certificate."));
 }
 
 function createTeamLink() {
@@ -2848,14 +2874,15 @@ function render() {
           <strong>Want to go deeper?</strong> Visit <a href="https://www.KILLBUSYness.com" target="_blank" rel="noopener" style="color:#fde68a;font-weight:700">www.KILLBUSYness.com</a> to access the <strong>eBook</strong>, <strong>Audiobook</strong>, <strong>Organizational BUSYness Audit</strong>, and executive transformation resources.
         </div>
       </div>
+      <div style="font-size:0.84rem;color:var(--muted);margin-top:14px;margin-bottom:-8px">✨ <strong>Share your experience</strong> (no scores are ever shared) — and feel free to attach your A5 Certificate!</div>
       <div class="btn-row">
         <button class="btn-main" onclick="init(true)">${s.profit >= 111 ? "Play Again (Maximum Achieved!)" : `Play Again &amp; Beat ₹${Math.max(111, s.profit)} Cr`}</button>
-        <button class="btn-sec" onclick="copyShare()">📤 Copy Scorecard</button>
-        <button class="btn-sec" onclick="createTeamLink()">👥 Challenge Core Team</button>
-        <a href="https://www.stopbusy.com/ceolab/" style="display:inline-block;padding:12px 18px;border-radius:10px;background:#d97706;color:#fff;font-weight:700;text-decoration:none;font-size:0.92rem">🚀 Play Full 10-Week CEO Lab &rarr;</a>
-        <button class="btn-sec" onclick="shareWhatsApp()">💬 Share on WhatsApp</button>
-        <button class="btn-sec" onclick="shareLinkedIn()">💼 Share on LinkedIn</button>
         <button class="btn-sec" onclick="window.print()">🖨 Download A5 Certificate</button>
+        <button class="btn-sec" onclick="shareWhatsApp(event)">💬 Share on WhatsApp</button>
+        <button class="btn-sec" onclick="shareLinkedIn(event)">💼 Share on LinkedIn</button>
+        <button class="btn-sec" onclick="shareEmail(event)">✉️ Share via Email</button>
+        <button class="btn-sec" onclick="copyShare(event)">📋 Copy Share Message</button>
+        <button class="btn-sec" onclick="createTeamLink()">👥 Challenge Core Team</button>
       </div>
       <div id="a5-cert-print">
         <div class="a5-outer"><div class="a5-inner">
