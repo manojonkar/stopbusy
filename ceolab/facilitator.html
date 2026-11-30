@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Facilitator Cohort Dashboard — The KILL BUSYness Engine</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#fff; --canvas:#f1f5f9; --subtle:#f8fafc; --border:#e2e8f0; --navy:#0b2545; --sapphire:#1d4ed8; --gold:#d97706; --gold-bg:#fffbeb; --emerald:#059669; --crimson:#dc2626; --muted:#64748b; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--canvas); color:#0f172a; font-family:'Inter',sans-serif; font-size:15px; line-height:1.5; }
+.nav { background:var(--navy); color:#fff; padding:14px 28px; }
+.nav-in { max-width:1360px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+.brand { display:flex; align-items:center; gap:12px; }
+.brand strong { font-family:'Playfair Display',serif; font-size:1.25rem; }
+.brand span { display:block; font-size:0.72rem; color:#93c5fd; text-transform:uppercase; letter-spacing:0.08em; }
+.wrap { max-width:1360px; margin:24px auto 60px; padding:0 24px; }
+.card { background:var(--bg); border:1px solid var(--border); border-radius:14px; padding:26px 30px; box-shadow:0 6px 24px rgba(11,37,69,0.05); margin-bottom:20px; }
+.controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:18px; }
+input { padding:10px 14px; border:1.5px solid #cbd5e1; border-radius:9px; font-size:0.96rem; min-width:190px; }
+button { padding:10px 18px; border-radius:9px; font-weight:700; font-size:0.9rem; cursor:pointer; border:none; }
+.btn-p { background:linear-gradient(135deg,var(--navy),var(--sapphire)); color:#fff; }
+.btn-s { background:var(--subtle); border:1.5px solid #cbd5e1; color:var(--navy); }
+.kpis { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; margin-bottom:20px; }
+.kpi { background:var(--gold-bg); border:1px solid #fde68a; border-top:4px solid var(--gold); border-radius:10px; padding:12px 14px; }
+.kpi .lbl { font-size:0.68rem; text-transform:uppercase; color:var(--muted); font-weight:700; }
+.kpi .val { font-family:'Playfair Display',serif; font-size:1.55rem; font-weight:700; color:#92400e; margin-top:2px; }
+table { width:100%; border-collapse:collapse; font-size:0.9rem; }
+th, td { padding:11px 10px; border-bottom:1px solid var(--border); text-align:left; }
+th { font-size:0.72rem; text-transform:uppercase; color:var(--muted); background:var(--subtle); }
+.badge-g { background:#ecfdf5; color:var(--emerald); padding:3px 8px; border-radius:999px; font-weight:700; font-size:0.78rem; }
+.badge-r { background:#fef2f2; color:var(--crimson); padding:3px 8px; border-radius:999px; font-weight:700; font-size:0.78rem; }
+@media (max-width:820px) { .kpis { grid-template-columns:repeat(2,1fr); } }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-in">
+    <div class="brand">
+      <img src="assets/emblem_circle.png" alt="Lion Emblem" style="width:40px;height:40px;border-radius:50%;border:2px solid #f59e0b;background:#fff">
+      <div><strong>Facilitator Cohort Control Room</strong><span>The KILL BUSYness Engine (V5.0) • Secure Live Benchmarking</span></div>
+    </div>
+    <a href="index.html" style="color:#fde68a;text-decoration:none;font-weight:700;font-size:0.9rem">← Back to Simulation</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="card">
+    <div class="controls">
+      <input id="pass-in" type="password" placeholder="Facilitator Passcode" aria-label="Facilitator Passcode">
+      <input id="code-in" type="text" placeholder="Cohort Code (blank = ALL)" aria-label="Cohort Code">
+      <button class="btn-p" onclick="loadCohort()">Load Live Cohort</button>
+      <button class="btn-s" onclick="copyInvite()">📋 Copy Cohort Invite Link</button>
+      <button class="btn-s" onclick="exportCSV()">📥 Summary CSV (Excel)</button>
+      <button class="btn-s" onclick="exportActionsCSV()">📊 Full Actions &amp; Scores CSV</button>
+      <button class="btn-s" onclick="window.print()">🖨 Print Cohort Report</button>
+      <span id="status" style="font-size:0.86rem;color:var(--muted);font-weight:600"></span>
+    </div>
+
+    <div id="heatmap-box" style="display:none;background:#f8fafc;border:1.5px solid #cbd5e1;border-left:5px solid #0b2545;border-radius:10px;padding:14px 18px;margin-bottom:18px">
+      <div style="font-size:0.74rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:#0b2545;margin-bottom:8px">🔥 Cohort Decision Heatmap (Most Common BUSYness Traps)</div>
+      <div id="heatmap-rows" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;font-size:0.84rem"></div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="lbl">Total Leaders</div><div class="val" id="c-tot">0</div></div>
+      <div class="kpi"><div class="lbl">Avg Net Profit</div><div class="val" id="c-prof">₹0 Cr</div></div>
+      <div class="kpi"><div class="lbl">Avg Follow-Up</div><div class="val" id="c-tax">0%</div></div>
+      <div class="kpi"><div class="lbl">Avg Credibility</div><div class="val" id="c-brand">0%</div></div>
+      <div class="kpi"><div class="lbl">Avg Whitespace</div><div class="val" id="c-ws">0%</div></div>
+    </div>
+
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr><th>Rank</th><th>Leader</th><th>Cohort</th><th>Industry</th><th>Net Profit</th><th>Rev / Exp</th><th>Follow-Up</th><th>Quality</th><th>Credibility</th><th>Whitespace</th><th>Rating &amp; Feedback</th><th>Dossier</th></tr>
+        </thead>
+        <tbody id="rows"><tr><td colspan="12" style="text-align:center;color:var(--muted);padding:24px">Enter your Facilitator Passcode and click "Load Live Cohort".</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<div id="dossier-modal" style="display:none;position:fixed;inset:0;background:rgba(11,37,69,0.75);backdrop-filter:blur(4px);z-index:200;overflow-y:auto;padding:24px">
+  <div style="background:#fff;max-width:960px;margin:0 auto;border-radius:16px;padding:28px 32px;box-shadow:0 24px 60px rgba(0,0,0,0.35)">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;border-bottom:2px solid var(--border);padding-bottom:12px">
+      <strong style="font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--navy)">Executive Player Dossier</strong>
+      <div style="display:flex;gap:8px">
+        <button class="btn-p" onclick="window.print()">🖨 Print / Save PDF</button>
+        <button class="btn-s" onclick="document.getElementById('dossier-modal').style.display='none'">✕ Close</button>
+      </div>
+    </div>
+    <div id="dossier-body"></div>
+  </div>
+</div>
+
+<script>
+const SB_URL = "https://oictzdcrdqgwawezwjzr.supabase.co";
+const SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9pY3R6ZGNyZHFnd2F3ZXp3anpyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU5OTc5MzQsImV4cCI6MjEwMTU3MzkzNH0._-QPa4TDifIriTJlcuP05w6eCPnXUjcFDQNcFEQ0kB8";
+let lastData = [];
+
+function escHtml(v) {
+  return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+async function loadCohort() {
+  const pass = document.getElementById("pass-in").value.trim() || sessionStorage.getItem("kb_fac_pass") || "";
+  const code = document.getElementById("code-in").value.trim().toUpperCase();
+  const st = document.getElementById("status");
+  if (!pass) { st.textContent = "🔒 Enter your Facilitator Passcode first."; return; }
+  st.textContent = "Loading...";
+  try {
+    const res = await fetch(`${SB_URL}/rest/v1/rpc/get_cohort_runs`, {
+      method: "POST",
+      headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_passcode: pass, p_team_code: code })
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.message || "Invalid passcode or run V5.0 SQL in Supabase.");
+    }
+    sessionStorage.setItem("kb_fac_pass", pass);
+    const data = await res.json();
+    lastData = data;
+    st.textContent = `Loaded ${data.length} run(s) • Updated ${new Date().toLocaleTimeString()}`;
+    renderTable(data);
+    renderHeatmap(data);
+  } catch (e) {
+    st.textContent = "⚠️ " + e.message;
+  }
+}
+
+function extractChoices(r) {
+  if (!r || !r.choices_json) return [];
+  if (Array.isArray(r.choices_json)) return r.choices_json;
+  if (Array.isArray(r.choices_json.choices)) return r.choices_json.choices;
+  return [];
+}
+function extractHistory(r) {
+  if (!r || !r.choices_json || Array.isArray(r.choices_json)) return [];
+  return Array.isArray(r.choices_json.history) ? r.choices_json.history : [];
+}
+
+function renderHeatmap(data) {
+  const box = document.getElementById("heatmap-box");
+  const rows = document.getElementById("heatmap-rows");
+  const stats = {};
+  data.forEach(r => {
+    const arr = extractChoices(r);
+    arr.forEach(c => {
+      const key = `W${c.wk}: ${c.lever}`;
+      if (!stats[key]) stats[key] = { tot: 0, traps: 0 };
+      stats[key].tot++;
+      if (!c.ok) stats[key].traps++;
+    });
+  });
+  const top = Object.entries(stats).map(([k, v]) => ({ k, pct: Math.round((v.traps / v.tot) * 100), n: v.tot })).sort((a, b) => b.pct - a.pct).slice(0, 6);
+  if (!top.length) { box.style.display = "none"; return; }
+  box.style.display = "block";
+  rows.innerHTML = top.map(t => `<div style="background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px"><strong>${escHtml(t.k)}</strong><br><span style="color:${t.pct >= 50 ? '#dc2626' : '#059669'};font-weight:700">${t.pct}% chose BUSYness Trap</span> <span style="color:#64748b">(${t.n} leaders)</span></div>`).join("");
+}
+
+function renderTable(data) {
+  document.getElementById("c-tot").textContent = data.length;
+  if (!data.length) {
+    document.getElementById("rows").innerHTML = '<tr><td colspan="11" style="text-align:center;color:var(--muted);padding:24px">No completed runs found for this cohort yet.</td></tr>';
+    return;
+  }
+  const avg = k => Math.round(data.reduce((a, b) => a + (b[k] || 0), 0) / data.length);
+  document.getElementById("c-prof").textContent = `₹${avg('net_profit')} Cr`;
+  document.getElementById("c-tax").textContent = `${avg('follow_up')}%`;
+  document.getElementById("c-brand").textContent = `${avg('credibility')}%`;
+  document.getElementById("c-ws").textContent = `${avg('whitespace')}%`;
+
+  document.getElementById("rows").innerHTML = data.map((r, i) => `
+    <tr>
+      <td><strong>#${i + 1}</strong></td>
+      <td><strong>${escHtml(r.ceo_name || 'Anonymous')}</strong></td>
+      <td>${escHtml(r.team_code || 'GLOBAL')}</td>
+      <td>${escHtml(r.industry || '-')}</td>
+      <td><strong>₹${Number(r.net_profit) || 0} Cr</strong></td>
+      <td>₹${Number(r.total_rev) || 0} / ₹${Number(r.total_exp) || 0}</td>
+      <td><span class="${(Number(r.follow_up) || 0) <= 10 ? 'badge-g' : 'badge-r'}">${Number(r.follow_up) || 0}%</span></td>
+      <td>${Number(r.quality) || 0}%</td>
+      <td>${Number(r.credibility) || 0}%</td>
+      <td>${Number(r.whitespace) || 0}%</td>
+      <td style="font-size:0.82rem">${r.feedback_rating ? `★${Number(r.feedback_rating)}/5 ` : ''}${escHtml(r.feedback_note || '-')}</td>
+      <td><button class="btn-s" style="padding:6px 10px;font-size:0.78rem" onclick="openDossier(${i})">📄 Dossier</button></td>
+    </tr>
+  `).join("");
+}
+
+function openDossier(idx) {
+  const r = lastData[idx];
+  if (!r) return;
+  const choices = extractChoices(r);
+  const history = extractHistory(r);
+  const meta = (!Array.isArray(r.choices_json) && r.choices_json) ? r.choices_json : {};
+  const rights = choices.filter(c => c.ok).length;
+  const body = document.getElementById("dossier-body");
+  body.innerHTML = `
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:16px">
+      <div style="background:var(--subtle);border:1px solid var(--border);border-radius:10px;padding:10px 12px"><div style="font-size:0.7rem;color:var(--muted);text-transform:uppercase;font-weight:700">Leader</div><strong>${escHtml(r.ceo_name || 'Anonymous')}</strong><div style="font-size:0.78rem;color:var(--muted)">${escHtml(r.industry || '-')} • ${escHtml(r.team_code || 'GLOBAL')}</div></div>
+      <div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;padding:10px 12px"><div style="font-size:0.7rem;color:var(--muted);text-transform:uppercase;font-weight:700">Net Profit</div><strong style="font-size:1.2rem;color:#047857">₹${Number(r.net_profit)||0} Cr</strong><div style="font-size:0.78rem">Rev ₹${Number(r.total_rev)||0} / Exp ₹${Number(r.total_exp)||0}</div></div>
+      <div style="background:var(--subtle);border:1px solid var(--border);border-radius:10px;padding:10px 12px"><div style="font-size:0.7rem;color:var(--muted);text-transform:uppercase;font-weight:700">Final KPIs</div><strong>FU ${Number(r.follow_up)||0}% • Q ${Number(r.quality)||0}%</strong><div style="font-size:0.78rem">Cred ${Number(r.credibility)||0}% • WS ${Number(r.whitespace)||0}%</div></div>
+      <div style="background:var(--gold-bg);border:1px solid #fde68a;border-radius:10px;padding:10px 12px"><div style="font-size:0.7rem;color:var(--muted);text-transform:uppercase;font-weight:700">Decision Accuracy</div><strong>${rights} / ${choices.length} Right</strong><div style="font-size:0.78rem">Pauses Used: ${meta.pausesUsed ?? '-'} • ${escHtml(r.created_at ? new Date(r.created_at).toLocaleString() : '')}</div></div>
+    </div>
+    ${history.length ? `<h4 style="margin:14px 0 8px;color:var(--navy)">Weekly Performance Trajectory</h4>
+    <div style="overflow-x:auto;margin-bottom:16px"><table><thead><tr><th>Wk</th><th>Delivered</th><th>Missed</th><th>Follow-Up</th><th>Quality</th><th>Credibility</th><th>Revenue</th><th>Expense</th><th>Net Profit</th><th>Timeout</th></tr></thead><tbody>
+      ${history.map(h => `<tr><td>W${h.wk}</td><td>${h.delivered}</td><td>${h.missed||0}</td><td>${h.tax}%</td><td>${h.qual}%</td><td>${h.brand}%</td><td>₹${h.wkRev} Cr</td><td>₹${h.wkExp} Cr</td><td><strong>₹${h.wkProfit} Cr</strong></td><td>${h.timedOut ? '⏱ Yes' : 'No'}</td></tr>`).join("")}
+    </tbody></table></div>` : ''}
+    <h4 style="margin:14px 0 8px;color:var(--navy)">All Leadership Decisions (${choices.length})</h4>
+    <div style="overflow-x:auto"><table><thead><tr><th>Wk</th><th>Decision Area</th><th>Choice Made</th><th>Outcome</th></tr></thead><tbody>
+      ${choices.map(c => `<tr><td>W${c.wk}</td><td><strong>${escHtml(c.lever)}</strong></td><td>${escHtml(c.choice)}</td><td><span class="${c.ok ? 'badge-g' : 'badge-r'}">${c.ok ? '✓ Right' : '✗ Trap'}</span></td></tr>`).join("") || '<tr><td colspan="4" style="color:var(--muted)">No granular choices recorded for this attempt.</td></tr>'}
+    </tbody></table></div>
+  `;
+  document.getElementById("dossier-modal").style.display = "block";
+}
+
+function exportActionsCSV() {
+  if (!lastData.length) { alert("Load cohort data first."); return; }
+  const cols = ["created_at","run_id","ceo_name","team_code","industry","final_profit","week","lever","choice","is_right","build_version"];
+  const esc = v => { let t = String(v ?? ""); if (/^[=+\-@]/.test(t)) t = "'" + t; return `"${t.replace(/"/g, '""')}"`; };
+  const rows = [cols.join(",")];
+  lastData.forEach(r => {
+    const choices = extractChoices(r);
+    if (!choices.length) {
+      rows.push([r.created_at, r.id, r.ceo_name, r.team_code, r.industry, r.net_profit, "", "", "", "", r.build_version].map(esc).join(","));
+    } else {
+      choices.forEach(c => {
+        rows.push([r.created_at, r.id, r.ceo_name, r.team_code, r.industry, r.net_profit, c.wk, c.lever, c.choice, c.ok ? "RIGHT" : "TRAP", r.build_version].map(esc).join(","));
+      });
+    }
+  });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8;" }));
+  a.download = `KILL_BUSYness_All_Actions_${(document.getElementById("code-in").value.trim() || "ALL")}.csv`;
+  a.click();
+}
+
+function exportCSV() {
+  if (!lastData.length) { alert("Load cohort data first."); return; }
+  const cols = ["created_at","ceo_name","team_code","industry","net_profit","total_rev","total_exp","follow_up","quality","credibility","whitespace","feedback_rating","feedback_note","build_version"];
+  const esc = v => { let t = String(v ?? ""); if (/^[=+\-@]/.test(t)) t = "'" + t; return `"${t.replace(/"/g, '""')}"`; };
+  const csv = [cols.join(","), ...lastData.map(r => cols.map(c => esc(r[c])).join(","))].join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+  a.download = `KILL_BUSYness_Cohort_${(document.getElementById("code-in").value.trim() || "ALL")}.csv`;
+  a.click();
+}
+
+function copyInvite() {
+  const code = (document.getElementById("code-in").value.trim() || "COHORT2026").toUpperCase();
+  const base = window.location.href.replace(/facilitator\.html.*$/i, "");
+  const url = `${base}?team=${encodeURIComponent(code)}`;
+  navigator.clipboard.writeText(url).then(() => alert(`Cohort Invite Link Copied:\n\n${url}`));
+}
+
+const pCode = new URLSearchParams(window.location.search).get("team");
+if (pCode) document.getElementById("code-in").value = pCode;
+const savedPass = sessionStorage.getItem("kb_fac_pass");
+if (savedPass) { document.getElementById("pass-in").value = savedPass; loadCohort(); }
+</script>
+</body>
+</html>

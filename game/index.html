@@ -365,7 +365,13 @@ async function pushRunToSupabase(note = "", rating = null) {
         net_profit: s.profit, total_rev: s.totRev, total_exp: s.totExp,
         follow_up: s.tax, quality: s.qual, credibility: s.brand, whitespace: s.ws,
         monday_pact: "", feedback_note: note, feedback_rating: rating,
-        choices_json: s.choices || [], build_version: "V5.0"
+        choices_json: {
+          choices: s.choices || [],
+          history: s.history || [],
+          pausesUsed: Math.max(0, MAX_PAUSES - (typeof s.pausesLeft === "number" ? s.pausesLeft : MAX_PAUSES)),
+          edition: window.location.pathname || "/"
+        },
+        build_version: "V6.5"
       })
     });
     if (res.ok) { s.runSaved = true; saveProgress(); return true; }
@@ -3056,7 +3062,7 @@ function submitWeek(salesOpp = 10, isAutoTimeout = false) {
   ];
 
   s.totMissed = (s.totMissed || 0) + missed;
-  s.history.push({ wk: s.wk, focus: W.focus, delivered, missed, backlog: s.backlog, tax: s.tax, qual: s.qual, brand: s.brand, wkRev, wkExp, wkProfit, maxPossible });
+  s.history.push({ wk: s.wk, focus: W.focus, delivered, missed, backlog: s.backlog, tax: s.tax, qual: s.qual, brand: s.brand, wkRev, wkExp, wkProfit, maxPossible, timedOut: !!isAutoTimeout });
   s.lastReview = { wkRev, wkExp, wkProfit, maxPossible, pctMax, delivered, demand, dTax: s.tax - prevTax, dQual: s.qual - prevQual, dBrand: s.brand - prevBrand, logic, monk, dashReport, timedOut: !!isAutoTimeout };
 
   if (missed > 0) sfxWarn(); else sfxGood();

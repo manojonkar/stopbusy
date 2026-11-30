@@ -51,7 +51,8 @@ th { font-size:0.72rem; text-transform:uppercase; color:var(--muted); background
       <input id="code-in" type="text" placeholder="Cohort Code (blank = ALL)" aria-label="Cohort Code">
       <button class="btn-p" onclick="loadCohort()">Load Live Cohort</button>
       <button class="btn-s" onclick="copyInvite()">📋 Copy Cohort Invite Link</button>
-      <button class="btn-s" onclick="exportCSV()">📥 Download CSV (Excel)</button>
+      <button class="btn-s" onclick="exportCSV()">📥 Summary CSV (Excel)</button>
+      <button class="btn-s" onclick="exportActionsCSV()">📊 Full Actions &amp; Scores CSV</button>
       <button class="btn-s" onclick="window.print()">🖨 Print Cohort Report</button>
       <span id="status" style="font-size:0.86rem;color:var(--muted);font-weight:600"></span>
     </div>
@@ -72,13 +73,26 @@ th { font-size:0.72rem; text-transform:uppercase; color:var(--muted); background
     <div style="overflow-x:auto">
       <table>
         <thead>
-          <tr><th>Rank</th><th>Leader</th><th>Cohort</th><th>Industry</th><th>Net Profit</th><th>Rev / Exp</th><th>Follow-Up</th><th>Quality</th><th>Credibility</th><th>Whitespace</th><th>Rating &amp; Feedback</th></tr>
+          <tr><th>Rank</th><th>Leader</th><th>Cohort</th><th>Industry</th><th>Net Profit</th><th>Rev / Exp</th><th>Follow-Up</th><th>Quality</th><th>Credibility</th><th>Whitespace</th><th>Rating &amp; Feedback</th><th>Dossier</th></tr>
         </thead>
-        <tbody id="rows"><tr><td colspan="11" style="text-align:center;color:var(--muted);padding:24px">Enter your Facilitator Passcode and click "Load Live Cohort".</td></tr></tbody>
+        <tbody id="rows"><tr><td colspan="12" style="text-align:center;color:var(--muted);padding:24px">Enter your Facilitator Passcode and click "Load Live Cohort".</td></tr></tbody>
       </table>
     </div>
   </div>
 </main>
+
+<div id="dossier-modal" style="display:none;position:fixed;inset:0;background:rgba(11,37,69,0.75);backdrop-filter:blur(4px);z-index:200;overflow-y:auto;padding:24px">
+  <div style="background:#fff;max-width:960px;margin:0 auto;border-radius:16px;padding:28px 32px;box-shadow:0 24px 60px rgba(0,0,0,0.35)">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;border-bottom:2px solid var(--border);padding-bottom:12px">
+      <strong style="font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--navy)">Executive Player Dossier</strong>
+      <div style="display:flex;gap:8px">
+        <button class="btn-p" onclick="window.print()">🖨 Print / Save PDF</button>
+        <button class="btn-s" onclick="document.getElementById('dossier-modal').style.display='none'">✕ Close</button>
+      </div>
+    </div>
+    <div id="dossier-body"></div>
+  </div>
+</div>
 
 <script>
 const SB_URL = "https://oictzdcrdqgwawezwjzr.supabase.co";
@@ -116,12 +130,23 @@ async function loadCohort() {
   }
 }
 
+function extractChoices(r) {
+  if (!r || !r.choices_json) return [];
+  if (Array.isArray(r.choices_json)) return r.choices_json;
+  if (Array.isArray(r.choices_json.choices)) return r.choices_json.choices;
+  return [];
+}
+function extractHistory(r) {
+  if (!r || !r.choices_json || Array.isArray(r.choices_json)) return [];
+  return Array.isArray(r.choices_json.history) ? r.choices_json.history : [];
+}
+
 function renderHeatmap(data) {
   const box = document.getElementById("heatmap-box");
   const rows = document.getElementById("heatmap-rows");
   const stats = {};
   data.forEach(r => {
-    const arr = Array.isArray(r.choices_json) ? r.choices_json : [];
+    const arr = extractChoices(r);
     arr.forEach(c => {
       const key = `W${c.wk}: ${c.lever}`;
       if (!stats[key]) stats[key] = { tot: 0, traps: 0 };
@@ -160,8 +185,57 @@ function renderTable(data) {
       <td>${Number(r.credibility) || 0}%</td>
       <td>${Number(r.whitespace) || 0}%</td>
       <td style="font-size:0.82rem">${r.feedback_rating ? `★${Number(r.feedback_rating)}/5 ` : ''}${escHtml(r.feedback_note || '-')}</td>
+      <td><button class="btn-s" style="padding:6px 10px;font-size:0.78rem" onclick="openDossier(${i})">📄 Dossier</button></td>
     </tr>
   `).join("");
+}
+
+function openDossier(idx) {
+  const r = lastData[idx];
+  if (!r) return;
+  const choices = extractChoices(r);
+  const history = extractHistory(r);
+  const meta = (!Array.isArray(r.choices_json) && r.choices_json) ? r.choices_json : {};
+  const rights = choices.filter(c => c.ok).length;
+  const body = document.getElementById("dossier-body");
+  body.innerHTML = `
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:16px">
+      <div style="background:var(--subtle);border:1px solid var(--border);border-radius:10px;padding:10px 12px"><div style="font-size:0.7rem;color:var(--muted);text-transform:uppercase;font-weight:700">Leader</div><strong>${escHtml(r.ceo_name || 'Anonymous')}</strong><div style="font-size:0.78rem;color:var(--muted)">${escHtml(r.industry || '-')} • ${escHtml(r.team_code || 'GLOBAL')}</div></div>
+      <div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;padding:10px 12px"><div style="font-size:0.7rem;color:var(--muted);text-transform:uppercase;font-weight:700">Net Profit</div><strong style="font-size:1.2rem;color:#047857">₹${Number(r.net_profit)||0} Cr</strong><div style="font-size:0.78rem">Rev ₹${Number(r.total_rev)||0} / Exp ₹${Number(r.total_exp)||0}</div></div>
+      <div style="background:var(--subtle);border:1px solid var(--border);border-radius:10px;padding:10px 12px"><div style="font-size:0.7rem;color:var(--muted);text-transform:uppercase;font-weight:700">Final KPIs</div><strong>FU ${Number(r.follow_up)||0}% • Q ${Number(r.quality)||0}%</strong><div style="font-size:0.78rem">Cred ${Number(r.credibility)||0}% • WS ${Number(r.whitespace)||0}%</div></div>
+      <div style="background:var(--gold-bg);border:1px solid #fde68a;border-radius:10px;padding:10px 12px"><div style="font-size:0.7rem;color:var(--muted);text-transform:uppercase;font-weight:700">Decision Accuracy</div><strong>${rights} / ${choices.length} Right</strong><div style="font-size:0.78rem">Pauses Used: ${meta.pausesUsed ?? '-'} • ${escHtml(r.created_at ? new Date(r.created_at).toLocaleString() : '')}</div></div>
+    </div>
+    ${history.length ? `<h4 style="margin:14px 0 8px;color:var(--navy)">Weekly Performance Trajectory</h4>
+    <div style="overflow-x:auto;margin-bottom:16px"><table><thead><tr><th>Wk</th><th>Delivered</th><th>Missed</th><th>Follow-Up</th><th>Quality</th><th>Credibility</th><th>Revenue</th><th>Expense</th><th>Net Profit</th><th>Timeout</th></tr></thead><tbody>
+      ${history.map(h => `<tr><td>W${h.wk}</td><td>${h.delivered}</td><td>${h.missed||0}</td><td>${h.tax}%</td><td>${h.qual}%</td><td>${h.brand}%</td><td>₹${h.wkRev} Cr</td><td>₹${h.wkExp} Cr</td><td><strong>₹${h.wkProfit} Cr</strong></td><td>${h.timedOut ? '⏱ Yes' : 'No'}</td></tr>`).join("")}
+    </tbody></table></div>` : ''}
+    <h4 style="margin:14px 0 8px;color:var(--navy)">All Leadership Decisions (${choices.length})</h4>
+    <div style="overflow-x:auto"><table><thead><tr><th>Wk</th><th>Decision Area</th><th>Choice Made</th><th>Outcome</th></tr></thead><tbody>
+      ${choices.map(c => `<tr><td>W${c.wk}</td><td><strong>${escHtml(c.lever)}</strong></td><td>${escHtml(c.choice)}</td><td><span class="${c.ok ? 'badge-g' : 'badge-r'}">${c.ok ? '✓ Right' : '✗ Trap'}</span></td></tr>`).join("") || '<tr><td colspan="4" style="color:var(--muted)">No granular choices recorded for this attempt.</td></tr>'}
+    </tbody></table></div>
+  `;
+  document.getElementById("dossier-modal").style.display = "block";
+}
+
+function exportActionsCSV() {
+  if (!lastData.length) { alert("Load cohort data first."); return; }
+  const cols = ["created_at","run_id","ceo_name","team_code","industry","final_profit","week","lever","choice","is_right","build_version"];
+  const esc = v => { let t = String(v ?? ""); if (/^[=+\-@]/.test(t)) t = "'" + t; return `"${t.replace(/"/g, '""')}"`; };
+  const rows = [cols.join(",")];
+  lastData.forEach(r => {
+    const choices = extractChoices(r);
+    if (!choices.length) {
+      rows.push([r.created_at, r.id, r.ceo_name, r.team_code, r.industry, r.net_profit, "", "", "", "", r.build_version].map(esc).join(","));
+    } else {
+      choices.forEach(c => {
+        rows.push([r.created_at, r.id, r.ceo_name, r.team_code, r.industry, r.net_profit, c.wk, c.lever, c.choice, c.ok ? "RIGHT" : "TRAP", r.build_version].map(esc).join(","));
+      });
+    }
+  });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8;" }));
+  a.download = `KILL_BUSYness_All_Actions_${(document.getElementById("code-in").value.trim() || "ALL")}.csv`;
+  a.click();
 }
 
 function exportCSV() {
