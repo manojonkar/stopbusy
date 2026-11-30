@@ -935,7 +935,7 @@ const WEEKS = [
         ]
       }
     ],
-    "monkGood": "Not every order is business; some are noise wearing the mask of revenue. When managers carry purpose into daily work, a brickyard becomes a temple. What did you last say no to?",
+    "monkGood": "Not every order is business; some are BUSYness wearing the mask of revenue. When managers carry purpose into daily work, a brickyard becomes a temple. What did you last say no to?",
     "monkBad": "A river that flows into every ditch loses the force to reach the ocean. Can your newest colleague say why today's work matters?"
   },
   {
@@ -2779,7 +2779,7 @@ function render() {
         <div class="monk-avatar"><img src="assets/cxo_monk.jpg" alt="The Monk"></div>
         <div class="monk-body">
           <div class="monk-head"><span>The Monk's Reflection</span><button class="monk-play" onclick="speakMonk(lastMonkText)">🔊 Replay Monk's Voice</button></div>
-          <div class="monk-quote">${r.monk.split("\n").map(l => `<p style="margin-bottom:6px">“${l}”</p>`).join("")}</div>
+          <div class="monk-quote">${r.monk.split("\n").map(l => `<p style="margin-bottom:6px">“${l.replace(/BUSYness/g, '<span style="color:#dc2626;font-weight:700">BUSY</span>ness')}”</p>`).join("")}</div>
         </div>
       </div>
       <div class="max-bar">
@@ -3201,7 +3201,7 @@ function submitWeek(salesOpp = 10, isAutoTimeout = false) {
     `Your stance on ${pickGoodName} planted a noble root, dear friend; now watch how ${pickBadName} tests whether patience can outlast urgency.`,
     `Wisdom guided your hand in ${pickGoodName}, my friend, while ${pickBadName} reminded us how easily busyness disguises itself as duty.`,
     `You brought stillness to ${pickGoodName}, dear friend—let that same calm discipline now dissolve the friction left in ${pickBadName}.`,
-    `Halfway along the ridge, my friend: ${pickGoodName} revealed your strategic compass, while ${pickBadName} showed where noise still negotiates.`,
+    `Halfway along the ridge, my friend: ${pickGoodName} revealed your strategic compass, while ${pickBadName} showed where BUSYness still negotiates.`,
     repeatedHabit ? `A familiar echo returned in ${pickBadName}, dear friend—notice how the mind reaches for yesterday's armour whenever a storm gathers.` : `You stood tall in ${pickGoodName}, my friend, though ${pickBadName} asked for a deeper trust in systems.`,
     repeatedHabit ? `We have met this same shadow before, my friend—in ${pickBadName}, comfort quietly traded away tomorrow's altitude.` : `Your courage in ${pickGoodName} lit the path ahead, dear friend; only ${pickBadName} still clings to the old shore.`,
     repeatedHabit ? `This pattern has knocked at your gate before, dear friend—true mastery in ${pickBadName} begins when stillness refuses to bargain with fear.` : `Integrity shone in ${pickGoodName}, my friend; let that same clarity heal the compromise in ${pickBadName}.`,
