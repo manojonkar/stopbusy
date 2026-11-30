@@ -11,6 +11,7 @@
     }
   ],
   "redirects": [
+    { "source": "/minilab", "destination": "/minilab/", "permanent": false },
     { "source": "/sim", "destination": "/sim/", "permanent": false },
     { "source": "/lab", "destination": "/lab/", "permanent": false },
     { "source": "/ceolab", "destination": "/ceolab/", "permanent": false },
@@ -22,6 +23,7 @@
     { "source": "/lab/", "destination": "/ceolab/index.html" },
     { "source": "/lab/facilitator.html", "destination": "/game/facilitator.html" },
     { "source": "/lab/(.*)", "destination": "/game/$1" },
-    { "source": "/ceolab/facilitator.html", "destination": "/game/facilitator.html" }
+    { "source": "/ceolab/facilitator.html", "destination": "/game/facilitator.html" },
+    { "source": "/minilab/facilitator.html", "destination": "/game/facilitator.html" }
   ]
 }

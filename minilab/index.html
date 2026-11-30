@@ -1,0 +1,3045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>KILL BUSYness Mini Lab — 5-Week Express CEO Simulation</title>
+<base href="/game/">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #ffffff; --canvas: #f1f5f9; --subtle: #f8fafc; --border: #e2e8f0; --border-strong: #cbd5e1;
+  --navy: #0b2545; --sapphire: #1d4ed8; --sapphire-bg: #eff6ff;
+  --gold: #d97706; --gold-bg: #fffbeb; --gold-border: #fde68a;
+  --emerald: #059669; --emerald-bg: #ecfdf5; --emerald-border: #6ee7b7;
+  --crimson: #dc2626; --crimson-bg: #fef2f2; --crimson-border: #fca5a5;
+  --text: #0f172a; --muted: #64748b;
+  --serif: 'Playfair Display', Georgia, serif; --sans: 'Inter', -apple-system, sans-serif;
+}
+[data-theme="dark"] {
+  --bg: #0f172a; --canvas: #020617; --subtle: #1e293b; --border: #334155; --border-strong: #475569;
+  --navy: #f8fafc; --sapphire: #60a5fa; --sapphire-bg: rgba(59,130,246,0.16);
+  --gold-bg: rgba(217,119,6,0.16); --gold-border: #b45309;
+  --emerald-bg: rgba(5,150,105,0.16); --emerald-border: #059669;
+  --crimson-bg: rgba(233,38,38,0.16); --crimson-border: #dc2626;
+  --text: #f1f5f9; --muted: #94a3b8;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--canvas); color: var(--text); font-family: var(--sans); font-size: 15.5px; line-height: 1.6; transition: background 0.2s, color 0.2s; }
+
+.nav { background: #0b2545; color: #fff; padding: 12px 28px; position: sticky; top: 0; z-index: 30; box-shadow: 0 4px 16px rgba(11,37,69,0.18); }
+.nav-in { max-width: 1360px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand strong { font-family: var(--serif); color: #fff; font-size: 1.25rem; }
+.brand span { display: block; font-size: 0.72rem; color: #93c5fd; text-transform: uppercase; letter-spacing: 0.09em; }
+.nav-btn { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.28); color: #fff; padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+
+.prog-wrap { background: var(--bg); border-bottom: 1px solid var(--border); padding: 9px 28px; }
+.prog-in { max-width: 1360px; margin: 0 auto; }
+.prog-meta { display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 700; color: var(--navy); margin-bottom: 5px; }
+.prog-track { height: 10px; background: var(--border); border-radius: 999px; overflow: hidden; }
+.prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #1d4ed8, #059669); border-radius: 999px; transition: width 0.4s ease; }
+
+.wrap { max-width: 1360px; margin: 20px auto 64px; padding: 0 24px; }
+
+/* 7-KPI Dashboard — Compact Single Line: Follow-Up, Quality, Revenue, Expenses, Net Profit, Credibility, Whitespace */
+.kpis { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-bottom: 18px; }
+.kpi { background: var(--gold-bg); border: 1px solid var(--gold-border); border-top: 4px solid var(--gold); border-radius: 10px; padding: 10px 10px; box-shadow: 0 2px 8px rgba(217,119,6,0.08); }
+.kpi .lbl { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; }
+.kpi .val { font-family: var(--serif); font-size: 1.32rem; font-weight: 700; color: #92400e; margin-top: 2px; }
+[data-theme="dark"] .kpi .val { color: #fde68a; }
+.kpi .sub { font-size: 0.68rem; color: var(--muted); }
+
+.screen { background: var(--bg); border: 1px solid var(--border); border-radius: 16px; padding: 32px 38px; box-shadow: 0 8px 30px rgba(11,37,69,0.06); animation: fadeUp 0.25s ease; }
+.kicker { display: inline-block; font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em; color: var(--sapphire); background: var(--sapphire-bg); padding: 4px 11px; border-radius: 6px; margin-bottom: 8px; }
+h1, h2 { font-family: var(--serif); color: var(--navy); line-height: 1.2; }
+h1 { font-size: 2.3rem; margin-bottom: 12px; }
+h2 { font-size: 1.7rem; margin-bottom: 10px; }
+.lead { font-size: 1.12rem; line-height: 1.65; margin-bottom: 20px; }
+
+.callout { background: var(--gold-bg); border: 1.5px solid var(--gold-border); border-left: 5px solid var(--gold); padding: 16px 20px; border-radius: 0 12px 12px 0; margin-bottom: 20px; font-size: 1.02rem; }
+.brief-box { background: linear-gradient(135deg, var(--subtle), var(--sapphire-bg)); border: 1.5px solid #bfdbfe; border-left: 5px solid var(--navy); border-radius: 0 14px 14px 0; padding: 20px 24px; margin-bottom: 18px; }
+.brief-lbl { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: var(--sapphire); margin-bottom: 8px; display: block; }
+.brief-txt { font-size: 1.12rem; line-height: 1.68; margin-bottom: 12px; }
+.brief-txt p + p { margin-top: 9px; }
+.brief-ripple { background: var(--gold-bg); border: 1px solid var(--gold-border); border-radius: 8px; padding: 10px 14px; margin: 10px 0 12px; font-size: 0.94rem; font-weight: 600; }
+.brief-meta { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 0.86rem; }
+.brief-pill { background: var(--bg); border: 1px solid var(--border-strong); padding: 5px 12px; border-radius: 7px; font-weight: 700; }
+
+/* Animated CXO Inputs Board */
+.cxo-section { margin-bottom: 22px; }
+.cxo-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.cxo-title { font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em; color: var(--navy); }
+.cxo-play-all { background: var(--navy); color: #fde68a; border: none; border-radius: 999px; padding: 5px 14px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+.whisper-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.cxo-card {
+  background: var(--bg); border: 1.5px solid var(--border-strong); border-top: 4px solid var(--sapphire);
+  border-radius: 12px; padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start;
+  box-shadow: 0 4px 14px rgba(11,37,69,0.05); opacity: 0; animation: cxoSlide 0.45s ease forwards;
+}
+.cxo-card:nth-child(1) { animation-delay: 0.08s; }
+.cxo-card:nth-child(2) { animation-delay: 0.24s; }
+.cxo-card:nth-child(3) { animation-delay: 0.40s; }
+.cxo-av {
+  width: 58px; height: 58px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 1.35rem; flex-shrink: 0; color: #fff; font-weight: 700; box-shadow: 0 4px 10px rgba(0,0,0,0.16);
+  overflow: hidden; border: 2.5px solid var(--sapphire);
+}
+.cxo-av img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
+.cxo-info { flex: 1; }
+.cxo-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; }
+.cxo-head strong { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--navy); }
+.cxo-spk { background: var(--subtle); border: 1px solid var(--border-strong); color: var(--navy); border-radius: 999px; padding: 2px 8px; font-size: 0.7rem; font-weight: 700; cursor: pointer; }
+.cxo-spk:hover { background: var(--sapphire); color: #fff; border-color: var(--sapphire); }
+.cxo-txt { font-size: 0.9rem; color: var(--text); line-height: 1.48; font-style: italic; }
+@keyframes cxoSlide { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+/* 5-Lever Cards */
+.lever-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(295px, 1fr)); gap: 16px; margin-bottom: 22px; }
+.lever { background: var(--bg); border: 1.5px solid var(--border-strong); border-top: 4px solid var(--sapphire); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 14px rgba(11,37,69,0.04); transition: transform 0.18s, box-shadow 0.18s, border-color 0.2s; }
+.lever:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(11,37,69,0.08); }
+.lever.decided { border-top-color: var(--emerald); border-color: var(--emerald-border); }
+.lever-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.lever label { font-weight: 800; font-size: 1.05rem; color: var(--navy); }
+.decided-tag { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; background: var(--emerald); color: #fff; padding: 2px 8px; border-radius: 999px; display: none; }
+.lever.decided .decided-tag { display: inline-block; }
+.lever .desc { font-size: 0.94rem; color: var(--muted); margin-bottom: 14px; display: block; }
+.lever input[type="range"] { width: 100%; accent-color: var(--sapphire); cursor: pointer; height: 7px; }
+.readout { font-family: var(--serif); font-size: 1.35rem; font-weight: 700; color: var(--sapphire); margin-top: 10px; }
+.opt-stack { display: flex; flex-direction: column; gap: 8px; }
+.opt-btn { text-align: left; padding: 11px 14px; border: 1.5px solid var(--border-strong); background: var(--bg); border-radius: 9px; font-size: 0.94rem; font-weight: 600; cursor: pointer; color: var(--text); transition: all 0.15s; }
+.opt-btn:hover { border-color: var(--sapphire); background: var(--sapphire-bg); transform: translateX(2px); }
+.opt-btn.active { border-color: var(--sapphire); background: var(--sapphire); color: #fff; }
+
+/* Interactive 7-Link Competency Chain Bar */
+.chain-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 14px 0 18px; padding: 12px 14px; background: var(--subtle); border: 1px solid var(--border); border-radius: 10px; }
+.c-node { flex: 1; min-width: 92px; text-align: center; padding: 7px 6px; border-radius: 7px; font-size: 0.74rem; font-weight: 700; border: 1.5px solid var(--border); background: var(--bg); }
+.c-node.g { border-color: var(--emerald); background: var(--emerald-bg); color: var(--emerald); }
+.c-node.a { border-color: var(--gold); background: var(--gold-bg); color: var(--gold); }
+.c-node.r { border-color: var(--crimson); background: var(--crimson-bg); color: var(--crimson); }
+
+/* Monk Card */
+.monk-card { background: var(--gold-bg); border: 1.5px solid #f59e0b; border-radius: 14px; padding: 18px 22px; margin-bottom: 18px; display: flex; gap: 16px; align-items: flex-start; }
+.monk-avatar { width: 64px; height: 64px; border-radius: 50%; background: #0b2545; color: #fde68a; display: flex; align-items: center; justify-content: center; font-size: 1.55rem; flex-shrink: 0; border: 2.5px solid #d97706; overflow: hidden; box-shadow: 0 4px 12px rgba(217,119,6,0.28); }
+.monk-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
+.monk-body { flex: 1; }
+.monk-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; flex-wrap: wrap; gap: 8px; }
+.monk-head span { font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em; color: #b45309; }
+[data-theme="dark"] .monk-head span { color: #fde68a; }
+.monk-play { background: #0b2545; color: #fde68a; border: none; border-radius: 999px; padding: 5px 13px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+.monk-quote { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: 1.36rem; line-height: 1.48; }
+
+.max-bar { background: #0b2545; color: #fff; border-radius: 12px; padding: 14px 20px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+.max-bar strong { font-family: var(--serif); font-size: 1.3rem; color: #fde68a; }
+
+.visual-banner { background: var(--sapphire-bg); border: 1.5px solid #bfdbfe; border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; }
+.vb-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 0.76rem; font-weight: 800; text-transform: uppercase; color: var(--navy); }
+.vb-flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; gap: 8px; align-items: center; }
+.vb-node { background: var(--bg); border: 2px solid var(--border); border-radius: 10px; padding: 10px 8px; text-align: center; }
+.vb-node.ok { border-color: var(--emerald); background: var(--emerald-bg); }
+.vb-node.warn { border-color: var(--gold); background: var(--gold-bg); }
+.vb-node.bad { border-color: var(--crimson); background: var(--crimson-bg); }
+.vb-lbl { font-size: 0.8rem; font-weight: 700; }
+.vb-stat { font-size: 0.94rem; font-weight: 800; margin-top: 2px; }
+.vb-arr { color: var(--sapphire); font-weight: 800; text-align: center; }
+
+.delta-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 14px 0 18px; }
+.delta-box { background: var(--subtle); border: 1.5px solid var(--border); border-radius: 12px; padding: 14px; text-align: center; }
+.delta-box.pos { background: var(--emerald-bg); border-color: var(--emerald-border); }
+.delta-box.neg { background: var(--crimson-bg); border-color: var(--crimson-border); }
+.delta-box .dl { font-size: 0.76rem; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.delta-box .dv { font-family: var(--serif); font-size: 1.6rem; font-weight: 700; color: var(--navy); margin: 3px 0; }
+.pill-pos { display: inline-block; background: var(--emerald); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; }
+.pill-neg { display: inline-block; background: var(--crimson); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; }
+.pill-neu { display: inline-block; background: var(--muted); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; }
+
+.charts-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0 20px; }
+.chart-card { background: var(--subtle); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.chart-title { font-size: 0.82rem; font-weight: 700; text-transform: uppercase; color: var(--navy); margin-bottom: 8px; display: flex; justify-content: space-between; }
+
+.logic-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 22px; }
+.logic-item { border-radius: 10px; padding: 13px 16px; border: 1.5px solid var(--border); display: flex; gap: 10px; align-items: flex-start; }
+.logic-item.good { background: var(--emerald-bg); border-color: var(--emerald-border); border-left: 5px solid var(--emerald); }
+.logic-item.bad { background: var(--crimson-bg); border-color: var(--crimson-border); border-left: 5px solid var(--crimson); }
+.imp-badge { font-size: 0.72rem; font-weight: 800; padding: 3px 8px; border-radius: 6px; white-space: nowrap; margin-top: 2px; }
+.good .imp-badge { background: var(--emerald); color: #fff; }
+.bad .imp-badge { background: var(--crimson); color: #fff; }
+.logic-item strong { display: block; font-size: 1rem; color: var(--navy); margin-bottom: 2px; }
+.logic-item p { font-size: 0.94rem; }
+
+.hero-grid { display: grid; grid-template-columns: 1fr 250px; gap: 32px; align-items: center; }
+.hero-cover { width: 100%; border-radius: 10px; box-shadow: 0 12px 28px rgba(11,37,69,0.22); }
+.setup-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 12px 0 16px; }
+.setup-field { flex: 1; min-width: 190px; }
+.setup-field label { display: block; font-weight: 700; font-size: 0.84rem; color: var(--navy); margin-bottom: 4px; }
+.setup-field input, .setup-field select { width: 100%; padding: 10px 12px; border: 1.5px solid var(--border-strong); border-radius: 8px; font-size: 0.95rem; background: var(--bg); color: var(--text); }
+
+.debrief-cols { display: grid; grid-template-columns: 2.1fr 0.9fr; gap: 16px; margin: 20px 0; }
+.rights-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+@media (max-width: 820px) { .rights-grid { grid-template-columns: 1fr; } }
+.debrief-col { background: var(--subtle); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+.debrief-col.right-col { border-top: 5px solid var(--emerald); }
+.debrief-col.fix-col { border-top: 5px solid var(--crimson); }
+.debrief-col h3 { font-family: var(--serif); font-size: 1.25rem; color: var(--navy); margin-bottom: 12px; }
+.d-entry { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.94rem; }
+.d-entry:last-child { border-bottom: none; }
+.d-entry strong { display: block; color: var(--navy); }
+.ch-tag { display: inline-block; margin-top: 4px; font-size: 0.74rem; font-weight: 700; color: var(--sapphire); background: var(--sapphire-bg); padding: 2px 8px; border-radius: 4px; }
+
+.bench-bar { background: linear-gradient(135deg, #0b2545, #1d4ed8); color: #fff; border-radius: 12px; padding: 20px 24px; margin: 16px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.bench-bar strong { font-family: var(--serif); font-size: 1.55rem; color: #fde68a; }
+
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.btn-main { flex: 1; min-width: 180px; padding: 15px 22px; border: none; border-radius: 10px; background: linear-gradient(135deg, #0b2545, #1d4ed8); color: #fff; font-weight: 700; font-size: 1.02rem; cursor: pointer; }
+.btn-sec { padding: 14px 18px; border: 1.5px solid var(--border-strong); border-radius: 10px; background: var(--bg); color: var(--navy); font-weight: 700; font-size: 0.94rem; cursor: pointer; }
+
+table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.9rem; }
+th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+th { font-size: 0.74rem; text-transform: uppercase; color: var(--muted); background: var(--subtle); }
+
+/* Double-Size Trophy Modal + Confetti Canvas */
+.modal-overlay { position: fixed; inset: 0; background: rgba(11,37,69,0.78); backdrop-filter: blur(5px); display: flex; align-items: center; justify-content: center; z-index: 100; padding: 20px; }
+.modal-box { background: var(--bg); border-radius: 24px; max-width: 820px; width: 92%; padding: 44px 42px; text-align: center; box-shadow: 0 28px 70px rgba(0,0,0,0.4); border: 3px solid var(--gold-border); animation: popIn 0.3s ease; position: relative; z-index: 102; }
+.modal-box h2 { font-size: 2.25rem; margin: 8px 0; }
+.modal-score { display: inline-block; background: linear-gradient(135deg, #0b2545, #1d4ed8); color: #fde68a; font-family: var(--serif); font-size: 1.9rem; font-weight: 700; padding: 12px 28px; border-radius: 999px; margin: 14px 0 18px; }
+#confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 101; }
+.hidden { display: none !important; }
+
+/* Glossary Pills */
+.gloss-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.gloss-btn { background: var(--subtle); border: 1px solid var(--border-strong); color: var(--navy); padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+.gloss-box { background: var(--gold-bg); border: 1px solid var(--gold-border); border-radius: 10px; padding: 12px 16px; margin-top: 8px; font-size: 0.94rem; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes popIn { from { opacity: 0; transform: scale(0.88); } to { opacity: 1; transform: scale(1); } }
+@media (min-width: 1024px) {
+  body { font-size: 16.5px; }
+  .screen { padding: 36px 44px; }
+  .lever-grid { grid-template-columns: repeat(3, 1fr); }
+  .brief-txt { font-size: 1.16rem; }
+  .monk-quote { font-size: 1.42rem; }
+}
+@media (max-width: 820px) {
+  body { font-size: 14.5px; }
+  .hero-grid, .whisper-grid, .charts-row, .debrief-cols, .logic-list, .vb-flow { grid-template-columns: 1fr; }
+  .kpis, .delta-grid { grid-template-columns: repeat(2, 1fr); }
+  .vb-arr { transform: rotate(90deg); }
+  .screen { padding: 20px 16px; }
+  .modal-box { padding: 26px 20px; }
+  .modal-box h2 { font-size: 1.6rem; }
+}
+@media print { .nav, .prog-wrap, .btn-row, .modal-overlay, .monk-play, .whispers { display: none !important; } body { background: #fff; } .screen { box-shadow: none; border: none; padding: 0; } }
+
+body { -webkit-user-select: none; -moz-user-select: none; user-select: none; }
+input, textarea, select { -webkit-user-select: text; -moz-user-select: text; user-select: text; }
+img { -webkit-user-drag: none; pointer-events: none; }
+@media print {
+  body * { visibility: hidden !important; }
+  .cert-printable, .cert-printable * { visibility: visible !important; }
+  .cert-printable { position: absolute; left: 0; top: 0; width: 100%; }
+}
+
+.kpi { padding: 8px 9px !important; }
+.kpi .lbl { font-size: 0.62rem !important; letter-spacing: 0.04em !important; }
+.kpi .val { font-size: 1.25rem !important; }
+.kpi .sub { font-size: 0.65rem !important; }
+/* Light Corporate Color Accents (V6.5) */
+body:not([data-theme="dark"]) { background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 42%, #fffdf5 100%) !important; }
+body:not([data-theme="dark"]) .kpis .kpi:nth-child(1),
+body:not([data-theme="dark"]) .kpis .kpi:nth-child(2) { background: #f0f9ff; border-color: #bae6fd; border-top-color: #0284c7; }
+body:not([data-theme="dark"]) .kpis .kpi:nth-child(1) .val,
+body:not([data-theme="dark"]) .kpis .kpi:nth-child(2) .val { color: #0369a1; }
+body:not([data-theme="dark"]) .kpis .kpi:nth-child(3),
+body:not([data-theme="dark"]) .kpis .kpi:nth-child(4),
+body:not([data-theme="dark"]) .kpis .kpi:nth-child(5) { background: #ecfdf5; border-color: #a7f3d0; border-top-color: #059669; }
+body:not([data-theme="dark"]) .kpis .kpi:nth-child(3) .val,
+body:not([data-theme="dark"]) .kpis .kpi:nth-child(4) .val,
+body:not([data-theme="dark"]) .kpis .kpi:nth-child(5) .val { color: #047857; }
+body:not([data-theme="dark"]) .kpis .kpi:nth-child(6) { background: #f5f3ff; border-color: #ddd6fe; border-top-color: #7c3aed; }
+body:not([data-theme="dark"]) .kpis .kpi:nth-child(6) .val { color: #6d28d9; }
+body:not([data-theme="dark"]) .brief-box { background: linear-gradient(135deg, #eff6ff 0%, #ffffff 55%, #fffbeb 100%) !important; border-color: #bfdbfe !important; }
+.lever:nth-child(1) { border-top-color: #1d4ed8; }
+.lever:nth-child(2) { border-top-color: #0d9488; }
+.lever:nth-child(3) { border-top-color: #6366f1; }
+.lever:nth-child(4) { border-top-color: #d97706; }
+.lever:nth-child(5) { border-top-color: #059669; }
+</style>
+</head>
+<body>
+
+<canvas id="confetti-canvas" class="hidden"></canvas>
+
+<header class="nav">
+  <div class="nav-in">
+    <div class="brand">
+      <img src="assets/emblem_circle.png" alt="Lion Emblem" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #f59e0b;background:#fff">
+      <div>
+        <strong>KILL <span style="color:#ef4444">BUSY</span>ness<br><span style="font-size:0.88rem;font-weight:600;color:#e2e8f0">Build High Performance Organizations</span></strong>
+        <span>Management Innovations • 5-Week Express Mini Simulation</span>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <img src="assets/mi-logo.jpeg" alt="MI Logo" style="height:30px;border-radius:5px;background:#fff;padding:2px 5px">
+      <button class="nav-btn" id="theme-btn" onclick="toggleTheme()">🌙 Dark</button>
+      <button class="nav-btn" id="snd-btn" onclick="toggleSound()">🔊 Sound &amp; Monk: ON</button>
+      <div style="font-size:0.86rem;font-weight:700;color:#fde68a" id="wk-pill">Executive Briefing</div>
+    </div>
+  </div>
+</header>
+
+<div class="prog-wrap">
+  <div class="prog-in">
+    <div class="prog-meta">
+      <span id="prog-label">Simulation Progress: Ready to Begin</span>
+      <span id="prog-pct">0% Complete</span>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div style="display:flex;align-items:stretch;gap:10px;margin-bottom:20px;flex-wrap:wrap">
+  <div class="kpis" style="flex:1;min-width:260px;margin-bottom:0;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:7px">
+    <div class="kpi"><div class="lbl">Follow-Up Load</div><div class="val" id="k-tax">25%</div><div class="sub" id="k-tax-sub">Moderate Chasing</div></div>
+    <div class="kpi"><div class="lbl">Competency Chain</div><div class="val" id="k-qual">70%</div><div class="sub" id="k-qual-sub">Workable, Some Rework</div></div>
+    <div class="kpi"><div class="lbl">Revenue</div><div class="val" id="k-rev">₹0 Cr</div><div class="sub">Total sales billed</div></div>
+    <div class="kpi"><div class="lbl">Expenses</div><div class="val" id="k-exp">₹0 Cr</div><div class="sub">Fixed + Rework + Chase</div></div>
+    <div class="kpi"><div class="lbl">Net Profit</div><div class="val" id="k-prof">₹0 Cr</div><div class="sub" id="k-cash">Cash: ₹50 Cr</div></div>
+    <div class="kpi"><div class="lbl">Brand Credibility</div><div class="val" id="k-brand">70%</div><div class="sub" id="k-brand-sub">Stable</div></div>
+    <div class="kpi"><div class="lbl">CEO Whitespace</div><div class="val" id="k-ws">20%</div><div class="sub" id="k-ws-sub">Calendar Crowded</div></div>
+    <div class="kpi" style="border-top:3px solid #f59e0b;background:rgba(245,158,11,0.12)"><div class="lbl" style="color:#b45309">HPO Score</div><div class="val" id="k-hpo" style="color:#b45309">62/100</div><div class="sub">4-Pillar Scorecard</div></div>
+  </div>
+  <a href="https://www.KILLBUSYness.com" target="_blank" rel="noopener" title="Visit www.KILLBUSYness.com" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;background:var(--bg);border:1.5px solid #f59e0b;border-radius:12px;padding:6px 10px;box-shadow:0 4px 14px rgba(11,37,69,0.08);flex-shrink:0">
+    <img src="assets/book-cover.jpg" alt="Kill BUSYness Book Cover" style="height:86px;border-radius:5px;box-shadow:0 3px 10px rgba(0,0,0,0.25);pointer-events:auto">
+    <span style="font-size:0.68rem;font-weight:800;color:var(--navy);margin-top:4px;letter-spacing:0.03em">The Book ↗</span>
+  </a>
+  </div>
+
+  <section class="screen" id="stage"></section>
+</main>
+
+<div class="modal-overlay hidden" id="trophy-modal"><div class="modal-box" id="trophy-content"></div></div>
+
+<script>
+const STORAGE_KEY = "kbe_v6_minilab_save";
+const SB_URL = "https://oictzdcrdqgwawezwjzr.supabase.co";
+const SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9pY3R6ZGNyZHFnd2F3ZXp3anpyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU5OTc5MzQsImV4cCI6MjEwMTU3MzkzNH0._-QPa4TDifIriTJlcuP05w6eCPnXUjcFDQNcFEQ0kB8";
+async function pushRunToSupabase(note = "", rating = null) {
+  try {
+    if (!s.runId) s.runId = (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random()*16|0; return (c==='x'?r:(r&0x3|0x8)).toString(16); }));
+    if (s.runSaved && (note || rating)) {
+      const r2 = await fetch(`${SB_URL}/rest/v1/rpc/update_run_feedback`, {
+        method: "POST",
+        headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ p_id: s.runId, p_note: note, p_rating: rating })
+      });
+      return r2.ok;
+    }
+    if (s.runSaved) return;
+    if (Date.now() - SIM_START_TS < 15000) return; // Anti-bot guard
+    const res = await fetch(`${SB_URL}/rest/v1/game_runs`, {
+      method: "POST",
+      headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, "Content-Type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify({
+        id: s.runId, ceo_name: String(s.ceoName || "Anonymous CEO").replace(/[<>]/g, "").slice(0, 80), industry: s.industry, mode: s.mode,
+        team_code: (s.teamCode || "GLOBAL").toUpperCase(),
+        net_profit: s.profit, total_rev: s.totRev, total_exp: s.totExp,
+        follow_up: s.tax, quality: s.qual, credibility: s.brand, whitespace: s.ws,
+        monday_pact: "", feedback_note: note, feedback_rating: rating,
+        choices_json: s.choices || [], build_version: "V6.5-MINILAB"
+      })
+    });
+    if (res.ok) { s.runSaved = true; saveProgress(); return true; }
+    return false;
+  } catch (e) { return false; }
+}
+const RUNS_KEY = "kbe_v6_minilab_runs";
+const GLOSSARY = {
+  "NFR (No Follow-Up Required)": "The ultimate operational standard (Ch 8): a commitment made is a commitment honoured, so nobody has to chase it. It scales from Leader (NFRL) to Team (NFRT), Department (NFRD), Company (NFRC) and Ecosystem (NFRE), and puts the Chase Machine out of work.",
+  "The Competency Chain": "Seven links, one causal chain (Ch 4): Recruitment → Training → Promotion → Sales → Delivery → Brand → Future. A weak link damages everything downstream of it.",
+  "CEO's Representative": "Closing the Competency Chain (Ch 4.h): every manager and supervisor acts on the CEO's behalf and decides for the whole company, not for one department's convenience.",
+  "Project Whitespace": "Phase 3 of the First 90 Days (Ch 9): taking back 50% of the leadership calendar from habitual busyness and protecting it for deep strategic thinking.",
+  "Mount Neverest": "Recurring, dedicated leadership reflection days (Ch 5 & 10), so that the organization never mistakes achievement for arrival.",
+  "The Three Silences": "Silence of the Soul (missing purpose), Silence of the Heart (compliance instead of care), and Silence of the Head (suppressed independent thinking) — Intro & Ch 1.",
+  "Chase Machine": "The people, meetings and trackers that exist mainly to chase commitments already made (Ch 1).",
+  "Follow-Up Load": "The share of delivery capacity lost to chasing. The lower it is, the more orders you can deliver."
+};
+
+let s = {}, inp = {}, soundOn = true, audioCtx = null, ambGain = null, ambStarted = false, lastMonkText = "";
+
+function toggleTheme() {
+  const dark = document.documentElement.getAttribute("data-theme") === "dark";
+  document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
+  document.getElementById("theme-btn").textContent = dark ? "🌙 Dark" : "☀️ Light";
+}
+function ensureAudio() {
+  if (!soundOn) return null;
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === "suspended") audioCtx.resume();
+  if (!ambStarted) {
+    ambStarted = true; ambGain = audioCtx.createGain(); ambGain.gain.value = 0.022; ambGain.connect(audioCtx.destination);
+    [130.81, 196.00, 246.94, 293.66].forEach(f => { const o = audioCtx.createOscillator(); o.type = "sine"; o.frequency.value = f; o.connect(ambGain); o.start(); });
+  }
+  return audioCtx;
+}
+function toggleSound() {
+  soundOn = !soundOn;
+  document.getElementById("snd-btn").textContent = soundOn ? "🔊 Sound & Monk: ON" : "🔇 Sound & Monk: OFF";
+  if (ambGain && audioCtx) ambGain.gain.setTargetAtTime(soundOn ? 0.022 : 0, audioCtx.currentTime, 0.15);
+  if (!soundOn && window.speechSynthesis) window.speechSynthesis.cancel();
+}
+function playTone(freq, dur, type="sine", vol=0.08, delay=0) {
+  const ctx = ensureAudio(); if (!ctx) return;
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = type; o.frequency.value = freq;
+  g.gain.setValueAtTime(0.0001, ctx.currentTime + delay);
+  g.gain.exponentialRampToValueAtTime(vol, ctx.currentTime + delay + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + delay + dur);
+  o.connect(g); g.connect(ctx.destination);
+  o.start(ctx.currentTime + delay); o.stop(ctx.currentTime + delay + dur + 0.02);
+}
+function sfxClick() { playTone(520, 0.06, "triangle", 0.06); }
+function sfxGood() { playTone(523.25, 0.16, "sine", 0.08, 0); playTone(659.25, 0.2, "sine", 0.08, 0.1); playTone(783.99, 0.28, "sine", 0.08, 0.2); }
+function sfxWarn() { playTone(260, 0.2, "triangle", 0.07, 0); playTone(215, 0.28, "triangle", 0.07, 0.14); }
+function sfxFanfare() { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.45, "triangle", 0.09, i * 0.11)); }
+
+function speakMonk(text) {
+  lastMonkText = text;
+  if (!soundOn || !("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  const voices = window.speechSynthesis.getVoices();
+  const brian = voices.find(v => /brian/i.test(v.name)) || voices.find(v => /daniel|george|ryan|uk english male/i.test(v.name)) || voices.find(v => /en-/i.test(v.lang));
+  if (brian) u.voice = brian;
+  u.rate = 0.90; u.pitch = 0.94; u.volume = 0.98;
+  window.speechSynthesis.speak(u);
+}
+if ("speechSynthesis" in window) window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+const CXO_CAST = {
+  "CFO":              { icon: "💰", img: "assets/cxo_cfo.jpg",        col: "#0b2545", pitch: 0.88, rate: 0.96 },
+  "Production Head":  { icon: "🏭", img: "assets/cxo_production.jpg", col: "#b45309", pitch: 0.84, rate: 0.95 },
+  "Sales Head":       { icon: "📈", img: "assets/cxo_sales.jpg",      col: "#1d4ed8", pitch: 1.05, rate: 1.02 },
+  "Marketing Head":   { icon: "📣", img: "assets/cxo_marketing.jpg",  col: "#7c3aed", pitch: 1.10, rate: 1.00 },
+  "Quality Head":     { icon: "✅", img: "assets/cxo_quality.jpg",    col: "#059669", pitch: 0.96, rate: 0.94 },
+  "R&D Head":         { icon: "🔬", img: "assets/cxo_rd.jpg",         col: "#0f766e", pitch: 0.92, rate: 0.95 },
+  "HR Head":          { icon: "👥", img: "assets/cxo_hr.jpg",         col: "#be123c", pitch: 1.12, rate: 0.98 },
+  "Supply Chain Head":{ icon: "🚚", img: "assets/cxo_supply.jpg",     col: "#475569", pitch: 0.86, rate: 0.96 },
+  "Board Chair":      { icon: "🏛️", img: "assets/cxo_board.jpg",      col: "#92400e", pitch: 0.82, rate: 0.90 }
+};
+
+function enrichCXOQuote(role, baseTxt) {
+  if (s.wk <= 1) return baseTxt;
+  const r = role.toLowerCase();
+  const crisis = s.tax >= 30 || s.backlog >= 3 || s.qual < 65;
+  const strong = s.wk >= 3 && s.tax <= 12 && s.qual >= 85 && s.backlog === 0;
+  let lead = "";
+  if (r.includes("production")) {
+    if (s.backlog >= 2) lead = `With ${s.backlog} orders still in backlog, the plant is under real strain. `;
+    else if (s.tax >= 30) lead = `At ${s.tax}% follow-up load, my supervisors are spending half their day chasing. `;
+    else if (strong) lead = `Zero backlog has given the floor real breathing room. `;
+  } else if (r.includes("sales")) {
+    if (s.brand < 60) lead = `Clients are pushing back hard with credibility down at ${s.brand}%. `;
+    else if (s.brand >= 85) lead = `Our ${s.brand}% credibility is making every client conversation easier. `;
+    else if (s.backlog >= 2) lead = `Accounts are calling me about delayed shipments. `;
+  } else if (r.includes("cfo")) {
+    if (s.profit < 0 || s.cash < 25) lead = `Cash is tight at ₹${s.cash} Cr and expenses are outpacing revenue. `;
+    else if (crisis) lead = `Hidden rework and chasing overhead are quietly eroding our P&L. `;
+    else if (strong) lead = `Margins look healthy at ₹${s.profit} Cr cumulative profit, so protect what is working. `;
+  } else if (r.includes("quality")) {
+    if (s.qual < 70) lead = `Quality has slipped to ${s.qual}%—defects are surfacing faster than we can patch them. `;
+    else if (s.qual >= 90) lead = `At ${s.qual}% quality, our standards are finally holding firm. `;
+  } else if (r.includes("hr")) {
+    if (s.ws < 20 || s.tax >= 30) lead = `Leaders are running on fumes with ${s.ws}% whitespace and constant firefighting. `;
+    else if (strong) lead = `Morale is noticeably calmer now that ownership is taking root. `;
+  } else if (r.includes("r&d")) {
+    if (s.ws < 20) lead = `With calendars packed at ${s.ws}% whitespace, innovation has barely any oxygen. `;
+    else if (s.qual >= 85) lead = `Our strong ${s.qual}% capability gives us a real window to build ahead. `;
+  } else if (r.includes("marketing")) {
+    if (s.brand < 65) lead = `Market perception is softening at ${s.brand}% credibility. `;
+    else if (s.brand >= 85) lead = `Our ${s.brand}% brand reputation is turning heads in the market. `;
+  } else if (r.includes("supply")) {
+    if (s.backlog >= 2 || s.tax >= 30) lead = `Urgent schedule changes are straining our supplier relationships. `;
+    else if (strong) lead = `Our predictable schedules have earned real goodwill with key vendors. `;
+  } else if (r.includes("board")) {
+    if (crisis || s.profit < s.wk * 8) lead = `The Board is uneasy with Follow-Up at ${s.tax}% and profit lagging expectations. `;
+    else if (strong) lead = `The Board is impressed with ₹${s.profit} Cr profit and zero backlog—now show us it lasts. `;
+  }
+  if (!lead) return baseTxt;
+  const cleanBase = baseTxt.replace(/^[“"]/, "").replace(/[”"]$/, "");
+  return `“${lead}${cleanBase}”`;
+}
+
+function getCXO(role) {
+  for (const k of Object.keys(CXO_CAST)) {
+    if (role.toLowerCase().includes(k.toLowerCase().split(" ")[0])) return { name: role, ...CXO_CAST[k] };
+  }
+  return { name: role, icon: "💼", img: "assets/cxo_cfo.jpg", col: "#1d4ed8", pitch: 1.0, rate: 0.98 };
+}
+
+function speakCXO(role, text) {
+  if (!soundOn || !("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const c = getCXO(role);
+  const clean = text.replace(/[“”"]/g, "");
+  const u = new SpeechSynthesisUtterance(`${role} says: ${clean}`);
+  u.pitch = c.pitch; u.rate = c.rate; u.volume = 0.95;
+  window.speechSynthesis.speak(u);
+}
+
+function speakAllCXOs() {
+  if (!soundOn || !("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const W = WEEKS[s.wk - 1];
+  W.whispers.forEach(w => {
+    const c = getCXO(w.who);
+    const u = new SpeechSynthesisUtterance(`${w.who} says: ${w.txt.replace(/[“”"]/g, "")}`);
+    u.pitch = c.pitch; u.rate = c.rate; u.volume = 0.95;
+    window.speechSynthesis.speak(u);
+  });
+}
+
+
+function fireConfetti() {
+  const c = document.getElementById("confetti-canvas");
+  c.classList.remove("hidden");
+  c.width = window.innerWidth; c.height = window.innerHeight;
+  const ctx = c.getContext("2d");
+  const pieces = Array.from({ length: 90 }, () => ({
+    x: Math.random() * c.width, y: Math.random() * -c.height * 0.5,
+    r: 4 + Math.random() * 6, vy: 2 + Math.random() * 4, vx: (Math.random() - 0.5) * 3,
+    col: ["#f59e0b", "#1d4ed8", "#059669", "#fde68a", "#0b2545"][Math.floor(Math.random() * 5)]
+  }));
+  let frames = 0;
+  function draw() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    pieces.forEach(p => { p.x += p.vx; p.y += p.vy; ctx.fillStyle = p.col; ctx.fillRect(p.x, p.y, p.r, p.r * 1.4); });
+    if (++frames < 140) requestAnimationFrame(draw); else c.classList.add("hidden");
+  }
+  draw();
+}
+
+const WEEKS = [
+  {
+    "wk": 1,
+    "focus": "Week 1 Kickoff",
+    "kicker": "Week 1 of 5 • Week 1 Kickoff & Rising Demand",
+    "title": "Strong Demand, Tight Deadlines",
+    "lead": "<p>Monday, Week 1. You are the CEO.</p><p>Demand is healthy. Your company is busy, perhaps too busy. Like many companies, it runs on reminders.</p><p>Your Production Head spends half the week chasing overdue handoffs and wants to hire coordinators now. A flagship project starts soon, and it has no Lead Engineer. Meetings run long, and they end without owners.</p><p>What you decide today becomes the operating tone.</p>",
+    "whispers": [
+      {
+        "who": "Production Head",
+        "txt": "“I lose half my week to chasing. Give me two coordinators and I can get back to running production.”"
+      },
+      {
+        "who": "Sales Head",
+        "txt": "“Demand has not looked this good all year. Book it now. We have always found a way to deliver.”"
+      },
+      {
+        "who": "Quality Head",
+        "txt": "“A wrong Lead Engineer hurts us for months. An empty chair at kickoff hurts us on day one, and the client is watching.”"
+      }
+    ],
+    "levers": [
+      {
+        "id": "orders",
+        "type": "slider",
+        "label": "1. Weekly Order Intake",
+        "desc": "Orders accepted this week.",
+        "min": 2,
+        "max": 10,
+        "val": 7,
+        "unit": " Orders"
+      },
+      {
+        "id": "coords",
+        "type": "opt",
+        "label": "2. Follow-Up Support",
+        "desc": "Production asks for coordinators to track overdue handoffs.",
+        "opts": [
+          {
+            "v": "no",
+            "t": "No coordinators: each owner must close their own handoffs",
+            "dTax": -7,
+            "ok": true,
+            "ch": "Ch 1 & 8 (NFR)",
+            "recT": "Eliminated Accountability Tax",
+            "recI": "This is the first step to No Follow-Up Required (NFR): owners keep their own promises, and capacity returns to delivery."
+          },
+          {
+            "v": "one",
+            "t": "One coordinator for 30 days while owners reset handoffs",
+            "dTax": 3,
+            "ok": false,
+            "ch": "Ch 1 (Chase Machine)",
+            "recT": "Hired 1 Temporary Coordinator",
+            "recI": "A temporary chaser tells owners that someone else will remember. Follow-up rises."
+          },
+          {
+            "v": "yes",
+            "t": "Two coordinators to track handoffs daily and protect dates",
+            "dTax": 10,
+            "ok": false,
+            "ch": "Ch 1 (Chase Machine)",
+            "recT": "Hired 2 Coordinators",
+            "recI": "Two full-time chasers make late handoffs normal. The Chase Machine grows and eats capacity."
+          }
+        ]
+      },
+      {
+        "id": "hire",
+        "type": "opt",
+        "label": "3. Urgent Engineering Hire",
+        "desc": "A key project needs a Lead Engineer before kickoff.",
+        "opts": [
+          {
+            "v": "fast",
+            "t": "Hire the available candidate now so kickoff starts on time",
+            "lagWk": 3,
+            "lagQual": -12,
+            "lagBrand": -5,
+            "chainIdx": 0,
+            "ok": false,
+            "ch": "Ch 4.a (Recruitment)",
+            "recT": "Hired Available Fast (W1)",
+            "recI": "The chair is filled today. The skill gap surfaces in Week 3 as weaker quality and credibility."
+          },
+          {
+            "v": "contract",
+            "t": "Use a short-term contractor to lead until the right hire joins",
+            "lagWk": 3,
+            "lagQual": -4,
+            "chainIdx": 0,
+            "ok": false,
+            "ch": "Ch 4.a (Recruitment)",
+            "recT": "Used Short-Term Contractor (W1)",
+            "recI": "The bridge holds for kickoff, but the handover costs you quality in Week 3."
+          },
+          {
+            "v": "rigor",
+            "t": "Run the full selection process before naming a Lead Engineer",
+            "invCost": 2,
+            "lagWk": 3,
+            "lagQual": 10,
+            "chainIdx": 0,
+            "ok": true,
+            "ch": "Ch 4.a (Recruitment)",
+            "recT": "Followed Rigorous Selection Process",
+            "recI": "Proper selection costs money and patience now. The right engineer lifts quality from Week 3."
+          }
+        ]
+      },
+      {
+        "id": "meet",
+        "type": "opt",
+        "label": "4. Executive Meeting Design",
+        "desc": "Weekly meetings currently run long with no clear owners.",
+        "opts": [
+          {
+            "v": "vis",
+            "t": "Keep status updates so every leader sees the full picture",
+            "dWs": -6,
+            "ok": false,
+            "ch": "Ch 1 (Meetings)",
+            "recI": "Everyone is informed and little is decided. Leadership time disappears."
+          },
+          {
+            "v": "short",
+            "t": "Cap each status meeting at 45 minutes with a strict agenda",
+            "dWs": -2,
+            "ok": false,
+            "ch": "Ch 1 (Meetings)",
+            "recI": "Shorter status meetings still produce status. Calendars stay crowded."
+          },
+          {
+            "v": "dec",
+            "t": "Replace status updates with meetings held only for decisions",
+            "dWs": 6,
+            "dTax": -4,
+            "ok": true,
+            "ch": "Ch 1 (Decision Meetings)",
+            "recI": "Meetings now end in decisions with owners. Leadership time opens up and fewer things need chasing."
+          }
+        ]
+      },
+      {
+        "id": "mirror",
+        "type": "opt",
+        "label": "5. Rolling Out Standards",
+        "desc": "How do you introduce higher reliability to your VPs?",
+        "opts": [
+          {
+            "v": "memo",
+            "t": "Issue a clear company-wide policy with defined consequences",
+            "dBrand": -2,
+            "lagWk": 2,
+            "lagQual": -2,
+            "ok": false,
+            "ch": "Ch 8 (CEO Mirror)",
+            "recI": "A memo asks for what conduct has not yet shown. Credibility slips, and quality follows in Week 2."
+          },
+          {
+            "v": "hr",
+            "t": "Have HR train all managers in reliability, starting this month",
+            "dBrand": 1,
+            "ok": false,
+            "ch": "Ch 8 (CEO Mirror)",
+            "recI": "A workshop raises awareness a little. Managers still watch what you do."
+          },
+          {
+            "v": "model",
+            "t": "Apply the standard to your own commitments before theirs",
+            "dBrand": 4,
+            "ok": true,
+            "ch": "Ch 8 (CEO Mirror)",
+            "recI": "People copy the leader who keeps their word first. Credibility rises."
+          }
+        ]
+      }
+    ],
+    "monkGood": "When a leader keeps a promise before writing a memo, people learn from the conduct, not the command. Which promise of yours is your team watching today?",
+    "monkBad": "When urgency chooses for you, you do not cure the leak; you build a monument to it. Where in your company is someone paid to remind others of their word?"
+  },
+  {
+    "wk": 2,
+    "focus": "Purpose & Friction",
+    "kicker": "Week 2 of 5 • Growth Friction & Purpose",
+    "title": "New Hires, Purpose Gap & A Tempting Bid",
+    "lead": "<p>Week 2. Growth is starting to hurt.</p><p>New hires are joining, and Production needs them productive this week, not after weeks of coaching. Your purpose still looks inspiring on the wall. Two levels down, it has become a KPI checklist.</p><p>Sales has brought in your largest custom order of the quarter. It sits outside your standard capability, and the margin is thin. Make your calls.</p>",
+    "whispers": [
+      {
+        "who": "Sales Head",
+        "txt": "“It is the biggest order of the quarter. Sign it. Our people always rise to a challenge.”"
+      },
+      {
+        "who": "CFO",
+        "txt": "“On paper it covers its direct costs and keeps the plant loaded. What it does to our standard orders is not in my spreadsheet.”"
+      },
+      {
+        "who": "Production Head",
+        "txt": "“We are short-handed today. Give new hires one day of orientation and they start earning tomorrow. They learn fastest on the job.”"
+      }
+    ],
+    "levers": [
+      {
+        "id": "orders",
+        "type": "slider",
+        "label": "1. Weekly Order Intake",
+        "desc": "Orders accepted this week.",
+        "min": 3,
+        "max": 10,
+        "val": 6,
+        "unit": " Orders"
+      },
+      {
+        "id": "train",
+        "type": "opt",
+        "label": "2. New-Hire Onboarding",
+        "desc": "How are new hires integrated into the team?",
+        "opts": [
+          {
+            "v": "short",
+            "t": "One day of orientation, then learn on live work with the team",
+            "dQual": -6,
+            "lagWk": 4,
+            "lagQual": -6,
+            "lagBrand": -2,
+            "chainIdx": 1,
+            "ok": false,
+            "ch": "Ch 4.b (Training)",
+            "recT": "1-Day Orientation Only",
+            "recI": "New hires copy whatever they see, shortcuts included. Quality drops now and again in Week 4."
+          },
+          {
+            "v": "buddy",
+            "t": "Shadow a senior colleague for three days before starting",
+            "dQual": -1,
+            "lagWk": 4,
+            "lagQual": -2,
+            "chainIdx": 1,
+            "ok": false,
+            "ch": "Ch 4.b (Training)",
+            "recI": "Three days of shadowing passes on habits, good and bad. Quality still slips."
+          },
+          {
+            "v": "rigor",
+            "t": "Train and coach new hires for weeks before expecting full output",
+            "invCost": 2.5,
+            "dQual": 7,
+            "lagWk": 4,
+            "lagQual": 5,
+            "chainIdx": 1,
+            "ok": true,
+            "ch": "Ch 4.b (Training)",
+            "recT": "Structured Onboarding Coaching",
+            "recI": "Training costs money and time now, and repays you in quality now and again in Week 4."
+          }
+        ]
+      },
+      {
+        "id": "bid",
+        "type": "opt",
+        "label": "3. Low-Margin Custom Bid",
+        "desc": "A large order outside your standard capability.",
+        "opts": [
+          {
+            "v": "sign",
+            "t": "Accept it: bank the revenue and solve delivery as it comes",
+            "dBrand": -8,
+            "lagWk": 4,
+            "lagBrand": -6,
+            "lagTax": 5,
+            "chainIdx": 3,
+            "ok": false,
+            "ch": "Ch 4.d (Sales)",
+            "recT": "Signed Wrong-Fit Custom Bid",
+            "recI": "Wrong-fit work strains delivery. Credibility suffers now and in Week 4, when follow-up also rises."
+          },
+          {
+            "v": "half",
+            "t": "Accept a smaller trial batch to learn what this client needs",
+            "dBrand": -3,
+            "dTax": 3,
+            "chainIdx": 3,
+            "ok": false,
+            "ch": "Ch 4.d (Sales)",
+            "recI": "A smaller wrong-fit order is still wrong-fit. It adds follow-up and dents credibility."
+          },
+          {
+            "v": "pass",
+            "t": "Turn the order down and keep to your right-fit work",
+            "dBrand": 2,
+            "chainIdx": 3,
+            "ok": true,
+            "ch": "Ch 4.d (Sales)",
+            "recT": "Declined Wrong-Fit Bid",
+            "recI": "Saying no is hard when the order is large. Right-fit clients get your full attention, and credibility rises."
+          }
+        ]
+      },
+      {
+        "id": "purpGap",
+        "type": "opt",
+        "label": "4. The Purpose Transmission Gap",
+        "desc": "Purpose is evaporating into dry KPIs on the floor.",
+        "opts": [
+          {
+            "v": "kpi",
+            "t": "Hold teams to quarterly targets and let results build belief",
+            "dBrand": -3,
+            "ok": false,
+            "ch": "Ch 2 (Purpose)",
+            "recI": "Targets without meaning produce compliance. Clients notice the difference."
+          },
+          {
+            "v": "poster",
+            "t": "Relaunch the purpose with townhalls, posters and newsletters",
+            "dBrand": -1,
+            "ok": false,
+            "ch": "Ch 2 (Purpose)",
+            "recI": "People hear the words again but still cannot connect them to their work."
+          },
+          {
+            "v": "trans",
+            "t": "Ask every manager to connect each day's work to why we exist",
+            "dBrand": 2,
+            "dQual": 3,
+            "ok": true,
+            "ch": "Ch 2 (Purpose)",
+            "recI": "Managers turn purpose into daily choices. Quality and credibility improve."
+          }
+        ]
+      },
+      {
+        "id": "dash",
+        "type": "opt",
+        "label": "5. Performance Reporting",
+        "desc": "Every VP wants their own custom KPI dashboard.",
+        "opts": [
+          {
+            "v": "many",
+            "t": "Let each VP build the dashboard that their function needs",
+            "dTax": 5,
+            "ok": false,
+            "ch": "Ch 6 (Silos)",
+            "recI": "Each function optimises its own numbers, and someone must reconcile them. Follow-up rises."
+          },
+          {
+            "v": "both",
+            "t": "Keep local dashboards and add one weekly company summary",
+            "dTax": 2,
+            "ok": false,
+            "ch": "Ch 6 (Silos)",
+            "recI": "Two versions of the truth still need reconciling. Follow-up creeps up."
+          },
+          {
+            "v": "one",
+            "t": "Run on one shared scoreboard and retire department versions",
+            "dTax": -4,
+            "ok": true,
+            "ch": "Ch 6 (Alignment)",
+            "recI": "One scoreboard ends the argument over whose numbers are right. Follow-up falls."
+          }
+        ]
+      }
+    ],
+    "monkGood": "Not every order is business; some are noise wearing the mask of revenue. When managers carry purpose into daily work, a brickyard becomes a temple. What did you last say no to?",
+    "monkBad": "A river that flows into every ditch loses the force to reach the ocean. Can your newest colleague say why today's work matters?"
+  },
+  {
+    "wk": 3,
+    "focus": "Strategy & Promo",
+    "kicker": "Week 3 of 5 • Strategy & Portfolio Focus",
+    "title": "Strategic Choices & A Key Promotion",
+    "lead": "<p>Your teams serve five business lines and chase several customer segments at once.</p><p>The Plant Manager role is open, and your strongest engineer expects it after years of service. Marketing wants 20% of leadership bandwidth for a brand refresh.</p><p>Every demand has a sponsor. Your leaders have only so many hours.</p>",
+    "whispers": [
+      {
+        "who": "Marketing Head",
+        "txt": "“Prospects judge us before they meet us. Give us a fifth of leadership time and we will look like the company we are becoming.”"
+      },
+      {
+        "who": "Production Head",
+        "txt": "“Promote our senior engineer. Nobody knows the machines better, and we may lose that knowledge if the job goes to someone else.”"
+      },
+      {
+        "who": "HR Head",
+        "txt": "“We have people who know the machines and people who can run a shift. Whoever we choose, someone good will feel overlooked.”"
+      }
+    ],
+    "levers": [
+      {
+        "id": "orders",
+        "type": "slider",
+        "label": "1. Weekly Order Intake",
+        "desc": "Orders accepted this week.",
+        "min": 3,
+        "max": 10,
+        "val": 6,
+        "unit": " Orders"
+      },
+      {
+        "id": "lines",
+        "type": "opt",
+        "label": "2. Portfolio Focus",
+        "desc": "How many business lines will your team support?",
+        "opts": [
+          {
+            "v": "all",
+            "t": "Keep all five lines, because every rupee counts while we grow",
+            "dTax": 6,
+            "ok": false,
+            "ch": "Ch 3 (Strategy)",
+            "recT": "Kept All 5 Business Lines",
+            "recI": "Five lines compete for the same people. Priorities clash and follow-up climbs."
+          },
+          {
+            "v": "cut1",
+            "t": "Pause the smallest line and keep the other four running",
+            "dWs": 3,
+            "dTax": -1,
+            "ok": false,
+            "ch": "Ch 3 (Strategy)",
+            "recI": "A small cut frees a little time, but the portfolio is still too wide."
+          },
+          {
+            "v": "focus",
+            "t": "Exit two low-margin lines and move their people to the rest",
+            "dWs": 10,
+            "dTax": -6,
+            "ok": true,
+            "ch": "Ch 3 (Saying NO)",
+            "recT": "Exercised Discipline of Saying 'NO'",
+            "recI": "Giving up revenue takes nerve. It releases leadership time and sharply reduces follow-up."
+          }
+        ]
+      },
+      {
+        "id": "promo",
+        "type": "opt",
+        "label": "3. Plant Manager Promotion",
+        "desc": "How do you select the new Plant Manager?",
+        "opts": [
+          {
+            "v": "tenure",
+            "t": "Promote the senior engineer who has earned it through service",
+            "dTax": 5,
+            "dQual": -4,
+            "lagWk": 5,
+            "lagQual": -5,
+            "chainIdx": 2,
+            "ok": false,
+            "ch": "Ch 4.c (Promotion)",
+            "recT": "Promoted on Technical Skill Alone",
+            "recI": "You risk losing a fine engineer and gaining an unready manager. Follow-up rises and quality falls, again in Week 5."
+          },
+          {
+            "v": "acting",
+            "t": "Name the engineer Acting Manager and review after 60 days",
+            "dTax": 2,
+            "lagWk": 5,
+            "lagQual": -2,
+            "chainIdx": 2,
+            "ok": false,
+            "ch": "Ch 4.c (Promotion)",
+            "recI": "A trial without preparation leaves the team unsure who leads. The drag shows now and in Week 5."
+          },
+          {
+            "v": "ready",
+            "t": "Appoint whoever has the strongest record of leading people",
+            "dTax": -5,
+            "dQual": 4,
+            "lagWk": 5,
+            "lagQual": 5,
+            "chainIdx": 2,
+            "ok": true,
+            "ch": "Ch 4.c (Promotion)",
+            "recT": "Promoted on Leadership Readiness",
+            "recI": "Leadership is chosen on evidence, with gains now and in Week 5. Take care of whoever you passed over."
+          }
+        ]
+      },
+      {
+        "id": "strat",
+        "type": "opt",
+        "label": "4. Market Positioning",
+        "desc": "Sales wants to chase 4 unrelated customer segments.",
+        "opts": [
+          {
+            "v": "wide",
+            "t": "Serve every segment that will pay, and let demand guide us",
+            "dTax": 4,
+            "ok": false,
+            "ch": "Ch 3 (Strategy)",
+            "recI": "Serving everyone means designing for no one. Complexity creates follow-up."
+          },
+          {
+            "v": "three",
+            "t": "Keep three broad segments so one bad market cannot sink us",
+            "dTax": 1,
+            "ok": false,
+            "ch": "Ch 3 (Strategy)",
+            "recI": "The hedge keeps much of the complexity. Follow-up edges up."
+          },
+          {
+            "v": "choice",
+            "t": "Choose where to play and how to win, and drop the rest",
+            "dTax": -4,
+            "dBrand": 5,
+            "ok": true,
+            "ch": "Ch 3 (Strategy)",
+            "recI": "A clear choice tells teams what to refuse. Credibility rises and follow-up falls."
+          }
+        ]
+      },
+      {
+        "id": "filter",
+        "type": "opt",
+        "label": "5. Brand Refresh Request",
+        "desc": "Marketing requests 20% bandwidth for a visual refresh.",
+        "opts": [
+          {
+            "v": "run",
+            "t": "Start the refresh now while we still have the market momentum",
+            "dWs": -5,
+            "ok": false,
+            "ch": "Ch 2 (Purpose Filter)",
+            "recI": "Leadership time goes into the refresh, and thinking time shrinks."
+          },
+          {
+            "v": "ext",
+            "t": "Hand it to an agency and review progress yourself weekly",
+            "dWs": -2,
+            "ok": false,
+            "ch": "Ch 2 (Purpose Filter)",
+            "recI": "Weekly reviews keep the refresh on your desk. Some leadership time is lost."
+          },
+          {
+            "v": "defer",
+            "t": "Park the refresh for now and revisit it after this cycle",
+            "dWs": 5,
+            "ok": true,
+            "ch": "Ch 2 (Purpose Filter)",
+            "recI": "Time stays with delivery and strategy. Leadership gains room to think."
+          }
+        ]
+      }
+    ],
+    "monkGood": "Strategy is not what you say yes to; it is what you have the courage to refuse. What do you still carry only because you once chose it?",
+    "monkBad": "Two hands cannot carry every stone. What feels generous today becomes weight tomorrow. Which one will you set down?"
+  },
+  {
+    "wk": 4,
+    "focus": "Ownership & Chain",
+    "kicker": "Week 4 of 5 • First Client Escalation",
+    "title": "Defects, Silos & Culture Before Structure",
+    "lead": "<p>A key client has escalated a defect in a recent shipment.</p><p>In your office, Sales blames rigid plant schedules and Production blames impossible delivery promises. A consultant recommends redrawing the org chart now.</p><p>The client expects your answer today.</p>",
+    "whispers": [
+      {
+        "who": "Sales Head",
+        "txt": "“Replace the shipment by Friday and the client calms down. We can hold the post-mortem when the account is safe.”"
+      },
+      {
+        "who": "Quality Head",
+        "txt": "“Tracing this to its source costs production time. Replacing the goods is quicker. Either way, my team has to sign off what ships next.”"
+      },
+      {
+        "who": "Production Head",
+        "txt": "“Put Sales and Production under one head and the finger-pointing stops. We have talked about this long enough.”"
+      }
+    ],
+    "levers": [
+      {
+        "id": "orders",
+        "type": "slider",
+        "label": "1. Weekly Order Intake",
+        "desc": "Orders accepted this week.",
+        "min": 3,
+        "max": 10,
+        "val": 6,
+        "unit": " Orders"
+      },
+      {
+        "id": "rework",
+        "type": "opt",
+        "label": "2. Handling the Defect",
+        "desc": "How should Production respond to the defect?",
+        "opts": [
+          {
+            "v": "patch",
+            "t": "Ship a quick replacement and win back the client's goodwill",
+            "dQual": -5,
+            "dBrand": -5,
+            "chainIdx": 4,
+            "ok": false,
+            "ch": "Ch 4.e (Delivery)",
+            "recT": "Quick-Patched Delivery Defects",
+            "recI": "The client gets a replacement and the cause stays. Quality and credibility fall."
+          },
+          {
+            "v": "inspect",
+            "t": "Add a final inspection gate so defects cannot reach clients",
+            "dTax": 4,
+            "dQual": 1,
+            "chainIdx": 4,
+            "ok": false,
+            "ch": "Ch 4.e (Delivery)",
+            "recI": "Inspection catches more but fixes nothing, and the extra checking raises follow-up."
+          },
+          {
+            "v": "root",
+            "t": "Halt the line and trace the fault before shipping any more",
+            "invCost": 2.5,
+            "dQual": 7,
+            "dBrand": 5,
+            "chainIdx": 4,
+            "ok": true,
+            "ch": "Ch 4.e (Delivery)",
+            "recT": "Fixed Root Process Causes",
+            "recI": "Stopping costs money now. Removing the cause lifts quality and credibility."
+          }
+        ]
+      },
+      {
+        "id": "role",
+        "type": "opt",
+        "label": "3. Sales vs. Production Clash",
+        "desc": "How do you resolve the blame game in your office?",
+        "opts": [
+          {
+            "v": "arb",
+            "t": "Hear both sides, then settle today's priorities yourself, fairly",
+            "dTax": 6,
+            "ok": false,
+            "ch": "Ch 6 (Silos)",
+            "recT": "Arbitrated Silo Disputes Yourself",
+            "recI": "You settle today's dispute and invite the next one to your desk. Follow-up rises."
+          },
+          {
+            "v": "comm",
+            "t": "Form a weekly joint Sales–Production committee to align plans",
+            "dTax": 3,
+            "dWs": -3,
+            "ok": false,
+            "ch": "Ch 6 (Silos)",
+            "recI": "A committee gives the clash a weekly slot. Follow-up rises and leadership time shrinks."
+          },
+          {
+            "v": "rep",
+            "t": "Develop everyone to think as a company and not as a department",
+            "dTax": -8,
+            "ok": true,
+            "ch": "Ch 4.h (CEO's Rep)",
+            "recT": "Aligned Managers as CEO's Representatives",
+            "recI": "People start deciding for the whole company. Escalations and follow-up fall sharply."
+          }
+        ]
+      },
+      {
+        "id": "cult",
+        "type": "opt",
+        "label": "4. Org Chart Restructuring",
+        "desc": "Consultant recommends redrawing reporting lines now.",
+        "opts": [
+          {
+            "v": "reorg",
+            "t": "Redraw reporting lines now to end the finger-pointing",
+            "dTax": 4,
+            "ok": false,
+            "ch": "Ch 6 (Culture First)",
+            "recI": "New boxes, old distrust. People spend energy working out whom to chase."
+          },
+          {
+            "v": "pilot",
+            "t": "Pilot a new structure in Production first and learn from it",
+            "dTax": 2,
+            "ok": false,
+            "ch": "Ch 6 (Culture First)",
+            "recI": "Even a pilot unsettles ownership when trust has not been built."
+          },
+          {
+            "v": "cult",
+            "t": "Build joint ownership of problems before touching the chart",
+            "dQual": 5,
+            "dTax": -4,
+            "ok": true,
+            "ch": "Ch 6 (Culture First)",
+            "recI": "Trust comes before structure. Ownership grows, quality rises and follow-up falls."
+          }
+        ]
+      },
+      {
+        "id": "promise",
+        "type": "opt",
+        "label": "5. Client Replacement Date",
+        "desc": "What delivery date do you commit to the client?",
+        "opts": [
+          {
+            "v": "fast",
+            "t": "Promise an early date to win them back, renegotiating if needed",
+            "dBrand": -6,
+            "chainIdx": 5,
+            "ok": false,
+            "ch": "Ch 4.f (Brand)",
+            "recI": "A date you may miss buys calm today and costs you credibility."
+          },
+          {
+            "v": "vague",
+            "t": "Offer a date window that depends on how loaded the plant is",
+            "dBrand": -2,
+            "chainIdx": 5,
+            "ok": false,
+            "ch": "Ch 4.f (Brand)",
+            "recI": "A tentative window leaves the client to manage you."
+          },
+          {
+            "v": "honest",
+            "t": "Quote the later date that current plant load truly supports",
+            "dBrand": 6,
+            "chainIdx": 5,
+            "ok": true,
+            "ch": "Ch 4.f (Brand)",
+            "recI": "A kept date rebuilds trust, even when it is not the date the client wanted."
+          }
+        ]
+      }
+    ],
+    "monkGood": "Structure without ownership is furniture rearranged in a leaking house. When managers walk as the CEO's representatives, silos dissolve from within. Who in your company answers for the whole?",
+    "monkBad": "While each leader guards a room, the house leaks and the client must manage you. When did you last remove a cause instead of calming a complaint?"
+  },
+  {
+    "wk": 5,
+    "focus": "Whitespace & Listening",
+    "kicker": "Week 5 of 5 • Reflection & The Three Silences",
+    "title": "Packed Calendars, Red Tape & Deep Listening",
+    "lead": "<p>You are working 65 hours a week, much of it in recurring reviews and approvals. A routine purchase needs six signatures.</p><p>In meetings, leaders listen mainly to confirm what they already believe. A middle manager tells you quietly that people have stopped bringing ideas.</p><p>What will you give up to hear them?</p>",
+    "whispers": [
+      {
+        "who": "CFO",
+        "txt": "“Those six signatures have caught expensive mistakes. Remove them and tell me who answers when money leaks.”"
+      },
+      {
+        "who": "R&D Head",
+        "txt": "“The ideas are there; people have stopped offering them. Hearing them takes the one thing you say you do not have: time.”"
+      },
+      {
+        "who": "HR Head",
+        "txt": "“People want to hear from you. A strong townhall and an anonymous channel can be running by Friday at very little cost.”"
+      }
+    ],
+    "levers": [
+      {
+        "id": "orders",
+        "type": "slider",
+        "label": "1. Weekly Order Intake",
+        "desc": "Orders accepted this week.",
+        "min": 3,
+        "max": 10,
+        "val": 6,
+        "unit": " Orders"
+      },
+      {
+        "id": "calCut",
+        "type": "opt",
+        "label": "2. Executive Calendar",
+        "desc": "Recurring reviews are driving your 65-hour week.",
+        "opts": [
+          {
+            "v": "keep",
+            "t": "Keep every review, so that teams can see you engaged and present",
+            "dWs": -6,
+            "lagWk": 8,
+            "lagBrand": -8,
+            "ok": false,
+            "ch": "Ch 9 (Phase 3)",
+            "recT": "Kept Packed Calendar",
+            "recI": "You stay visible and miss the early signals. The cost arrives in Week 8."
+          },
+          {
+            "v": "cut20",
+            "t": "Trim the least useful fifth of meetings and keep the rest",
+            "dWs": 5,
+            "ok": false,
+            "ch": "Ch 9 (Phase 3)",
+            "recI": "Useful trimming. Some space opens, but less than deep thinking needs."
+          },
+          {
+            "v": "cut50",
+            "t": "Cancel half your reviews and keep that time for deep thinking",
+            "dWs": 20,
+            "lagWk": 8,
+            "lagBrand": 6,
+            "ok": true,
+            "ch": "Ch 9 (Project Whitespace)",
+            "recT": "Executed Project Whitespace (-50%)",
+            "recI": "Large blocks of thinking time open up and you read the market earlier. A further payoff arrives in Week 8."
+          }
+        ]
+      },
+      {
+        "id": "listen",
+        "type": "opt",
+        "label": "3. Leadership Style",
+        "desc": "How do you conduct your next leadership dialogue?",
+        "opts": [
+          {
+            "v": "down",
+            "t": "Set out your views and give the team clear direction",
+            "dQual": -4,
+            "ok": false,
+            "ch": "Ch 5 (Listening)",
+            "recI": "The direction is clear, but what the front line knows stays unsaid. Quality suffers."
+          },
+          {
+            "v": "qa",
+            "t": "Present your plan, then open ten minutes for questions",
+            "dQual": -1,
+            "ok": false,
+            "ch": "Ch 5 (Listening)",
+            "recI": "Ten minutes of questions invites polite ones. Little new surfaces."
+          },
+          {
+            "v": "gen",
+            "t": "Ask questions and hold your own view back until the very end",
+            "dQual": 7,
+            "dBrand": 4,
+            "ok": true,
+            "ch": "Ch 5 (4 Levels of Listening)",
+            "recI": "Listening to understand brings real problems into the open. Quality and credibility rise."
+          }
+        ]
+      },
+      {
+        "id": "silences",
+        "type": "opt",
+        "label": "4. Quiet Middle Managers",
+        "desc": "Teams are polite in meetings but withholding ideas.",
+        "opts": [
+          {
+            "v": "top",
+            "t": "Hold an energising all-hands to rally people around goals",
+            "dQual": -4,
+            "ok": false,
+            "ch": "Intro (3 Silences)",
+            "recI": "Energy rises for a day. The silence returns and quality drifts."
+          },
+          {
+            "v": "box",
+            "t": "Open an anonymous channel so anyone can safely raise ideas",
+            "dQual": -1,
+            "ok": false,
+            "ch": "Intro (3 Silences)",
+            "recI": "Anonymity collects comments but leaves the fear untouched."
+          },
+          {
+            "v": "sense",
+            "t": "Send managers to the front line and back team experiments",
+            "dQual": 6,
+            "ok": true,
+            "ch": "Ch 9 (Sensing Journey)",
+            "recI": "Leaders see the work first hand and back experiments. Ideas return and quality rises."
+          }
+        ]
+      },
+      {
+        "id": "rules",
+        "type": "opt",
+        "label": "5. Six-Signature Approvals",
+        "desc": "Legacy internal approval chains slow execution.",
+        "opts": [
+          {
+            "v": "keep",
+            "t": "Keep all six signatures, since they catch costly errors",
+            "dTax": 5,
+            "ok": false,
+            "ch": "Intro (Extractive)",
+            "recI": "Control stays and ownership goes. Chasing signatures becomes work."
+          },
+          {
+            "v": "three",
+            "t": "Cut to three signatures and review the risk next quarter",
+            "dTax": -1,
+            "ok": false,
+            "ch": "Intro (Extractive)",
+            "recI": "Fewer signatures help a little. Accountability is still shared."
+          },
+          {
+            "v": "retire",
+            "t": "Scrap the chain and let a single front-line owner decide",
+            "dTax": -6,
+            "ok": true,
+            "ch": "Intro (Source vs Resource)",
+            "recI": "One owner decides and answers for the result. Follow-up falls sharply."
+          }
+        ]
+      }
+    ],
+    "monkGood": "The empty space is what makes a cup useful. When you stop downloading old answers and listen with an open mind, the future speaks through your people. What did you hear this week that surprised you?",
+    "monkBad": "A mind packed from dawn to midnight cannot hear what is emerging. Where have your people fallen politely silent?"
+  },
+  {
+    "wk": 6,
+    "focus": "Assumptions & Black Swan",
+    "kicker": "Week 6 of 5 • Mid-Point Audit + Unexpected Curveball",
+    "title": "Challenging Assumptions & A Sudden Supplier Shock",
+    "lead": "<p>Halfway. Orders are surging, and a Tier-1 supplier has suffered a sudden outage that puts 20% of your deliveries at risk.</p><p>Nobody has audited your core market assumptions in five years, and the Board is reviewing how your VPs are measured.</p><p>Set the direction for the second half while the shock is still unfolding.</p>",
+    "whispers": [
+      {
+        "who": "Board Chair",
+        "txt": "“In a crisis I want to know exactly who missed what. Tighten every department's SLAs.”"
+      },
+      {
+        "who": "Supply Chain Head",
+        "txt": "“We are within our rights to invoke penalties. If we send our engineers in instead, we take on part of their problem.”"
+      },
+      {
+        "who": "CFO",
+        "txt": "“Every day away this month is a day not spent on the outage. Reflection can wait; delivery penalties will not.”"
+      }
+    ],
+    "levers": [
+      {
+        "id": "orders",
+        "type": "slider",
+        "label": "1. Weekly Order Intake",
+        "desc": "Orders accepted this week.",
+        "min": 3,
+        "max": 10,
+        "val": 6,
+        "unit": " Orders"
+      },
+      {
+        "id": "audit",
+        "type": "opt",
+        "label": "2. Market Assumptions",
+        "desc": "Your core market assumptions are 5 years old.",
+        "opts": [
+          {
+            "v": "skip",
+            "t": "Stay with the proven playbook while the shock is handled",
+            "dBrand": -4,
+            "ok": false,
+            "ch": "Ch 5 (Assumptions)",
+            "recI": "The playbook feels safe while the market moves. Credibility slips."
+          },
+          {
+            "v": "desk",
+            "t": "Ask Strategy for a quick market report to circulate to VPs",
+            "dBrand": 1,
+            "ok": false,
+            "ch": "Ch 5 (Assumptions)",
+            "recI": "A report informs but rarely challenges anyone. The gain is small."
+          },
+          {
+            "v": "audit",
+            "t": "Reopen each core assumption with your team during the shock",
+            "dBrand": 6,
+            "dWs": 6,
+            "ok": true,
+            "ch": "Ch 5 (Assumptions Audit)",
+            "recI": "Testing assumptions exposes blind spots early. Credibility and thinking space grow."
+          }
+        ]
+      },
+      {
+        "id": "reflect",
+        "type": "opt",
+        "label": "3. Monthly Reflection Cadence",
+        "desc": "How much time will you set aside to think?",
+        "opts": [
+          {
+            "v": "zero",
+            "t": "Keep the calendar flexible and review strategy as issues arise",
+            "dWs": -4,
+            "ok": false,
+            "ch": "Ch 5 (Mount Neverest)",
+            "recI": "Thinking waits for a quiet week that never comes."
+          },
+          {
+            "v": "half",
+            "t": "Block a two-hour slot whenever the calendar allows it",
+            "dWs": 3,
+            "ok": false,
+            "ch": "Ch 5 (Mount Neverest)",
+            "recI": "A little space helps, but it is easily cancelled."
+          },
+          {
+            "v": "two",
+            "t": "Protect 2 dedicated reflection days each cycle",
+            "dWs": 14,
+            "ok": true,
+            "ch": "Ch 5 (Mount Neverest)",
+            "recI": "Protected days give leaders room to see patterns. Thinking time rises sharply."
+          }
+        ]
+      },
+      {
+        "id": "kpi",
+        "type": "opt",
+        "label": "4. Executive Scorecards",
+        "desc": "How are VPs evaluated in the second half?",
+        "opts": [
+          {
+            "v": "dept",
+            "t": "Tighten each department's SLAs so accountability is clear",
+            "dTax": 5,
+            "ok": false,
+            "ch": "Ch 6 (Silos)",
+            "recI": "Each VP wins locally while the outage falls between departments. Follow-up rises."
+          },
+          {
+            "v": "mix",
+            "t": "Score VPs 70% on department KPIs and 30% on company results",
+            "dTax": 1,
+            "ok": false,
+            "ch": "Ch 6 (Silos)",
+            "recI": "Most of the reward still points inward. Follow-up edges up."
+          },
+          {
+            "v": "shared",
+            "t": "Score every VP on the same few customer outcomes",
+            "dTax": -7,
+            "ok": true,
+            "ch": "Ch 6 (Shared Ownership)",
+            "recI": "Shared customer outcomes make every handoff everyone's concern. Follow-up falls."
+          }
+        ]
+      },
+      {
+        "id": "eco",
+        "type": "opt",
+        "label": "5. Supplier Outage Response",
+        "desc": "How do you handle the Tier-1 supplier shock?",
+        "opts": [
+          {
+            "v": "ego",
+            "t": "Invoke the penalty clauses and demand a formal recovery plan",
+            "dQual": -4,
+            "ok": false,
+            "ch": "Ch 8 (Ego vs Eco)",
+            "recI": "You may enforce the clause and lose the partner's best effort. Quality suffers."
+          },
+          {
+            "v": "swap",
+            "t": "Shift volume to a new backup vendor to protect due dates",
+            "dQual": -2,
+            "dTax": 3,
+            "ok": false,
+            "ch": "Ch 7 (Ecosystem)",
+            "recI": "An unproven vendor brings new defects and new chasing."
+          },
+          {
+            "v": "eco",
+            "t": "Send your people in to solve it jointly with the supplier",
+            "dQual": 5,
+            "dBrand": 4,
+            "ok": true,
+            "ch": "Ch 7 & 8 (Eco-Centric)",
+            "recI": "Joint problem-solving restores supply and deepens trust. Quality and credibility rise."
+          }
+        ]
+      }
+    ],
+    "monkGood": "Two days of stillness can save two hundred days of wandering. A partner helped in a storm remembers it in calm. Which belief about your market have you not tested this year?",
+    "monkBad": "If you are married to your department, you are divorced from the company. Which old assumption would hurt you most if it were wrong?"
+  },
+  {
+    "wk": 7,
+    "focus": "Leadership Creates",
+    "kicker": "Week 7 of 5 • Creating Version 2.0 Reality",
+    "title": "Scaling NFR & Disrupting Your Own Model",
+    "lead": "<p>Your senior team is better aligned, but consistency still breaks two levels down, with supervisors.</p><p>Your legacy service model still makes money, and you can redesign it before a competitor forces you to. Several functions run at industry-average standards.</p><p>Decide what you will change while the choice is still yours.</p>",
+    "whispers": [
+      {
+        "who": "CFO",
+        "txt": "“This model pays for everything else. Why weaken our own best earner to chase a service no client has asked for?”"
+      },
+      {
+        "who": "R&D Head",
+        "txt": "“A pilot will cost money and borrow our best people. Waiting is cheaper, until the day a competitor decides the timing for us.”"
+      },
+      {
+        "who": "Sales Head",
+        "txt": "“Our clients renew at today's standards. Raise them everywhere at once and we may price ourselves out. Start where the revenue is.”"
+      }
+    ],
+    "levers": [
+      {
+        "id": "orders",
+        "type": "slider",
+        "label": "1. Weekly Order Intake",
+        "desc": "Orders accepted this week.",
+        "min": 3,
+        "max": 10,
+        "val": 7,
+        "unit": " Orders"
+      },
+      {
+        "id": "cert",
+        "type": "opt",
+        "label": "2. Scaling Reliability",
+        "desc": "How do you extend zero-follow-up two levels down?",
+        "opts": [
+          {
+            "v": "inf",
+            "t": "Check the standards yourself in every leadership review",
+            "dTax": 5,
+            "ok": false,
+            "ch": "Ch 6 & 8 (NFR)",
+            "recI": "Standards hold only where you are looking. Follow-up rises."
+          },
+          {
+            "v": "audit",
+            "t": "Have your office spot-check supervisors every quarter",
+            "dTax": 2,
+            "ok": false,
+            "ch": "Ch 6 & 8 (NFR)",
+            "recI": "Spot-checks teach people to prepare for inspection. Follow-up rises."
+          },
+          {
+            "v": "nfr",
+            "t": "Make keeping commitments without reminders a non-negotiable standard for leaders and teams at every level",
+            "dTax": -8,
+            "ok": true,
+            "ch": "Ch 6 & 8 (NFR Scaling)",
+            "recI": "Leaders at each level own the standard. Follow-up falls sharply."
+          }
+        ]
+      },
+      {
+        "id": "disrupt",
+        "type": "opt",
+        "label": "3. Legacy Service Model",
+        "desc": "Redesign your own legacy model before rivals do?",
+        "opts": [
+          {
+            "v": "wait",
+            "t": "Sharpen the profitable core first, then pivot when signals are clear",
+            "dBrand": -4,
+            "lagWk": 9,
+            "lagBrand": -8,
+            "ok": false,
+            "ch": "Ch 7 (Paradigm Disruption)",
+            "recI": "Today's profit is protected while your exposure grows. It shows in Week 9."
+          },
+          {
+            "v": "study",
+            "t": "Form a committee to test the trends before we invest",
+            "dBrand": -1,
+            "lagWk": 9,
+            "lagBrand": -3,
+            "ok": false,
+            "ch": "Ch 7 (Paradigm Disruption)",
+            "recI": "A committee delays the learning that only a pilot gives. Week 9 will notice."
+          },
+          {
+            "v": "v2",
+            "t": "Pilot a redesigned service now, paid for from today's profits",
+            "invCost": 3,
+            "dBrand": 7,
+            "dQual": 5,
+            "lagWk": 9,
+            "lagBrand": 10,
+            "ok": true,
+            "ch": "Ch 7 (Leadership Creates)",
+            "recT": "Preemptive Version 2.0 Creation",
+            "recI": "The pilot costs money now. It builds quality, credibility and a buffer for Week 9."
+          }
+        ]
+      },
+      {
+        "id": "dev",
+        "type": "opt",
+        "label": "4. Next-Tier Leadership",
+        "desc": "Building capability across every level.",
+        "opts": [
+          {
+            "v": "hero",
+            "t": "Back your proven senior people to carry the critical work",
+            "dQual": -4,
+            "ok": false,
+            "ch": "Ch 7 (Leaders)",
+            "recI": "Heroes deliver until they are stretched thin. Quality depends on a few."
+          },
+          {
+            "v": "ext",
+            "t": "Send every supervisor to an intensive leadership seminar",
+            "dQual": 1,
+            "ok": false,
+            "ch": "Ch 7 (KASH)",
+            "recI": "A seminar adds knowledge, but habits change at work. The gain is small."
+          },
+          {
+            "v": "kash",
+            "t": "Build Leaders at every level",
+            "dQual": 6,
+            "ok": true,
+            "ch": "Ch 7 (KASH)",
+            "recI": "Capability spreads beyond a few people. Quality rises."
+          }
+        ]
+      },
+      {
+        "id": "std",
+        "type": "opt",
+        "label": "5. Functional Benchmarks",
+        "desc": "Setting standards across functions.",
+        "opts": [
+          {
+            "v": "ge",
+            "t": "Hold industry-average standards and protect today's margins",
+            "dBrand": -3,
+            "ok": false,
+            "ch": "Ch 8 (Non-Negotiables)",
+            "recI": "Average standards make you easy to replace. Credibility slips."
+          },
+          {
+            "v": "sales",
+            "t": "Raise Sales to world-class first to speed up near-term revenue",
+            "dBrand": 1,
+            "ok": false,
+            "ch": "Ch 8 (Non-Negotiables)",
+            "recI": "One function improves while its promises still depend on all the others."
+          },
+          {
+            "v": "wc",
+            "t": "Facilitate and ensure world class practices by every function",
+            "dBrand": 5,
+            "ok": true,
+            "ch": "Ch 8 (4 Non-Negotiables)",
+            "recI": "One high standard across every function lifts credibility."
+          }
+        ]
+      }
+    ],
+    "monkGood": "Managers administer yesterday; leaders invent tomorrow. To disrupt your own comfort before the market does is a rare courage. What would your boldest rival build to replace you?",
+    "monkBad": "Heroism at the top hides fragility below, and a sharper yesterday is still yesterday. Who could lead if your heroes rested?"
+  },
+  {
+    "wk": 8,
+    "focus": "Cultural Attrition",
+    "kicker": "Week 8 of 5 • Rival Signals & Cultural Test",
+    "title": "Market Rumours & A Brilliant Solo-Player",
+    "lead": "<p>Market intelligence says a lean, well-funded competitor will launch in your core segment next week.</p><p>The same morning, your highest-billing VP flatly refuses to work with peers, and two teams are paying for it. Several VPs want your reflection block turned into a war room and discounts out before the launch.</p>",
+    "whispers": [
+      {
+        "who": "Sales Head",
+        "txt": "“That VP brings in more than any two others, and a rival lands next week. Deal with the behaviour after the quarter.”"
+      },
+      {
+        "who": "Board Chair",
+        "txt": "“A well-funded rival lands next week. I expect every senior leader in a war room, not away thinking.”"
+      },
+      {
+        "who": "HR Head",
+        "txt": "“Two strong managers are close to resigning. Act now, though, and some key accounts may leave with that VP.”"
+      }
+    ],
+    "levers": [
+      {
+        "id": "orders",
+        "type": "slider",
+        "label": "1. Weekly Order Intake",
+        "desc": "Orders accepted this week.",
+        "min": 3,
+        "max": 10,
+        "val": 7,
+        "unit": " Orders"
+      },
+      {
+        "id": "attrit",
+        "type": "opt",
+        "label": "2. The Brilliant Solo-Player",
+        "desc": "Top biller refuses collaborative alignment.",
+        "opts": [
+          {
+            "v": "keep",
+            "t": "Protect the numbers and manage around the behaviour for now",
+            "dTax": 6,
+            "dQual": -5,
+            "ok": false,
+            "ch": "Ch 10 (Cultural Attrition)",
+            "recT": "Tolerated Toxic Solo-Player",
+            "recI": "The revenue stays, and so does the lesson that standards bend. Follow-up rises and quality falls."
+          },
+          {
+            "v": "warn",
+            "t": "Give a private warning and review progress next quarter",
+            "dTax": 3,
+            "dQual": -2,
+            "ok": false,
+            "ch": "Ch 10 (Cultural Attrition)",
+            "recI": "A quiet warning leaves colleagues waiting another quarter. The damage continues."
+          },
+          {
+            "v": "letgo",
+            "t": "Move the VP out now and reassign the accounts with care",
+            "dTax": -5,
+            "dQual": 7,
+            "ok": true,
+            "ch": "Ch 10 (Cultural Attrition)",
+            "recT": "Managed Cultural Attrition Cleanly",
+            "recI": "It is a hard call. Others see that the standard is real: quality rises and follow-up falls."
+          }
+        ]
+      },
+      {
+        "id": "wsHold",
+        "type": "opt",
+        "label": "3. Your Reflection Block",
+        "desc": "VPs want to cancel reflection for a war room.",
+        "opts": [
+          {
+            "v": "drop",
+            "t": "Cancel reflection and put every senior leader into the war room",
+            "dWs": -10,
+            "ok": false,
+            "ch": "Ch 5 (Reflection)",
+            "recI": "The war room feels decisive. You lose room to think when you most need it."
+          },
+          {
+            "v": "trim",
+            "t": "Halve the reflection block so you can join war-room updates",
+            "dWs": -3,
+            "ok": false,
+            "ch": "Ch 5 (Reflection)",
+            "recI": "Half a reflection block, with updates pulling at it, loses much of its value."
+          },
+          {
+            "v": "keep",
+            "t": "Keep the full block and let your VPs prepare the response",
+            "dWs": 10,
+            "ok": true,
+            "ch": "Ch 5 (Reflection)",
+            "recI": "Calm thinking before the launch gives you better choices."
+          }
+        ]
+      },
+      {
+        "id": "push",
+        "type": "opt",
+        "label": "4. Pre-Emptive Sales Push",
+        "desc": "Lock in clients before the rival launches?",
+        "opts": [
+          {
+            "v": "disc",
+            "t": "Offer early-renewal discounts now to lock in your accounts",
+            "dBrand": -6,
+            "ok": false,
+            "ch": "Ch 3 (Strategy)",
+            "recI": "Early discounts tell clients your price was never firm. Credibility falls."
+          },
+          {
+            "v": "promo",
+            "t": "Run a short bundle offer for the clients who are wavering",
+            "dBrand": -2,
+            "ok": false,
+            "ch": "Ch 3 (Strategy)",
+            "recI": "A bundle buys time and teaches clients to wait for offers."
+          },
+          {
+            "v": "val",
+            "t": "Skip discounts and deepen service to your core clients",
+            "dBrand": 6,
+            "ok": true,
+            "ch": "Ch 3 (Strategy)",
+            "recI": "Core clients get more value, and your credibility rises."
+          }
+        ]
+      },
+      {
+        "id": "comm",
+        "type": "opt",
+        "label": "5. Internal Rumours",
+        "desc": "Staff hear whispers about the incoming rival.",
+        "opts": [
+          {
+            "v": "hide",
+            "t": "Keep the intelligence at CXO level so the floor stays focused",
+            "dTax": 4,
+            "ok": false,
+            "ch": "Ch 6 (Ownership)",
+            "recI": "Silence leaves rumour to do the briefing. Follow-up rises."
+          },
+          {
+            "v": "email",
+            "t": "Send a reassuring note that the company is in a strong position",
+            "dTax": 1,
+            "ok": false,
+            "ch": "Ch 6 (Ownership)",
+            "recI": "Reassurance without facts invites more questions and checking."
+          },
+          {
+            "v": "open",
+            "t": "Share what you know and what you don't, and plan the response together",
+            "dTax": -4,
+            "ok": true,
+            "ch": "Ch 6 (Ownership)",
+            "recI": "Honesty turns rumour into joint action. Follow-up falls."
+          }
+        ]
+      }
+    ],
+    "monkGood": "Your culture is defined by the worst behaviour you tolerate, even in a star. Stillness and integrity before a storm keep you standing. What are you tolerating today?",
+    "monkBad": "When fear sets the agenda, the whole house learns that standards are negotiable. Panic is the twin of BUSYness. What would calm choose today?"
+  },
+  {
+    "wk": 9,
+    "focus": "Market Shock",
+    "kicker": "Week 9 of 5 • Market Disruption Hits",
+    "title": "The Rival Launches — Board Pressure Peaks",
+    "lead": "<p>The competitor has launched at 15% below your price and is calling your best accounts. Orders have softened.</p><p>Directors want daily check-ins, crisis decisions routed through your office, discounts to protect volume and a deck on all 40 active projects.</p><p>The pressure is on you, and everyone can see it.</p>",
+    "whispers": [
+      {
+        "who": "Board Chair",
+        "txt": "“Match their 15% discount, and until this settles show us a tracker on all 40 projects.”"
+      },
+      {
+        "who": "Sales Head",
+        "txt": "“A 7% discount for just two nervous accounts is cheap insurance. Lose either one and the quarter goes with it.”"
+      },
+      {
+        "who": "Production Head",
+        "txt": "“My floor needs a steady week. If volume falls, though, I will have idle capacity, and that costs us every day.”"
+      }
+    ],
+    "levers": [
+      {
+        "id": "orders",
+        "type": "slider",
+        "label": "1. Weekly Order Intake",
+        "desc": "Orders accepted this week.",
+        "min": 3,
+        "max": 10,
+        "val": 7,
+        "unit": " Orders"
+      },
+      {
+        "id": "nfrHold",
+        "type": "opt",
+        "label": "2. Standards Under Fire",
+        "desc": "How do you manage execution during the storm?",
+        "opts": [
+          {
+            "v": "relax",
+            "t": "Bring back daily check-ins until the competitive pressure passes",
+            "dTax": 8,
+            "ok": false,
+            "ch": "Ch 8 (Non-Negotiables)",
+            "recI": "Daily check-ins restart the Chase Machine at the worst moment."
+          },
+          {
+            "v": "twice",
+            "t": "Add a twice-weekly escalation tracker as a safety net",
+            "dTax": 3,
+            "ok": false,
+            "ch": "Ch 8 (Non-Negotiables)",
+            "recI": "A safety tracker signals doubt about owners. Follow-up rises."
+          },
+          {
+            "v": "hold",
+            "t": "Keep current routines, with each owner still fully in charge",
+            "dTax": -5,
+            "ok": true,
+            "ch": "Ch 8 (4 Non-Negotiables)",
+            "recI": "Trust under pressure keeps people delivering instead of reporting."
+          }
+        ]
+      },
+      {
+        "id": "stance",
+        "type": "opt",
+        "label": "3. Competitive Response",
+        "desc": "How do you respond to the 15% price undercut?",
+        "opts": [
+          {
+            "v": "old",
+            "t": "Match the 15% cut at once and defend your volume and market share",
+            "dBrand": -10,
+            "ok": false,
+            "ch": "Ch 3 (Incumbent Trap)",
+            "recI": "Matching the cut makes you look like the newcomer. Credibility falls sharply."
+          },
+          {
+            "v": "mid",
+            "t": "Offer a quiet 7% discount, but only to the accounts most at risk",
+            "dBrand": -4,
+            "ok": false,
+            "ch": "Ch 3 (Incumbent Trap)",
+            "recI": "Selective discounts spread by word of mouth. Credibility slips."
+          },
+          {
+            "v": "v2",
+            "t": "Hold pricing. Focus on deep business impact for your target audience",
+            "dBrand": 10,
+            "ok": true,
+            "ch": "Ch 3 (Version 2.0)",
+            "recI": "Holding price while deepening impact shows what you are worth. Credibility rises sharply."
+          }
+        ]
+      },
+      {
+        "id": "board",
+        "type": "opt",
+        "label": "4. Board Update Deck",
+        "desc": "How do you brief anxious Board directors?",
+        "opts": [
+          {
+            "v": "busy",
+            "t": "Show all 40 projects so the Board can see the effort under way",
+            "dWs": -5,
+            "ok": false,
+            "ch": "Ch 1 (BUSYness)",
+            "recI": "Forty projects show motion, not direction. Preparing them eats your time."
+          },
+          {
+            "v": "dept",
+            "t": "Have each VP present a ten-slide department response plan",
+            "dWs": -2,
+            "ok": false,
+            "ch": "Ch 1 (BUSYness)",
+            "recI": "Department decks multiply preparation and blur the real choices."
+          },
+          {
+            "v": "clear",
+            "t": "Bring three outcomes with owners and leave out everything else",
+            "dWs": 5,
+            "ok": true,
+            "ch": "Ch 1 (Outcomes)",
+            "recI": "Three outcomes with owners give the Board a real discussion and free your time."
+          }
+        ]
+      },
+      {
+        "id": "auth",
+        "type": "opt",
+        "label": "5. Crisis Decision Authority",
+        "desc": "Who responds to urgent client concerns?",
+        "opts": [
+          {
+            "v": "ceo",
+            "t": "Route every client decision to your office for consistency",
+            "dTax": 5,
+            "ok": false,
+            "ch": "Ch 4.h (CEO's Rep)",
+            "recI": "Every answer waits for you. Follow-up rises."
+          },
+          {
+            "v": "vp",
+            "t": "Let teams respond once the relevant VP has signed off",
+            "dTax": 2,
+            "ok": false,
+            "ch": "Ch 4.h (CEO's Rep)",
+            "recI": "Sign-offs slow the response and add chasing."
+          },
+          {
+            "v": "rep",
+            "t": "Let front-line leaders decide and answer for the outcome",
+            "dTax": -4,
+            "dQual": 4,
+            "ok": true,
+            "ch": "Ch 10 (Decentralized)",
+            "recI": "Those closest to clients act for the whole company. Follow-up falls and quality rises."
+          }
+        ]
+      }
+    ],
+    "monkGood": "Gold is tested in fire. When fear urged you to discount and micromanage, you held your four non-negotiables. Which one will fear test next?",
+    "monkBad": "Under pressure, old habits knock loudly. Let them back in and a passing storm leaves lasting damage. Which habit returns first when you are afraid?"
+  },
+  {
+    "wk": 10,
+    "focus": "Sustaining Greatness",
+    "kicker": "Week 10 of 5 • The Long Game",
+    "title": "Ecosystem Co-Creation & Never Arriving",
+    "lead": "<p>Final week. Orders are strong again. Suppliers still work to uneven schedules, and new initiatives are filling the backlog.</p><p>Your Board asks one question: does this performance depend on you, or on a leadership bench that can sustain it without you?</p>",
+    "whispers": [
+      {
+        "who": "Production Head",
+        "txt": "“We finally have processes that work. Change them again and we invite the old chaos back. Lock them.”"
+      },
+      {
+        "who": "Board Chair",
+        "txt": "“If you were away for three months, what would break? We need an answer we can trust.”"
+      },
+      {
+        "who": "Supply Chain Head",
+        "txt": "“Our suppliers set our real speed. Building one standard with them means sharing information, and some control.”"
+      }
+    ],
+    "levers": [
+      {
+        "id": "orders",
+        "type": "slider",
+        "label": "1. Final Order Intake",
+        "desc": "Orders accepted this week.",
+        "min": 3,
+        "max": 10,
+        "val": 8,
+        "unit": " Orders"
+      },
+      {
+        "id": "eco",
+        "type": "opt",
+        "label": "2. Partner & Supplier Standards",
+        "desc": "Extend reliability standards outside?",
+        "opts": [
+          {
+            "v": "int",
+            "t": "Perfect NFR inside the company first, then bring in suppliers",
+            "dBrand": -3,
+            "chainIdx": 6,
+            "ok": false,
+            "ch": "Ch 7 & 8 (NFRE)",
+            "recI": "Your promises still depend on partners who work differently. Credibility slips."
+          },
+          {
+            "v": "sla",
+            "t": "Write tighter delivery penalties into every supplier contract",
+            "dBrand": 1,
+            "chainIdx": 6,
+            "ok": false,
+            "ch": "Ch 7 & 8 (NFRE)",
+            "recI": "Penalties encourage compliance, not co-creation. The gain is small."
+          },
+          {
+            "v": "nfre",
+            "t": "Build one reliability standard with suppliers and share data",
+            "dBrand": 8,
+            "chainIdx": 6,
+            "ok": true,
+            "ch": "Ch 7 & 8 (NFRE)",
+            "recI": "Partners help design the standard they must keep. Credibility rises sharply."
+          }
+        ]
+      },
+      {
+        "id": "proto",
+        "type": "opt",
+        "label": "3. Process Evolution",
+        "desc": "How will policies and processes stay sharp?",
+        "opts": [
+          {
+            "v": "stat",
+            "t": "Lock the proven processes so that delivery stays predictable",
+            "dQual": -4,
+            "ok": false,
+            "ch": "Ch 9 (Phase 12)",
+            "recI": "Frozen processes age while customers move on. Quality falls."
+          },
+          {
+            "v": "ann",
+            "t": "Review all processes thoroughly at the annual offsite",
+            "dQual": 1,
+            "ok": false,
+            "ch": "Ch 9 (Phase 12)",
+            "recI": "A yearly review catches some problems, late."
+          },
+          {
+            "v": "iter",
+            "t": "Let teams keep changing their processes as they learn",
+            "dQual": 6,
+            "ok": true,
+            "ch": "Ch 9 (Prototyping)",
+            "recI": "Teams keep improving the systems they use. Quality rises."
+          }
+        ]
+      },
+      {
+        "id": "sub",
+        "type": "opt",
+        "label": "4. Preventing Busywork Drift",
+        "desc": "New initiatives are crowding the backlog again.",
+        "opts": [
+          {
+            "v": "none",
+            "t": "Celebrate the results and greenlight the strongest new initiatives",
+            "dTax": 4,
+            "ok": false,
+            "ch": "Ch 10 (Long Game)",
+            "recI": "Success refills the backlog. Follow-up returns."
+          },
+          {
+            "v": "cap",
+            "t": "Ask each department to police its own project workload",
+            "dTax": 1,
+            "ok": false,
+            "ch": "Ch 10 (Long Game)",
+            "recI": "Departments rarely stop their own favourites."
+          },
+          {
+            "v": "stop",
+            "t": "Decide every quarter what to stop before adding anything new",
+            "dTax": -5,
+            "ok": true,
+            "ch": "Ch 10 (Sustaining)",
+            "recI": "Stopping becomes a habit, and follow-up falls."
+          }
+        ]
+      },
+      {
+        "id": "succ",
+        "type": "opt",
+        "label": "5. Leadership Continuity",
+        "desc": "Does greatness outlast any single executive?",
+        "opts": [
+          {
+            "v": "one",
+            "t": "Stay the final decision-maker so that our standards never slip",
+            "dWs": -5,
+            "ok": false,
+            "ch": "Ch 10 (Decentralized)",
+            "recI": "Standards depend on one calendar. Your space to think shrinks."
+          },
+          {
+            "v": "dep",
+            "t": "Groom a strong deputy to shadow you on critical decisions",
+            "dWs": 1,
+            "ok": false,
+            "ch": "Ch 10 (Decentralized)",
+            "recI": "A deputy shares the load, but dependence simply gains a second name."
+          },
+          {
+            "v": "pipe",
+            "t": "Build strong eco-centric leadership across the organization",
+            "dWs": 6,
+            "ok": true,
+            "ch": "Ch 10 (Sustaining)",
+            "recI": "Leadership spreads across the organization, and your time opens up."
+          }
+        ]
+      }
+    ],
+    "monkGood": "Greatness is not a summit you conquer once; it is a garden you tend every season. What will you tend when no crisis forces you to?",
+    "monkBad": "Even a great temple gathers dust if no one tends it. Mistake achievement for arrival and today's triumph becomes tomorrow's BUSYness. What have you stopped questioning?"
+  }
+];
+
+function saveProgress() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch (e) {}
+}
+function clearProgress() {
+  try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+}
+
+function init(fresh = false) {
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  const params = new URLSearchParams(window.location.search);
+  const urlTeam = params.get("team") || "";
+  if (!fresh) {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      if (saved && saved.phase && saved.phase !== "intro") {
+        s = saved; render(); return;
+      }
+    } catch (e) {}
+  }
+  clearProgress();
+  s = {
+    phase: "intro", wk: 1, profit: 0, totRev: 0, totExp: 0, cash: 50, tax: 25, qual: 70, brand: 70, ws: 20,
+    backlog: 0, delayed: [], rights: [], wrongs: [], choices: [], lastReview: null, history: [],
+    csat: 70, ee: 62, vsat: 68, esg: 66, npd: 45, newMkt: 45, ordersInHand: 10, hpoScore: 62,
+    ceoName: "", industry: "Manufacturing & Industrial", mode: "standard", teamCode: urlTeam,
+    chain: [1, 1, 1, 1, 1, 1, 1], // 0=Red, 1=Amber, 2=Green across 7 links
+    mondayPact: ""
+  };
+  render();
+}
+
+function applyMode() {
+  if (s.mode === "hard") { s.tax = 35; s.cash = 35; }
+  else { s.tax = 25; s.cash = 50; }
+}
+
+function updateHUD() {
+  document.getElementById("k-rev").textContent = `₹${s.totRev} Cr`;
+  document.getElementById("k-exp").textContent = `₹${s.totExp} Cr`;
+  document.getElementById("k-prof").textContent = `₹${s.profit} Cr`;
+  document.getElementById("k-cash").textContent = `Cash: ₹${s.cash} Cr`;
+  document.getElementById("k-tax").textContent = `${s.tax}%`;
+  document.getElementById("k-tax").style.color = s.tax >= 35 ? "var(--crimson)" : s.tax <= 10 ? "var(--emerald)" : "var(--navy)";
+  document.getElementById("k-qual").textContent = `${s.qual}%`;
+  document.getElementById("k-brand").textContent = `${s.brand}%`;
+  const bLbl = s.brand >= 90 ? "Trusted Market Leader" : s.brand >= 80 ? "Reliable Partner" : s.brand >= 70 ? "Acceptable Vendor" : s.brand >= 60 ? "“Have to manage them”" : s.brand >= 50 ? "Unreliable Supplier" : "Not Worth Doing Business With";
+  document.getElementById("k-brand-sub").textContent = bLbl;
+  const tSub = document.getElementById("k-tax-sub");
+  if (tSub) tSub.textContent = s.tax === 0 ? "True NFR Culture" : s.tax <= 10 ? "High Ownership" : s.tax <= 25 ? "Moderate Chasing" : s.tax <= 45 ? "Chase Machine Active" : "Firefighting Crisis";
+  const qSub = document.getElementById("k-qual-sub");
+  if (qSub) qSub.textContent = s.qual >= 90 ? "World-Class Execution" : s.qual >= 80 ? "Strong & Consistent" : s.qual >= 70 ? "Workable, Some Rework" : s.qual >= 55 ? "Fragile — High Rework" : "Broken Chain";
+  const wSub = document.getElementById("k-ws-sub");
+  if (wSub) wSub.textContent = s.ws >= 60 ? "Strategic Architect" : s.ws >= 50 ? "Clarity Dividend Active" : s.ws >= 30 ? "Building Space" : s.ws >= 20 ? "Calendar Crowded" : "11 PM Boardroom Trap";
+  document.getElementById("k-ws").textContent = `${s.ws}%`;
+  const hpoEl = document.getElementById("k-hpo"); if (hpoEl) hpoEl.textContent = `${s.hpoScore || 62}/100`;
+
+  const completed = s.phase === "intro" ? 0 : s.phase === "final" ? 10 : (s.phase === "review" ? s.wk : s.wk - 1);
+  const pct = Math.round((completed / 10) * 100);
+  document.getElementById("prog-fill").style.width = `${pct}%`;
+  document.getElementById("prog-pct").textContent = `${pct}% Complete`;
+  document.getElementById("prog-label").textContent = s.phase === "intro" ? "Simulation Progress: Ready to Begin" : s.phase === "final" ? "Simulation Progress: All 10 Weeks Completed" : `Simulation Progress: Week ${s.wk} of 5 (${s.phase === "review" ? "Consequences" : "Decisions"})`;
+}
+
+function setOpt(key, val, btn) {
+  sfxClick();
+  inp[key] = val;
+  btn.parentElement.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  const card = btn.closest(".lever");
+  if (card) card.classList.add("decided");
+  const W = WEEKS[s.wk - 1];
+  const reqIds = W.levers.filter(l => l.type === "opt").map(l => l.id);
+  const done = reqIds.filter(id => inp[id] !== undefined).length;
+  const runBtn = document.getElementById("run-wk-btn");
+  if (runBtn) {
+    if (done === reqIds.length) {
+      runBtn.disabled = false; runBtn.style.opacity = "1"; runBtn.style.cursor = "pointer";
+      runBtn.textContent = `Run Week ${s.wk} →`;
+    } else {
+      runBtn.textContent = `Select all ${reqIds.length} decisions to Run Week ${s.wk} (${done} / ${reqIds.length})`;
+    }
+  }
+}
+
+function buildChainBar() {
+  const names = ["1. Recruit", "2. Train", "3. Promote", "4. Sales", "5. Delivery", "6. Brand", "7. Future"];
+  return `<div class="chain-bar">${s.chain.map((v, i) => `<div class="c-node ${v === 2 ? 'g' : v === 0 ? 'r' : 'a'}">${names[i]}</div>`).join("")}</div>`;
+}
+
+function buildVisualBanner() {
+  const qCls = s.qual >= 80 ? "ok" : s.qual < 60 ? "bad" : "warn";
+  const tCls = s.tax <= 12 ? "ok" : s.tax >= 35 ? "bad" : "warn";
+  const bCls = s.brand >= 85 ? "ok" : s.brand < 58 ? "bad" : "warn";
+  const wCls = s.ws >= 45 ? "ok" : s.ws < 20 ? "bad" : "warn";
+  const mood = s.tax <= 12 && s.brand >= 80 ? "High-Flow Version 2.0" : s.tax >= 35 ? "Chase Machine Bottleneck" : "Operational Stretch";
+  return `
+    <div class="visual-banner">
+      <div class="vb-head"><span>Live Organizational Pulse — End of Week ${s.wk}</span><span style="color:${s.tax >= 35 ? 'var(--crimson)' : 'var(--emerald)'}">${mood}</span></div>
+      <div class="vb-flow">
+        <div class="vb-node ${qCls}"><div>⚙️</div><div class="vb-lbl">Capability</div><div class="vb-stat">${s.qual}%</div></div>
+        <div class="vb-arr">&rarr;</div>
+        <div class="vb-node ${tCls}"><div>⚡</div><div class="vb-lbl">Follow-Up</div><div class="vb-stat">${s.tax}%</div></div>
+        <div class="vb-arr">&rarr;</div>
+        <div class="vb-node ${bCls}"><div>🏆</div><div class="vb-lbl">Credibility</div><div class="vb-stat">${s.brand}%</div></div>
+        <div class="vb-arr">&rarr;</div>
+        <div class="vb-node ${wCls}"><div>🧭</div><div class="vb-lbl">Whitespace</div><div class="vb-stat">${s.ws}%</div></div>
+      </div>
+    </div>`;
+}
+
+function buildBalancedScorecardHTML() {
+  const d = s.hpoDeltas || {};
+  const dTag = (val, unit="%", invert=false) => {
+    if (typeof val !== "number") return "";
+    const good = invert ? val < 0 : val > 0;
+    const bad = invert ? val > 0 : val < 0;
+    const col = good ? "var(--emerald)" : bad ? "var(--crimson)" : "var(--text)";
+    const bg = good ? "var(--emerald-bg)" : bad ? "var(--crimson-bg)" : "var(--subtle)";
+    const arrow = val > 0 ? "▲ +" : val < 0 ? "▼ " : "";
+    return `<span style="display:inline-block;margin-top:3px;padding:1px 6px;border-radius:999px;font-size:0.7rem;font-weight:700;color:${col};background:${bg}">${arrow}${val}${unit}</span>`;
+  };
+  const pill = (lbl, val, deltaHtml="") => `<div style="background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:9px 11px"><div style="font-size:0.7rem;text-transform:uppercase;color:var(--muted);font-weight:700">${lbl}</div><div style="font-size:1.15rem;font-weight:800;color:var(--navy)">${val}</div>${deltaHtml}</div>`;
+  return `
+    <div style="background:var(--subtle);border:1.5px solid var(--border-strong);border-top:4px solid var(--gold);border-radius:14px;padding:18px 20px;margin:18px 0">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+        <div style="font-size:0.8rem;font-weight:800;text-transform:uppercase;letter-spacing:0.09em;color:var(--navy)">🏛️ Boardroom HPO Scorecard (4 Pillars — Week ${s.wk} Changes)</div>
+        <div style="background:var(--navy);color:#fde68a;padding:4px 12px;border-radius:999px;font-weight:800;font-size:0.84rem">Overall HPO Index: ${s.hpoScore}/100 ${typeof d.hpo === "number" ? `(${d.hpo > 0 ? "+" : ""}${d.hpo} this wk)` : ""}</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px">
+        <div style="border-left:3px solid var(--emerald);padding-left:10px">
+          <div style="font-size:0.72rem;font-weight:800;color:var(--emerald);text-transform:uppercase;margin-bottom:6px">1. Financial Health</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+            ${pill("Revenue", "₹" + s.totRev + " Cr", dTag(d.rev, " Cr"))}
+            ${pill("Net Profit", "₹" + s.profit + " Cr", dTag(d.prof, " Cr"))}
+            ${pill("Cash Flow", "₹" + s.cash + " Cr", dTag(d.prof, " Cr"))}
+            ${pill("Orders in Hand", s.ordersInHand + " /wk", `<span style="font-size:0.7rem;color:var(--muted)">Pipeline</span>`)}
+          </div>
+        </div>
+        <div style="border-left:3px solid var(--sapphire);padding-left:10px">
+          <div style="font-size:0.72rem;font-weight:800;color:var(--sapphire);text-transform:uppercase;margin-bottom:6px">2. Customer &amp; Market</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+            ${pill("CSAT Rating", s.csat + "%", dTag(d.csat))}
+            ${pill("Credibility", s.brand + "%", dTag(d.brand))}
+            ${pill("New Markets", s.newMkt + "%", dTag(d.newMkt))}
+            ${pill("Quality", s.qual + "%", dTag(d.qual))}
+          </div>
+        </div>
+        <div style="border-left:3px solid #7c3aed;padding-left:10px">
+          <div style="font-size:0.72rem;font-weight:800;color:#7c3aed;text-transform:uppercase;margin-bottom:6px">3. People &amp; Culture</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+            ${pill("Engagement", s.ee + "%", dTag(d.ee))}
+            ${pill("Follow-Up", s.tax + "%", dTag(d.tax, "%", true))}
+            ${pill("Whitespace", s.ws + "%", dTag(d.ws))}
+          </div>
+        </div>
+        <div style="border-left:3px solid var(--gold);padding-left:10px">
+          <div style="font-size:0.72rem;font-weight:800;color:var(--gold);text-transform:uppercase;margin-bottom:6px">4. Future &amp; Ecosystem</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+            ${pill("NPD Index", s.npd + "%", dTag(d.npd))}
+            ${pill("VSAT Rating", s.vsat + "%", dTag(d.vsat))}
+            ${pill("ESG Rating", s.esg + "/100", dTag(d.esg, ""))}
+            ${pill("HPO Index", s.hpoScore + "/100", dTag(d.hpo, ""))}
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function buildChartsHTML() {
+  const h = s.history; if (!h.length) return "";
+  const W = 400, H = 125, pad = 22;
+  const maxP = Math.max(55, ...h.map(x => Math.max(10, x.wkProfit)));
+  const barW = Math.min(26, (W - pad * 2) / Math.max(1, h.length) - 6);
+  const bars = h.map((x, i) => {
+    const xPos = pad + i * ((W - pad * 2) / Math.max(1, h.length)) + 4;
+    const bh = Math.max(4, (Math.max(0, x.wkProfit) / maxP) * (H - pad * 2));
+    const yPos = H - pad - bh;
+    const col = x.wkProfit >= 28 ? "#059669" : x.wkProfit >= 14 ? "#1d4ed8" : "#dc2626";
+    return `<rect x="${xPos}" y="${yPos}" width="${barW}" height="${bh}" rx="3" fill="${col}"/><text x="${xPos + barW/2}" y="${H - 5}" font-size="9" fill="#64748b" text-anchor="middle">W${x.wk}</text><text x="${xPos + barW/2}" y="${yPos - 4}" font-size="8.5" font-weight="700" fill="currentColor" text-anchor="middle">₹${x.wkProfit}</text>`;
+  }).join("");
+  const pts = k => h.map((x, i) => `${h.length === 1 ? W/2 : pad + (i / (h.length - 1)) * (W - pad * 2)},${H - pad - (x[k] / 100) * (H - pad * 2)}`).join(" ");
+  const dots = (k, c) => h.map((x, i) => `<circle cx="${h.length === 1 ? W/2 : pad + (i / (h.length - 1)) * (W - pad * 2)}" cy="${H - pad - (x[k] / 100) * (H - pad * 2)}" r="3.5" fill="${c}"/>`).join("");
+  return `
+    <div class="charts-row">
+      <div class="chart-card"><div class="chart-title"><span>Weekly Profit Trend (₹ Cr)</span><span style="color:var(--emerald)">Total: ₹${s.profit} Cr</span></div><svg viewBox="0 0 ${W} ${H}" width="100%" height="125"><line x1="${pad}" y1="${H-pad}" x2="${W-pad}" y2="${H-pad}" stroke="#cbd5e1"/>${bars}</svg></div>
+      <div class="chart-card"><div class="chart-title"><span>Credibility vs. Follow-Up</span><span><span style="color:var(--emerald)">● Credibility</span> &nbsp; <span style="color:var(--crimson)">● Follow-Up</span></span></div><svg viewBox="0 0 ${W} ${H}" width="100%" height="125"><line x1="${pad}" y1="${H-pad}" x2="${W-pad}" y2="${H-pad}" stroke="#cbd5e1"/>${h.length > 1 ? `<polyline fill="none" stroke="#059669" stroke-width="2.5" points="${pts('brand')}"/><polyline fill="none" stroke="#dc2626" stroke-width="2.5" points="${pts('tax')}"/>` : ''}${dots('brand','#059669')}${dots('tax','#dc2626')}</svg></div>
+    </div>`;
+}
+
+function showTrophyModal() {
+  const pct = Math.min(100, Math.max(0, Math.round((s.profit / 111) * 100)));
+  const tier = pct >= 90 ? "Platinum" : pct >= 75 ? "Gold" : pct >= 55 ? "Silver" : pct >= 35 ? "Bronze" : "Challenger";
+  const fill = pct >= 90 ? "#f59e0b" : pct >= 75 ? "#fbbf24" : pct >= 55 ? "#94a3b8" : pct >= 35 ? "#b45309" : "#3b82f6";
+  const headline = pct >= 90
+    ? "Outstanding! You are building a High Performance Organization. Now prove it can run without your follow-up."
+    : pct >= 75
+    ? "Strong leadership! You are well on your way. A few habits still pull work back to your desk; your debrief shows which."
+    : pct >= 55
+    ? "Real progress. Follow-up, quality or focus is still leaking profit. Your debrief shows where to act first."
+    : pct >= 35
+    ? "Your company is busier than it is effective. Pick the one habit that cost you most and play again."
+    : "BUSYness won this round. Better to learn that here than in your company. Study your costliest choices and try again.";
+  if (pct >= 75) fireConfetti();
+  document.getElementById("trophy-content").innerHTML = `
+    <div style="margin:0 auto 12px"><svg viewBox="0 0 64 64" width="120" height="120"><path d="M18 10h28v16c0 9-6 16-14 16s-14-7-14-16V10z" fill="${fill}" stroke="#0b2545" stroke-width="2.5"/><path d="M18 14H10c0 9 4 14 8 14M46 14h8c0 9-4 14-8 14" fill="none" stroke="#0b2545" stroke-width="2.5" stroke-linecap="round"/><rect x="28" y="42" width="8" height="10" fill="#0b2545"/><rect x="20" y="52" width="24" height="5" rx="2" fill="#0b2545"/><polygon points="32,16 34.5,21 40,21.5 36,25 37,30.5 32,27.8 27,30.5 28,25 24,21.5 29.5,21" fill="#fff"/></svg></div>
+    <div style="font-size:0.9rem;font-weight:800;text-transform:uppercase;letter-spacing:0.12em;color:var(--gold)">${tier} Executive Trophy</div>
+    <h2>${headline}</h2>
+    <div class="modal-score">HPO Score: ${s.hpoScore}/100 &bull; ₹${s.profit} Cr / ₹111 Cr Max (${pct}%)</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0 24px;text-align:left">
+      <div style="background:var(--emerald-bg);border:1.5px solid var(--emerald-border);border-radius:12px;padding:12px 16px"><div style="font-size:0.76rem;text-transform:uppercase;color:var(--muted);font-weight:700">Follow-Up Load</div><strong style="font-size:1.3rem">${s.tax}%</strong> <span style="font-size:0.84rem;color:var(--emerald);font-weight:600">(Best: 0%)</span></div>
+      <div style="background:var(--sapphire-bg);border:1.5px solid #bfdbfe;border-radius:12px;padding:12px 16px"><div style="font-size:0.76rem;text-transform:uppercase;color:var(--muted);font-weight:700">Competency Chain</div><strong style="font-size:1.3rem">${s.qual}%</strong> <span style="font-size:0.84rem;color:var(--sapphire);font-weight:600">(Best: 100%)</span></div>
+      <div style="background:var(--emerald-bg);border:1.5px solid var(--emerald-border);border-radius:12px;padding:12px 16px"><div style="font-size:0.76rem;text-transform:uppercase;color:var(--muted);font-weight:700">Brand Credibility</div><strong style="font-size:1.3rem">${s.brand}%</strong> <span style="font-size:0.84rem;color:var(--emerald);font-weight:600">(Best: 100%)</span></div>
+      <div style="background:var(--gold-bg);border:1.5px solid var(--gold-border);border-radius:12px;padding:12px 16px"><div style="font-size:0.76rem;text-transform:uppercase;color:var(--muted);font-weight:700">CEO Whitespace</div><strong style="font-size:1.3rem">${s.ws}%</strong> <span style="font-size:0.84rem;color:var(--gold);font-weight:600">(Best: 85%)</span></div>
+    </div>
+    <button class="btn-main" style="max-width:420px;margin:0 auto" onclick="document.getElementById('trophy-modal').classList.add('hidden')">Open Full Executive Debrief &rarr;</button>`;
+  document.getElementById("trophy-modal").classList.remove("hidden");
+}
+
+
+// IP & Anti-Mischief Guard (deters right-click, save, copy, view-source & PrintScreen; Certificate print still works)
+document.addEventListener("contextmenu", e => e.preventDefault());
+document.addEventListener("keydown", e => {
+  const k = (e.key || "").toLowerCase();
+  if ((e.ctrlKey || e.metaKey) && ["s","u","p","c"].includes(k) && !["INPUT","TEXTAREA"].includes(document.activeElement?.tagName)) e.preventDefault();
+  if (e.key === "F12" || ((e.ctrlKey || e.metaKey) && e.shiftKey && ["i","j","c"].includes(k))) e.preventDefault();
+  if (e.key === "PrintScreen") { try { navigator.clipboard.writeText(""); } catch (err) {} }
+});
+const SIM_START_TS = Date.now();
+function copyPromoCode() {
+  navigator.clipboard.writeText("CEOLAB").then(() => alert("Discount code CEOLAB copied! Use it at www.KILLBUSYness.com for 10% off."));
+}
+function shareWhatsApp() {
+  const url = `${window.location.origin}${window.location.pathname}`;
+  const msg = `I just completed the KILL BUSYness CEO Simulation (Net Profit: ₹${s.profit} Cr / ₹111 Cr Max)! Test your leadership against BUSYness in 12 minutes: ${url}`;
+  window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+}
+function shareLinkedIn() {
+  const url = `${window.location.origin}${window.location.pathname}`;
+  window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`, "_blank");
+}
+
+function copyShare() {
+  const txt = `I just completed The KILL BUSYness Engine (${s.industry})!\n🏆 Profit: ₹${s.profit} Cr / ₹111 Cr Max\n⚡ Follow-Up Load: ${s.tax}% | 🌟 Credibility: ${s.brand}% | 🧭 Whitespace: ${s.ws}%\nPlay here: ${window.location.origin}${window.location.pathname}${s.teamCode ? '?team=' + encodeURIComponent(s.teamCode) : ''}`;
+  navigator.clipboard.writeText(txt).then(() => alert("Executive Scorecard copied! Paste it into WhatsApp or LinkedIn."));
+}
+
+function createTeamLink() {
+  const code = (s.teamCode || ("TEAM" + Math.floor(1000 + Math.random() * 9000))).toUpperCase();
+  const url = `${window.location.origin}${window.location.pathname}?team=${encodeURIComponent(code)}`;
+  navigator.clipboard.writeText(url).then(() => alert(`Team Challenge Link copied!\n\n${url}\n\nShare this with your Core Team to play and compare results.`));
+}
+
+function showGloss(k) {
+  const box = document.getElementById("gloss-box");
+  box.innerHTML = `<strong>${k}:</strong> ${GLOSSARY[k]}`;
+  box.classList.remove("hidden");
+}
+
+async function saveFeedback() {
+  const note = document.getElementById("fb-note").value.trim();
+  const rate = document.getElementById("fb-rate").value;
+  if (!note) { alert("Please enter a brief note or 'aha!' moment first."); return; }
+  const ok = await pushRunToSupabase(note, +rate);
+  document.getElementById("fb-status").textContent = ok ? `✓ Thank you! Feedback (${rate}/5) saved to live cohort dashboard.` : "⚠️ Could not save feedback — please check connection or database setup.";
+}
+
+function baseCapFor(wk) { return wk >= 9 ? 18 : wk >= 7 ? 15 : wk >= 4 ? 12 : 10; }
+function render() {
+  updateHUD();
+  const stage = document.getElementById("stage");
+  const pill = document.getElementById("wk-pill");
+
+  if (s.phase === "intro") {
+    pill.textContent = "Executive Briefing";
+    stage.innerHTML = `
+      <div class="hero-grid">
+        <div>
+          <span class="kicker">Management Innovations • 5-Week Express Mini Simulation</span>
+          <h1>KILL <span style="color:#dc2626">BUSY</span>ness<br><span style="font-size:0.62em;font-weight:600;color:var(--navy)">Build High Performance Organizations</span></h1>
+          <p class="lead">You are the CEO of a growing company. Demand is strong. So is the BUSYness. You have five weeks to decide which one wins.</p>
+          <div class="callout" style="font-size:0.9rem;line-height:1.55">
+            <strong>How the Game Works (⏱ 5–7 Minutes • 5 Weeks Express):</strong><br>
+            &bull; <strong>Weekly Loop:</strong> Choose how many orders to accept and make 4 leadership decisions.<br>
+            &bull; <strong>Capacity &amp; Growth:</strong> Follow-Up Load eats capacity (at 25% load, 10 base delivers 7). Base capacity grows: <strong>10 (W1–W3) → 12 (W4–W5)</strong>.<br>
+            &bull; <strong>Overload &amp; Trust:</strong> Missed orders carry forward, raise Follow-Up Load, and hurt Credibility. Credibility moves both your price and incoming demand.<br>
+            &bull; <strong>Delayed Time:</strong> Some choices cost money now and pay later. Others feel good now and hurt weeks afterwards.<br>&bull; <strong>HPO Score:</strong> Financial Health 30%, Customer &amp; Market 25%, People &amp; Culture 25%, Future &amp; Ecosystem 20%.
+          </div>
+          <div class="setup-row">
+            <div class="setup-field"><label>Your Name (Optional)</label><input type="text" placeholder="e.g., Manoj" value="${s.ceoName}" oninput="s.ceoName=this.value.trim()"></div>
+            <div class="setup-field"><label>Your Industry</label><select onchange="s.industry=this.value"><option>Manufacturing &amp; Industrial</option><option>IT &amp; Professional Services</option><option>Consumer &amp; Retail</option><option>Multi-Business Group</option></select></div>
+            <div class="setup-field"><label>Difficulty Mode</label><select onchange="s.mode=this.value;applyMode();updateHUD()"><option value="standard">Standard CEO Mode</option><option value="hard">Boardroom Hard Mode (35% Follow-Up)</option></select></div>
+          </div>
+          <button class="btn-main" onclick="startWeek(1)">Enter Week 1 &rarr;</button>
+        </div>
+        <div style="text-align:center">
+          <img class="hero-cover" src="assets/book-cover.jpg" alt="Kill BUSYness Book Cover">
+          <div style="margin-top:10px;font-size:0.84rem;color:var(--muted);font-weight:600">Based on <em>Kill BUSYness</em> by Manoj Onkar</div>
+        </div>
+      </div>`;
+    return;
+  }
+
+  if (s.phase === "review") {
+    pill.textContent = `Week ${s.wk} Consequences`;
+    const r = s.lastReview;
+    const taxPos = r.dTax <= 0, qualPos = r.dQual >= 0, brandPos = r.dBrand >= 0;
+    stage.innerHTML = `
+      <span class="kicker">Week ${s.wk} Outcome &amp; Cause-and-Effect Logic</span>
+      <h2>What Your Week ${s.wk} Decisions Produced</h2>
+      <div class="monk-card">
+        <div class="monk-avatar"><img src="assets/cxo_monk.jpg" alt="The Monk"></div>
+        <div class="monk-body">
+          <div class="monk-head"><span>The Monk's Reflection</span><button class="monk-play" onclick="speakMonk(lastMonkText)">🔊 Replay Monk's Voice</button></div>
+          <div class="monk-quote">${r.monk.split("\n").map(l => `<p style="margin-bottom:6px">“${l}”</p>`).join("")}</div>
+        </div>
+      </div>
+      <div class="max-bar">
+        <div><div style="font-size:0.72rem;text-transform:uppercase;color:#93c5fd;font-weight:700">Week ${s.wk} Accomplishment vs. Maximum Possible</div><strong>Net Profit: ₹${r.wkProfit} Cr</strong> <span style="color:#e2e8f0">(Rev: ₹${r.wkRev} Cr − Exp: ₹${r.wkExp} Cr) &bull; ${r.pctMax}% of ₹${r.maxPossible} Cr Max</span></div>
+        <div style="font-size:0.86rem;color:#fde68a;font-weight:700">${r.delivered} / ${r.demand} Orders Delivered</div>
+      </div>
+      ${buildChainBar()}
+      <div class="delta-grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
+        <div class="delta-box pos"><div class="dl">Week ${s.wk} Revenue</div><div class="dv">₹${r.wkRev} Cr</div><span class="pill-neu">Exp: ₹${r.wkExp} Cr</span></div>
+        <div class="delta-box ${r.wkProfit >= 20 ? 'pos' : 'neg'}"><div class="dl">Week ${s.wk} Profit</div><div class="dv">₹${r.wkProfit} Cr</div><span class="${r.wkProfit >= 20 ? 'pill-pos' : 'pill-neg'}">${r.pctMax}% of Max</span></div>
+        <div class="delta-box ${r.dTax === 0 ? '' : (taxPos ? 'pos' : 'neg')}"><div class="dl">Follow-Up Load</div><div class="dv">${s.tax}%</div><span class="${r.dTax === 0 ? 'pill-neu' : (taxPos ? 'pill-pos' : 'pill-neg')}">${r.dTax > 0 ? '▲ +' : (r.dTax < 0 ? '▼ ' : '')}${r.dTax}%</span></div>
+        <div class="delta-box ${r.dQual === 0 ? '' : (qualPos ? 'pos' : 'neg')}"><div class="dl">Competency Chain</div><div class="dv">${s.qual}%</div><span class="${r.dQual === 0 ? 'pill-neu' : (qualPos ? 'pill-pos' : 'pill-neg')}">${r.dQual > 0 ? '▲ +' : (r.dQual < 0 ? '▼ ' : '')}${r.dQual}%</span></div>
+        <div class="delta-box ${r.dBrand === 0 ? '' : (brandPos ? 'pos' : 'neg')}"><div class="dl">Brand Credibility</div><div class="dv">${s.brand}%</div><span class="${r.dBrand === 0 ? 'pill-neu' : (brandPos ? 'pill-pos' : 'pill-neg')}">${r.dBrand > 0 ? '▲ +' : (r.dBrand < 0 ? '▼ ' : '')}${r.dBrand}%</span></div>
+        <div class="delta-box ${s.ws >= 50 ? 'pos' : (s.ws < 20 ? 'neg' : '')}"><div class="dl">CEO Whitespace</div><div class="dv">${s.ws}%</div><span class="${s.ws >= 50 ? 'pill-pos' : (s.ws < 20 ? 'pill-neg' : 'pill-neu')}">${s.ws >= 50 ? 'Clarity Dividend' : (s.ws < 20 ? 'Firefighting' : 'Target: 50%+')}</span></div>
+      </div>
+      ${buildBalancedScorecardHTML()}
+      ${buildChartsHTML()}
+      ${r.dashReport ? `<div style="background:var(--subtle);border:1.5px solid var(--border-strong);border-left:5px solid var(--navy);border-radius:14px;padding:18px 20px;margin:18px 0">
+        <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:0.09em;color:var(--navy);margin-bottom:10px">📊 Detailed Weekly Executive Report — Dashboard Changes, Why &amp; Future Impact</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:10px">${r.dashReport.map((item, idx) => `<div style="${idx === 0 ? 'grid-column:1 / -1;' : ''}background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:11px 14px;font-size:0.9rem;line-height:1.5"><strong style="color:var(--navy)">${item.k}:</strong> ${item.why} <span style="color:var(--sapphire);font-weight:600">→ Future Impact:</span> ${item.future}</div>`).join("")}</div>
+      </div>` : ""}
+      <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:0.09em;color:var(--navy);margin:14px 0 8px">🧭 Decision-by-Decision Breakdown (Every Success &amp; Failure Explained)</div>
+      <div class="logic-list">${r.logic.map(l => `<div class="logic-item ${l.cls}"><span class="imp-badge">${l.cls === 'good' ? '▲ SUCCESS' : '▼ TRAP / COST'}</span><div><strong>${l.title}</strong><p>${l.text}</p>${l.ch ? `<span class="ch-tag">📖 ${l.ch}</span>` : ""}</div></div>`).join("")}</div>
+      <button class="btn-main" onclick="nextAfterReview()">${s.wk < 5 ? `Proceed to Week ${s.wk + 1} →` : "Open Final 5-Week Express Executive Debrief →"}</button>`;
+    speakMonk(r.monk);
+    return;
+  }
+
+  if (s.phase === "final") {
+    pill.textContent = "Final Executive Debrief";
+    const pctOfBest = Math.min(100, Math.max(0, Math.round((s.profit / 111) * 100)));
+    const verdict = s.profit >= 94 ? "Version 2.0 High-Performance Architect" : s.profit >= 61 ? "Transitioning Leader — Strong Momentum" : "Version 1.0 BUSYness Trap";
+    // Save run for What-If history comparison
+    let pastRuns = [];
+    try { pastRuns = JSON.parse(localStorage.getItem(RUNS_KEY) || "[]"); } catch (e) {}
+    const prevRunText = pastRuns.length ? `Previous Best on This Device: ₹${Math.max(...pastRuns.map(x => x.p))} Cr` : "First Completed Run on This Device";
+    pastRuns.push({ p: s.profit, date: new Date().toLocaleDateString() });
+    try { localStorage.setItem(RUNS_KEY, JSON.stringify(pastRuns.slice(-5))); } catch (e) {}
+
+    stage.innerHTML = `
+      <span class="kicker">5-Week Express Executive Debrief • ${s.industry}</span>
+      <h2>${verdict}${s.ceoName ? ` — ${s.ceoName}` : ''}</h2>
+      <div class="bench-bar cert-printable">
+        <div><div style="font-size:0.74rem;text-transform:uppercase;color:#93c5fd;font-weight:700">Your Performance vs. Exact Maximum Achievable (V5.0)</div><strong>₹${s.profit} Cr</strong> <span style="color:#e2e8f0">out of ₹111 Cr Max (${pctOfBest}%) &bull; Gap: ₹${Math.max(0, 111 - s.profit)} Cr &bull; ${prevRunText}</span></div>
+        <div style="font-size:0.86rem">Follow-Up: <strong>${s.tax}%</strong> &bull; Quality: <strong>${s.qual}%</strong> &bull; Credibility: <strong>${s.brand}%</strong> &bull; Whitespace: <strong>${s.ws}%</strong></div>
+      </div>
+      ${s.wrongs.length ? `<div style="background:var(--crimson-bg);border:1.5px solid var(--crimson-border);border-radius:12px;padding:16px 20px;margin-bottom:18px"><div style="font-size:0.76rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:var(--crimson);margin-bottom:8px">🔍 Counterfactual Analysis — Top ${Math.min(3, s.wrongs.length)} Decisions That Cost You The Most Profit</div>${[...s.wrongs].sort((a,b) => (b.costCr||0) - (a.costCr||0)).slice(0, 3).map((w, i) => `<div style="font-size:0.9rem;margin-bottom:5px"><strong>${i + 1}. Week ${w.wk} — ${w.title} <span style="color:var(--crimson)">(~₹${w.costCr || 3.5} Cr cost)</span>:</strong> ${w.impact}</div>`).join("")}</div>` : ""}
+      ${buildChainBar()}
+      ${buildBalancedScorecardHTML()}
+      ${buildChartsHTML()}
+      <div class="debrief-cols" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+        <div class="debrief-col right-col">
+          <h3>▲ What You Did Right &amp; How It Helped</h3>
+          ${s.rights.length ? `
+            <p style="font-size:0.9rem;color:var(--muted);margin-bottom:10px">You made <strong>${s.rights.length} / 20</strong> High-Performance leadership calls that strengthened ownership, quality, and clarity.</p>
+            <div class="rights-grid">${s.rights.slice(0, 2).map(x => `<div class="d-entry"><strong>W${x.wk}: ${x.title}</strong><span>${x.impact}</span>${x.ch ? `<br><span class="ch-tag">${x.ch}</span>` : ''}</div>`).join("")}</div>
+            ${s.rights.length > 2 ? `<div id="more-rights" class="hidden" style="margin-top:8px"><div class="rights-grid">${s.rights.slice(2).map(x => `<div class="d-entry"><strong>W${x.wk}: ${x.title}</strong><span>${x.impact}</span>${x.ch ? `<br><span class="ch-tag">${x.ch}</span>` : ''}</div>`).join("")}</div></div>
+            <button class="btn-sec" style="margin-top:10px;padding:7px 14px;font-size:0.82rem" onclick="const el=document.getElementById('more-rights');const open=!el.classList.toggle('hidden');this.textContent=open?'Show Less ▴':'Know More — View All ${s.rights.length} Decisions ▾'">Know More — View All ${s.rights.length} Decisions ▾</button>` : ''}
+          ` : '<p style="color:var(--muted)">Try replaying with stricter Version 2.0 standards.</p>'}
+        </div>
+        <div class="debrief-col fix-col">
+          <h3>▼ What Could Be Done Differently &amp; Chapter Guide</h3>
+          ${s.wrongs.length ? `
+            <p style="font-size:0.9rem;color:var(--muted);margin-bottom:10px"><strong>${s.wrongs.length}</strong> decisions added follow-up friction, rework, or delayed drag. Here are the key opportunities:</p>
+            ${s.wrongs.slice(0, 2).map(x => `<div class="d-entry"><strong>W${x.wk}: ${x.title}</strong><span>${x.impact}</span>${x.ch ? `<br><span class="ch-tag">Read: ${x.ch}</span>` : ''}</div>`).join("")}
+            ${s.wrongs.length > 2 ? `<div id="more-wrongs" class="hidden" style="margin-top:8px">${s.wrongs.slice(2).map(x => `<div class="d-entry"><strong>W${x.wk}: ${x.title}</strong><span>${x.impact}</span>${x.ch ? `<br><span class="ch-tag">Read: ${x.ch}</span>` : ''}</div>`).join("")}</div>
+            <button class="btn-sec" style="margin-top:10px;padding:7px 14px;font-size:0.82rem" onclick="const el=document.getElementById('more-wrongs');const open=!el.classList.toggle('hidden');this.textContent=open?'Show Less ▴':'Know More — View All ${s.wrongs.length} Decisions ▾'">Know More — View All ${s.wrongs.length} Decisions ▾</button>` : ''}
+          ` : '<p style="color:var(--emerald)">Exceptional discipline across all 5 weeks!</p>'}
+        </div>
+      </div>
+      <div style="margin:16px 0">
+        <strong style="font-size:0.86rem;text-transform:uppercase;color:var(--navy)">Explore Kill BUSYness Principles (Click to Read):</strong>
+        <div class="gloss-row">${Object.keys(GLOSSARY).map(k => `<button class="gloss-btn" onclick="showGloss('${k.replace(/'/g, "\\'")}')">${k}</button>`).join("")}</div>
+        <div id="gloss-box" class="gloss-box hidden"></div>
+      </div>
+      <h3 style="margin:26px 0 10px;font-family:var(--serif);font-size:1.25rem;color:var(--navy);border-top:2px solid var(--border);padding-top:18px">📊 5-Week Financial &amp; KPI Performance Summary</h3>
+      <div style="overflow-x:auto"><table><thead><tr><th>Wk</th><th>Focus</th><th>Delivered</th><th>Missed</th><th>Follow-Up</th><th>Quality</th><th>Credibility</th><th>Revenue</th><th>Expense</th><th>Net Profit</th></tr></thead><tbody>${s.history.map(h => `<tr><td>W${h.wk}</td><td>${h.focus}</td><td>${h.delivered}</td><td style="color:${(h.missed||0)>0?'var(--crimson)':'var(--emerald)'};font-weight:700">${h.missed || 0}</td><td>${h.tax}%</td><td>${h.qual}%</td><td>${h.brand}%</td><td>₹${h.wkRev} Cr</td><td>₹${h.wkExp} Cr</td><td><strong>₹${h.wkProfit} Cr</strong></td></tr>`).join("")}</tbody></table></div>
+      <div style="background:var(--gold-bg);border:1.5px solid var(--gold-border);border-left:5px solid var(--gold);border-radius:12px;padding:18px 20px;margin:20px 0">
+        <div style="font-size:0.82rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:var(--navy);margin-bottom:8px">📝 Monday Morning Commitment &amp; Core Team Debrief</div>
+        <p style="font-size:0.9rem;color:var(--muted);margin-bottom:10px">Your simulation is over. Your company opens on Monday. Write down your commitments:</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-bottom:14px">
+          <div><label style="font-size:0.78rem;font-weight:700;color:var(--navy)">1. One follow-up I will stop doing (and its new owner):</label><input style="width:100%;padding:8px 10px;margin-top:4px;border:1px solid var(--border-strong);border-radius:8px;font-size:0.88rem" placeholder="e.g., Weekly dispatch chase → Production Head"></div>
+          <div><label style="font-size:0.78rem;font-weight:700;color:var(--navy)">2. One meeting I will end or turn into a decision meeting:</label><input style="width:100%;padding:8px 10px;margin-top:4px;border:1px solid var(--border-strong);border-radius:8px;font-size:0.88rem" placeholder="e.g., Monday 2-hr status review"></div>
+          <div><label style="font-size:0.78rem;font-weight:700;color:var(--navy)">3. One thing we will stop this quarter:</label><input style="width:100%;padding:8px 10px;margin-top:4px;border:1px solid var(--border-strong);border-radius:8px;font-size:0.88rem" placeholder="e.g., Low-margin custom bids"></div>
+          <div><label style="font-size:0.78rem;font-weight:700;color:var(--navy)">4. Who will check on me, and when (within 30 days):</label><input style="width:100%;padding:8px 10px;margin-top:4px;border:1px solid var(--border-strong);border-radius:8px;font-size:0.88rem" placeholder="e.g., CFO on 15th of next month"></div>
+        </div>
+        <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-size:0.88rem;line-height:1.55">
+          <strong style="color:var(--navy)">Core Team Debrief (30 Minutes):</strong><br>
+          1. Which decision did we argue about most, and what does that reveal about us?<br>
+          2. Where is a Chase Machine running in our company today, and what feeds it?<br>
+          3. Which choice looked sensible in the game but cost us later? Where are we making it now?<br>
+          4. What will each of us stop by next Monday, and how will the others know?
+        </div>
+      </div>
+      <div class="callout" style="background:var(--subtle);border-color:var(--border);border-left-color:var(--sapphire)">
+        <strong>Share Quick Feedback:</strong>
+        <div class="setup-row" style="margin-top:8px">
+          <div class="setup-field"><input id="fb-note" type="text" placeholder="What was your #1 'aha!' moment?"></div>
+          <div class="setup-field" style="max-width:150px"><select id="fb-rate"><option value="5">★★★★★ (5/5)</option><option value="4">★★★★ (4/5)</option><option value="3">★★★ (3/5)</option></select></div>
+          <button class="btn-sec" onclick="saveFeedback()">Submit Feedback</button>
+        </div>
+        <div id="fb-status" style="font-size:0.84rem;color:var(--emerald);font-weight:700"></div>
+      </div>
+      <div style="background:linear-gradient(135deg,#0b2545,#1e3a8a);color:#fff;border:2px solid #f59e0b;border-radius:14px;padding:22px 24px;margin:20px 0">
+        <div style="font-size:0.76rem;font-weight:800;text-transform:uppercase;letter-spacing:0.1em;color:#fde68a;margin-bottom:6px">🎁 Executive Completion Award</div>
+        <h3 style="font-family:var(--serif);font-size:1.35rem;color:#fff;margin-bottom:8px">Enjoy 10% Special Discount on <em>KILL BUSYness</em> Books!</h3>
+        <p style="font-size:0.94rem;color:#e2e8f0;margin-bottom:14px">Thank you for completing the 5-Week Mini Lab. Use code <strong style="background:#f59e0b;color:#0b2545;padding:2px 9px;border-radius:6px;letter-spacing:0.06em">CEOLAB</strong> at <strong>www.KILLBUSYness.com</strong> for a 10% Special Discount on <em>KILL BUSYness</em> books.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px">
+          <button class="btn-sec" style="background:#fde68a;color:#0b2545;border-color:#f59e0b" onclick="copyPromoCode()">📋 Copy Code: CEOLAB</button>
+          <a href="https://www.KILLBUSYness.com" target="_blank" rel="noopener" style="display:inline-block;padding:11px 18px;border-radius:10px;background:#059669;color:#fff;font-weight:700;text-decoration:none;font-size:0.92rem">🌐 Visit www.KILLBUSYness.com &rarr;</a>
+        </div>
+        <div style="font-size:0.86rem;color:#cbd5e1;border-top:1px solid rgba(255,255,255,0.18);padding-top:10px">
+          <strong>Want to go deeper?</strong> Visit <a href="https://www.KILLBUSYness.com" target="_blank" rel="noopener" style="color:#fde68a;font-weight:700">www.KILLBUSYness.com</a> to access the <strong>eBook</strong>, <strong>Audiobook</strong>, <strong>Organizational BUSYness Audit</strong>, and executive transformation resources.
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-main" onclick="init(true)">${s.profit >= 111 ? "Play Again (Maximum Achieved!)" : `Play Again &amp; Beat ₹${Math.max(111, s.profit)} Cr`}</button>
+        <button class="btn-sec" onclick="copyShare()">📤 Copy Scorecard</button>
+        <button class="btn-sec" onclick="createTeamLink()">👥 Challenge Core Team</button>
+        <a href="https://www.stopbusy.com/ceolab/" style="display:inline-block;padding:12px 18px;border-radius:10px;background:#d97706;color:#fff;font-weight:700;text-decoration:none;font-size:0.92rem">🚀 Play Full 10-Week CEO Lab &rarr;</a>
+        <button class="btn-sec" onclick="shareWhatsApp()">💬 Share on WhatsApp</button>
+        <button class="btn-sec" onclick="shareLinkedIn()">💼 Share on LinkedIn</button>
+        <button class="btn-sec" onclick="window.print()">🖨 Download Certificate</button>
+      </div>`;
+    return;
+  }
+
+  // ACTIVE WEEK SCREEN
+  const W = WEEKS[s.wk - 1];
+  const SWINGS = [0, 0.10, 0.20, -0.10, 0, 0.20, 0.10, -0.10, -0.20, 0.20];
+  const swing = SWINGS[s.wk - 1];
+  const trustSalesPct = (s.brand - 70) * 2;
+  const brandSalesMult = Math.max(0.30, 1 + (trustSalesPct / 100));
+  const baseCap = baseCapFor(s.wk);
+  const salesOpp = Math.max(3, Math.round(baseCap * (1 + swing) * brandSalesMult));
+  const swingLbl = swing > 0 ? `+${Math.round(swing*100)}% Market Surge` : swing < 0 ? `${Math.round(swing*100)}% Market Dip` : "Steady Market (0%)";
+  const brandSalesLbl = trustSalesPct > 0 ? `, +${trustSalesPct}% increase due to credibility increase` : trustSalesPct < 0 ? `, ${trustSalesPct}% drop due to credibility drop` : "";
+  const pendingRipples = s.delayed.filter(d => d.wk === s.wk).map(d => d.preview).filter(Boolean);
+
+  pill.textContent = `Week ${s.wk} of 5`;
+  inp = {};
+  const positions = [true, true, false, false].sort(() => Math.random() - 0.5);
+  let posIdx = 0;
+  const leversHTML = W.levers.map(lv => {
+    if (lv.type === "slider") {
+      const defVal = Math.min(salesOpp, 7);
+      inp[lv.id] = defVal;
+      return `<div class="lever"><div class="lever-top"><label>${lv.label}</label></div><span class="desc">Sales Opportunity: <strong>${salesOpp} orders</strong> (${swingLbl}${brandSalesLbl}) &bull; Base Capacity: ${baseCap}/wk</span><input type="range" min="2" max="${salesOpp}" value="${defVal}" oninput="inp['${lv.id}']=+this.value;document.getElementById('ro-${lv.id}').textContent=this.value+' Orders'"><div class="readout" id="ro-${lv.id}">${defVal} Orders</div></div>`;
+    } else {
+      const okOpt = lv.opts.find(o => o.ok);
+      const badOpts = lv.opts.filter(o => !o.ok).sort(() => Math.random() - 0.5);
+      const targetSlot = (s.wk * 2 + W.levers.indexOf(lv)) % 3;
+      const ordered = badOpts.slice();
+      if (okOpt) ordered.splice(targetSlot, 0, okOpt);
+      return `<div class="lever"><div class="lever-top"><label>${lv.label}</label><span class="decided-tag">✓ Decided</span></div><span class="desc">${lv.desc}</span><div class="opt-stack">${ordered.map(o => `<button class="opt-btn" onclick="setOpt('${lv.id}','${o.v}',this)">${o.t}</button>`).join("")}</div></div>`;
+    }
+  }).join("");
+
+  stage.innerHTML = `
+    <span class="kicker">${W.kicker}</span>
+    <h2>${W.title}</h2>
+    <div class="brief-box">
+      <span class="brief-lbl">Executive Situation Briefing — Read Carefully Before Deciding</span>
+      <div class="brief-txt">${W.lead}</div>
+      ${pendingRipples.length ? `<div class="brief-ripple">🔔 From Your Earlier Decisions: ${pendingRipples.join(" • ")}</div>` : ""}
+      <div class="brief-meta">
+        <span class="brief-pill">📈 Sales Opportunity: ${salesOpp} Orders (${swingLbl}${brandSalesLbl})</span>
+        <span class="brief-pill">🏭 Base Capacity: ${baseCap} Orders/Wk</span>
+        <span class="brief-pill">📦 Pending Backlog: ${s.backlog} Orders</span>
+      </div>
+    </div>
+    <div class="cxo-section">
+      <div class="cxo-bar">
+        <span class="cxo-title">🎙️ CXO Inputs — Voices From Your Leadership Team</span>
+        <button class="cxo-play-all" onclick="speakAllCXOs()">🔊 Play All CXO Inputs</button>
+      </div>
+      <div class="whisper-grid">
+        ${W.whispers.map((w, wi) => {
+          const c = getCXO(w.who);
+          const dynTxt = enrichCXOQuote(w.who, w.txt);
+          const safeTxt = dynTxt.replace(/'/g, "\\'");
+          const safeWho = w.who.replace(/'/g, "\\'");
+          return `<div class="cxo-card" style="border-top-color:${c.col}">
+            <div class="cxo-av" style="border-color:${c.col};background:${c.col}"><img src="${c.img}" alt="${w.who}"></div>
+            <div class="cxo-info">
+              <div class="cxo-head"><strong>${w.who}</strong><button class="cxo-spk" onclick="speakCXO('${safeWho}','${safeTxt}')">🔊 Listen</button></div>
+              <div class="cxo-txt">${dynTxt}</div>
+            </div>
+          </div>`;
+        }).join("")}
+      </div>
+    </div>
+    <div class="lever-grid">${leversHTML}</div>
+    <button class="btn-main" id="run-wk-btn" disabled style="opacity:0.45;cursor:not-allowed" onclick="submitWeek(${salesOpp})">Select all 4 decisions to Run Week ${s.wk} (0 / 4)</button>`;
+}
+
+function submitWeek(salesOpp = 10) {
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  const W = WEEKS[s.wk - 1];
+  const prevTax = s.tax, prevQual = s.qual, prevBrand = s.brand, prevWs = s.ws;
+  const logic = [];
+  let goodChoices = 0;
+
+  // Apply delayed consequences arriving this week (Quality, Credibility, & Follow-Up)
+  s.delayed.filter(d => d.wk === s.wk).forEach(d => {
+    if (d.deltaQual) s.qual = Math.max(30, Math.min(100, s.qual + d.deltaQual));
+    if (d.deltaBrand) s.brand = Math.max(15, Math.min(100, s.brand + d.deltaBrand));
+    if (d.deltaTax) s.tax = Math.max(0, Math.min(75, s.tax + d.deltaTax));
+    logic.push({ cls: ((d.deltaQual || 0) < 0 || (d.deltaBrand || 0) < 0 || (d.deltaTax || 0) > 0) ? "bad" : "good", title: d.title, text: d.text, ch: d.ch || "" });
+  });
+
+  // Theoretical Max Possible Profit for this week
+  let optTax = prevTax, optBrand = prevBrand;
+  W.levers.filter(l => l.type === "opt").forEach(l => {
+    const best = l.opts.find(o => o.ok) || l.opts[0];
+    if (best.dTax) optTax = Math.max(0, Math.min(75, optTax + best.dTax));
+    if (best.dBrand) optBrand = Math.max(15, Math.min(100, optBrand + best.dBrand));
+  });
+  const baseCap = baseCapFor(s.wk);
+  const optCap = Math.max(2, Math.floor(baseCap * (1 - optTax / 100)));
+  const optMult = (optBrand + 3) >= 85 ? 2.4 : (optBrand + 3) >= 68 ? 1.5 : 0.7;
+  // maxPossible computed below using full P&L
+
+  // Apply Player's 4 Toggle Levers (including short-term investment costs on positive moves)
+  let invExpense = 0, trapCost = 0;
+  W.levers.filter(l => l.type === "opt").forEach(l => {
+    const chosen = l.opts.find(o => o.v === inp[l.id]);
+    if (!chosen) return;
+    if (chosen.ok) goodChoices++;
+    else trapCost += 4.5;
+    if (chosen.invCost) invExpense += chosen.invCost;
+    if (chosen.dTax) s.tax = Math.max(0, Math.min(75, s.tax + chosen.dTax));
+    if (chosen.dQual) s.qual = Math.max(30, Math.min(100, s.qual + chosen.dQual));
+    if (chosen.dBrand) s.brand = Math.max(15, Math.min(100, s.brand + chosen.dBrand));
+    if (chosen.dWs) s.ws = Math.max(5, Math.min(85, s.ws + chosen.dWs));
+    if (typeof chosen.chainIdx === "number") s.chain[chosen.chainIdx] = chosen.ok ? 2 : 0;
+    if (chosen.lagWk) {
+      s.delayed.push({
+        wk: chosen.lagWk, deltaQual: chosen.lagQual || 0, deltaBrand: chosen.lagBrand || 0, deltaTax: chosen.lagTax || 0, ch: chosen.ch || "",
+        preview: chosen.ok ? `Your disciplined W${s.wk} decision is now strengthening operations.` : `Your W${s.wk} shortcut is now surfacing as operational friction.`,
+        title: chosen.ok ? `Delayed Compounding Benefit (from W${s.wk})` : `Delayed Downstream Impact (from W${s.wk})`,
+        text: chosen.recI || (chosen.ok ? "Earlier discipline is compounding positively now." : "Earlier compromise has cascaded downstream.")
+      });
+    }
+    const estCostCr = chosen.ok ? 0 : Math.round((3.5 + Math.max(0, chosen.dTax || 0) * 0.4 + Math.max(0, -(chosen.dQual || 0)) * 0.25 + Math.max(0, -(chosen.dBrand || 0)) * 0.3) * 10) / 10;
+    const entryTitle = chosen.recT || `${l.label.replace(/^\d+\.\s*/, '')}: ${chosen.t}`;
+    const entryImp = chosen.recI || (chosen.ok ? "Strengthened your Version 2.0 operating system." : `Added hidden operational friction & rework drag (~₹${estCostCr} Cr impact).`);
+    (chosen.ok ? s.rights : s.wrongs).push({ wk: s.wk, title: entryTitle, impact: entryImp, ch: chosen.ch, costCr: estCostCr });
+    if (!s.choices) s.choices = [];
+    s.choices.push({ wk: s.wk, lever: l.label.replace(/^\d+\.\s*/, ''), choice: chosen.t, ok: !!chosen.ok });
+    const impParts = [];
+    if (chosen.dTax) impParts.push(`Follow-Up ${chosen.dTax > 0 ? '+' : ''}${chosen.dTax}%`);
+    if (chosen.dQual) impParts.push(`Quality ${chosen.dQual > 0 ? '+' : ''}${chosen.dQual}%`);
+    if (chosen.dBrand) impParts.push(`Credibility ${chosen.dBrand > 0 ? '+' : ''}${chosen.dBrand}%`);
+    if (chosen.dWs) impParts.push(`Whitespace ${chosen.dWs > 0 ? '+' : ''}${chosen.dWs}%`);
+    if (chosen.invCost) impParts.push(`Short-term investment ₹${chosen.invCost} Cr`);
+    const lagNote = chosen.lagWk ? ` ⏳ Future Impact (Week ${chosen.lagWk}): ${chosen.ok ? 'Compounds positively downstream.' : 'Creates delayed operational friction/rework downstream.'}` : "";
+    logic.push({
+      cls: chosen.ok ? "good" : "bad",
+      title: `${l.label.replace(/^\d+\.\s*/, '')}: ${chosen.t}`,
+      text: (chosen.recI || (chosen.ok ? "Strengthened your Version 2.0 operating system and built durable organizational capability." : "Added operational friction, reactive follow-up, or eroded long-term capability.")) + (impParts.length ? ` [Dashboard Impact: ${impParts.join(" • ")}]` : "") + lagNote,
+      ch: chosen.ch || ""
+    });
+  });
+
+  // Delivery & Full P&L Engine (Revenue, Expenses, Quality Rework, Credibility Pricing +2% per +10% Credibility)
+  const orders = inp.orders || 6;
+  const netCap = Math.max(2, Math.floor(baseCap * (1 - s.tax / 100)));
+  const demand = orders + s.backlog;
+  const delivered = Math.min(demand, netCap);
+  const missed = Math.max(0, demand - delivered);
+  s.backlog = Math.min(10, missed);
+
+  if (missed > 0) {
+    s.tax = Math.min(75, s.tax + missed * 3);
+    s.brand = Math.max(15, s.brand - missed * 3);
+    logic.push({ cls: "bad", title: `Delivery Bottleneck (${missed} Orders Missed)`, text: `Committed Orders (${demand}) exceeded effective capacity (${netCap}). Backlog raised Follow-Up Load and reduced Brand Credibility.`, ch: "Ch 4.e (Delivery)" });
+  } else {
+    s.brand = Math.min(100, s.brand + 3);
+    logic.push({ cls: "good", title: "100% On-Time Delivery", text: `Effective capacity (${netCap}) cleanly fulfilled all ${demand} orders with zero backlog.`, ch: "Ch 4.e & 8 (NFR)" });
+  }
+
+  // Price Rise: +2% for every +10% Credibility above 70% (and -2% per -10% below)
+  const unitPrice = 5.0 * (1 + ((s.brand - 70) / 10) * 0.02);
+  const wkRev = Math.round(delivered * unitPrice);
+  // Expenses: Fixed (8) + Variable (2/order) + Quality Rework + Chase Overhead + Backlog Penalty + Investments
+  const reworkCost = delivered * ((100 - s.qual) / 100) * 1.2;
+  const chaseCost = (s.tax / 100) * 6.0;
+  const wsCost = s.ws < 20 ? 2.0 : (s.ws >= 50 ? -1.5 : 0);
+  if (s.ws < 20) logic.push({ cls: "bad", title: "Low CEO Whitespace Bottleneck (+₹2 Cr Cost)", text: "Whitespace below 20% forced reactive firefighting across leadership.", ch: "Ch 5 & 9 (Project Whitespace)" });
+  else if (s.ws >= 50) logic.push({ cls: "good", title: "Strategic Clarity Dividend (-₹1.5 Cr Overhead)", text: "50%+ CEO Whitespace eliminated reactive waste and sharpened execution.", ch: "Ch 5 (Mount Neverest)" });
+  const wkExp = Math.max(4, Math.round(8.0 + (delivered * 2.0) + reworkCost + chaseCost + (s.backlog * 1.5) + invExpense + wsCost + trapCost));
+  const wkProfit = wkRev - wkExp;
+  s.totRev += wkRev;
+  s.totExp += wkExp;
+  s.profit += wkProfit;
+  s.cash = Math.max(5, s.cash + wkProfit);
+  // V6.2 HPO Scorecard Engine — EE (±5%) -> Quality (±5%) -> Credibility -> Sales & Revenue
+  const clamp = (v, lo=20, hi=100) => Math.max(lo, Math.min(hi, Math.round(v)));
+  let dEe = 0, dVsat = 0, dNpd = 0, dEsg = 0;
+  W.levers.filter(l => l.type === "opt").forEach(l => {
+    const ch = l.opts.find(o => o.v === inp[l.id]);
+    if (!ch) return;
+    const id = l.id;
+    const ok = !!ch.ok;
+    // Pillar 3: Employee Engagement (EE) -> cascades directly into Quality & Credibility!
+    if (["coords","onboard","promo","restruct","style","cal","star","comm","meet","std","listen","nfrScale","nextTier","auth","succ","stop"].includes(id)) dEe += ok ? 5 : -5;
+    // Pillar 4: VSAT, NPD & ESG
+    if (["outage","eco","defect","date"].includes(id)) dVsat += ok ? 7 : -6;
+    if (["hire","focus","assump","legacy","bench","proto"].includes(id)) dNpd += ok ? 7 : -5;
+    if (["star","comm","outage","board","eco","succ","score"].includes(id)) dEsg += ok ? 5 : -5;
+  });
+  const prevCsat = s.csat, prevEe = s.ee, prevVsat = s.vsat, prevEsg = s.esg, prevNpd = s.npd, prevNewMkt = s.newMkt, prevHpo = s.hpoScore || 62;
+  s.ee = clamp(s.ee + dEe + (s.tax <= 10 ? 2 : s.tax >= 30 ? -2 : 0));
+  const netEeDelta = s.ee - prevEe;
+  // Causal Cascade: EE -> Quality -> Credibility (which drives Sales Opportunity & Unit Price)
+  if (netEeDelta !== 0) {
+    s.qual = Math.max(30, Math.min(100, s.qual + netEeDelta));
+    if (netEeDelta > 0 && s.qual >= 80) s.brand = Math.min(100, s.brand + 2);
+    else if (netEeDelta < 0 && s.qual < 70) s.brand = Math.max(15, s.brand - 3);
+  }
+  s.csat   = clamp(s.csat + (missed === 0 ? 4 : -missed * 4) + (s.qual >= 85 ? 3 : s.qual < 65 ? -3 : 0));
+  s.vsat   = clamp(s.vsat + dVsat + (missed === 0 ? 2 : -3));
+  s.esg    = clamp(s.esg + dEsg + (s.qual >= 80 ? 1 : -1));
+  s.npd    = clamp(s.npd + dNpd + (s.ws >= 40 ? 3 : 0));
+  s.newMkt = clamp(s.newMkt + (s.brand >= 80 ? 5 : 1) + (s.csat >= 80 ? 3 : -1) + (s.npd >= 70 ? 2 : 0));
+  s.ordersInHand = Math.max(4, Math.round(baseCap * (0.85 + (s.csat / 100) * 0.35 + (s.newMkt / 100) * 0.25)));
+  const cumMaxByWk = [11, 26, 49, 78, 111, 144, 184, 227, 279, 111];
+  const finScore = clamp((s.profit / Math.max(1, cumMaxByWk[s.wk - 1] || 111)) * 100, 10, 100);
+  const custScore = Math.round((s.csat + s.brand + s.newMkt) / 3);
+  const pplScore = Math.round((s.ee + (100 - s.tax) + s.ws) / 3);
+  const futScore = Math.round((s.npd + s.vsat + s.esg + s.qual) / 4);
+  s.hpoScore = Math.round(finScore * 0.30 + custScore * 0.25 + pplScore * 0.25 + futScore * 0.20);
+  s.hpoDeltas = {
+    rev: wkRev, prof: wkProfit,
+    csat: s.csat - prevCsat, brand: s.brand - prevBrand, newMkt: s.newMkt - prevNewMkt, qual: s.qual - prevQual,
+    ee: s.ee - prevEe, tax: s.tax - prevTax, ws: s.ws - prevWs,
+    npd: s.npd - prevNpd, vsat: s.vsat - prevVsat, esg: s.esg - prevEsg, hpo: s.hpoScore - prevHpo
+  };
+
+
+  // Recalculate dynamic maxPossible using exact P&L formula
+  const optPrice = 5.0 * (1 + ((Math.min(100, optBrand + 3) - 70) / 10) * 0.02);
+  const optDeliv = Math.min(salesOpp, optCap);
+  const optRev = Math.round(optDeliv * optPrice);
+  const optExp = Math.round(8.0 + (optDeliv * 2.0) + (optCap < 10 ? 1 : 0));
+  const maxPossible = Math.max(10, optRev - optExp);
+  const pctMax = Math.min(100, Math.max(0, Math.round((wkProfit / maxPossible) * 100)));
+
+  const badItems = logic.filter(l => l.cls === "bad" && !l.title.startsWith("Delivery Bottleneck") && !l.title.startsWith("Delayed"));
+  const goodItems = logic.filter(l => l.cls === "good" && !l.title.startsWith("100% On-Time") && !l.title.startsWith("Delayed") && !l.title.startsWith("Strategic Clarity"));
+  const arrivedDelays = s.delayed.filter(d => d.wk === s.wk);
+  const wkIdx = (s.wk - 1) % 10;
+  const repeatedHabit = s.wk >= 6 && s.wrongs.length >= 4;
+  const pickGoodName = goodItems.length ? goodItems[0].title.split(":")[0] : `Week ${s.wk}`;
+  const pickBadName = badItems.length ? badItems[0].title.split(":")[0] : `Week ${s.wk}`;
+
+  const mixedZen = [
+    `In ${pickGoodName}, you chose quiet clarity, my friend—yet in ${pickBadName}, the old rhythm of haste still whispered at your sleeve.`,
+    `Your stance on ${pickGoodName} planted a noble root, dear friend; now watch how ${pickBadName} tests whether patience can outlast urgency.`,
+    `Wisdom guided your hand in ${pickGoodName}, my friend, while ${pickBadName} reminded us how easily busyness disguises itself as duty.`,
+    `You brought stillness to ${pickGoodName}, dear friend—let that same calm discipline now dissolve the friction left in ${pickBadName}.`,
+    `Halfway along the ridge, my friend: ${pickGoodName} revealed your strategic compass, while ${pickBadName} showed where noise still negotiates.`,
+    repeatedHabit ? `A familiar echo returned in ${pickBadName}, dear friend—notice how the mind reaches for yesterday's armour whenever a storm gathers.` : `You stood tall in ${pickGoodName}, my friend, though ${pickBadName} asked for a deeper trust in systems.`,
+    repeatedHabit ? `We have met this same shadow before, my friend—in ${pickBadName}, comfort quietly traded away tomorrow's altitude.` : `Your courage in ${pickGoodName} lit the path ahead, dear friend; only ${pickBadName} still clings to the old shore.`,
+    repeatedHabit ? `This pattern has knocked at your gate before, dear friend—true mastery in ${pickBadName} begins when stillness refuses to bargain with fear.` : `Integrity shone in ${pickGoodName}, my friend; let that same clarity heal the compromise in ${pickBadName}.`,
+    repeatedHabit ? `Under Board pressure, an old reflex stirred in ${pickBadName}, my friend—yet your discipline in ${pickGoodName} proves your anchor is strong.` : `Even in the tempest, dear friend, ${pickGoodName} held its centre while ${pickBadName} swayed with the wind.`,
+    repeatedHabit ? `Near the summit, dear friend, ${pickBadName} reminded us that greatness is never a trophy on a shelf—it is a daily vow.` : `A luminous closing week in ${pickGoodName}, my friend; carry that stillness forward and release the last trace of hurry in ${pickBadName}.`
+  ];
+  const weakZen = [
+    `Take heart, my friend: seeing how ${pickBadName} feeds the Chase Machine is the very dawn of strategic awakening.`,
+    `Do not judge yourself harshly, dear friend—feeling the weight of ${pickBadName} teaches more than a hundred lectures on discipline.`,
+    `Every great strategist first learns the cost of carrying too many stones, my friend; let ${pickBadName} be your teacher for next week.`,
+    `Pause and breathe, dear friend—the friction from ${pickBadName} is not punishment; it is life pointing gently toward the root cause.`,
+    `You are witnessing what few leaders ever pause to see, my friend: when ${pickBadName} fills the calendar, wisdom has nowhere to sit.`,
+    `We have walked past this same bend before, dear friend—in ${pickBadName}, urgency wore the robe of pragmatism while quietly draining your moat.`,
+    `Notice the pattern with compassion, my friend: this mistake in ${pickBadName} has returned, asking you to trade heroic motion for enduring systems.`,
+    `Fear sat at the table during ${pickBadName}, dear friend—remember that peace and profit both desert a house where standards bend.`,
+    `A familiar reflex answered the storm in ${pickBadName}, my friend; stillness is not the absence of pressure, but refusing to let pressure choose for you.`,
+    `Even in the final week, dear friend, ${pickBadName} offers a generous mirror: the temple of high performance is rebuilt the moment you choose clarity.`
+  ];
+  const onTimeLines = [
+    "Every commitment in Week 1 landed on schedule—a serene first step toward a No Follow-Up culture.",
+    "Clean, on-time execution in Week 2 proves that quiet alignment outperforms frantic chasing.",
+    "Every promise arrived intact; when reliability becomes dharma, credibility begins selling on your behalf.",
+    "Your expanded plant flowed without a single slip—systems are quietly lifting the weight from your shoulders.",
+    "Zero missed deliveries freed your mind from apologies and returned your gaze to the horizon.",
+    "Even amidst a supplier shock, every promise held—that is the stillness of an eco-centric enterprise.",
+    "Scaling smoothly with zero backlog reveals a deep truth: true growth requires rhythm, not chaos.",
+    "Drama-free delivery is the unmistakable fragrance of a High-Performance Organization.",
+    "While rivals discounted in haste, your unbroken reliability commanded the room without raising its voice.",
+    "Ten weeks of honoured commitments—strategy and stillness now walk together as one."
+  ];
+  const overloadLines = [
+    `A gentle mirror, my friend: ${missed} orders slipped past capacity—honouring your true waterline is also strategic courage.`,
+    `${missed} missed deliveries this week, dear friend—saying yes beyond capacity borrows from tomorrow's trust.`,
+    `Overload claimed ${missed} orders; a calm 'no' at intake protects both your people's peace and your brand's promise.`,
+    `${missed} commitments drifted into backlog, my friend—expansion only compounds when intake respects real capacity.`,
+    `Watch how ${missed} slipped orders immediately pulled Follow-Up back up, dear friend; restraint is the quiet guardian of flow.`,
+    `In a week of shocks, ${missed} missed deliveries remind us, my friend, that whitespace and margin are sacred.`,
+    `This overload has visited us before, dear friend—${missed} missed orders cost far more in credibility than the revenue they promised.`,
+    `${missed} orders went unfulfilled, my friend; wisdom is declining work your vessel cannot carry cleanly.`,
+    `Even under competitive fire, dear friend, promising ${missed} orders beyond capacity only deepens the storm.`,
+    `A clear closing truth, my friend: ${missed} missed orders prove that sustainable rhythm always outlasts frantic hurry.`
+  ];
+  const monkLines = [];
+  if (arrivedDelays.length) {
+    const d0 = arrivedDelays[0];
+    const fromWk = (d0.title.match(/W(\d+)/) || [])[1];
+    const isGoodDelay = !((d0.deltaQual || 0) < 0 || (d0.deltaBrand || 0) < 0 || (d0.deltaTax || 0) > 0);
+    monkLines.push(isGoodDelay
+      ? `An echo from your disciplined Week ${fromWk || "earlier"} decision arrived today, my friend—what you planted in patience is now bearing fruit.`
+      : `An echo from your Week ${fromWk || "earlier"} shortcut reached your shore today, dear friend—time always reveals the true price of haste.`);
+  }
+  if (goodChoices === 4) { monkLines.push(W.monkGood); }
+  else if (goodChoices >= 2) { monkLines.push(mixedZen[wkIdx]); }
+  else {
+    monkLines.push(W.monkBad);
+    monkLines.push(weakZen[wkIdx]);
+  }
+  if (missed > 0) monkLines.push(overloadLines[wkIdx]);
+  else monkLines.push(onTimeLines[wkIdx]);
+  const monk = monkLines.join("\n");
+
+  const nextCap = Math.max(2, Math.floor(baseCapFor(Math.min(5, s.wk + 1)) * (1 - s.tax / 100)));
+  const dashReport = [
+    {
+      k: `P&L — Net Profit ₹${wkProfit} Cr (Rev ₹${wkRev} Cr − Exp ₹${wkExp} Cr)`,
+      why: `Shipped ${delivered} of ${demand} orders at ₹${unitPrice.toFixed(2)} Cr/order. Expenses included Fixed ₹8 Cr, Delivery ₹${Math.round(delivered * 2)} Cr, Quality Rework ₹${reworkCost.toFixed(1)} Cr, Chase Overhead ₹${chaseCost.toFixed(1)} Cr${invExpense ? `, System Investments ₹${invExpense} Cr` : ""}${trapCost ? `, Decision Friction ₹${trapCost.toFixed(1)} Cr` : ""}${s.backlog ? `, Backlog Penalty ₹${(s.backlog * 1.5).toFixed(1)} Cr` : ""}.`,
+      future: missed > 0 ? `${missed} missed orders carried into next week's backlog (+₹${(missed * 1.5).toFixed(1)} Cr penalty risk) — match intake to capacity.` : `Clean zero-backlog execution protects margins and keeps next week's capacity 100% available for fresh revenue.`
+    },
+    {
+      k: `Follow-Up Load (${prevTax}% → ${s.tax}%)`,
+      why: s.tax < prevTax ? `Dropped by ${prevTax - s.tax}% because you built direct ownership and avoided the Chase Machine.` : s.tax > prevTax ? `Rose by ${s.tax - prevTax}% due to follow-up dependency, coordinators, or delivery backlog.` : `Held steady at ${s.tax}%.`,
+      future: `Your effective delivery capacity entering Week ${Math.min(5, s.wk + 1)} is ${nextCap} orders/week${baseCapFor(Math.min(5, s.wk + 1)) > baseCap ? ` (including planned base capacity expansion to ${baseCapFor(Math.min(5, s.wk + 1))}/wk!)` : ""} (every 10% drop in Follow-Up permanently unlocks more capacity).`
+    },
+    {
+      k: `Competency / Quality (${prevQual}% → ${s.qual}%)`,
+      why: s.qual > prevQual ? `Improved by +${s.qual - prevQual}% through rigorous hiring, training, or standards.` : s.qual < prevQual ? `Dropped by ${s.qual - prevQual}% due to shortcuts or delayed rework arriving this week.` : `Held steady at ${s.qual}%.`,
+      future: `At ${s.qual}% Quality, hidden rework costs ₹${reworkCost.toFixed(1)} Cr/week. Pushing Quality above 85% eliminates rework drag and protects client trust.`
+    },
+    {
+      k: `Brand Credibility (${prevBrand}% → ${s.brand}%)`,
+      why: s.brand > prevBrand ? `Rose by +${s.brand - prevBrand}% from reliable delivery and disciplined leadership.` : s.brand < prevBrand ? `Fell by ${s.brand - prevBrand}% from missed deliveries, shortcuts, or reactive discounting.` : `Held steady at ${s.brand}%.`,
+      future: `Client perception: ${s.brand >= 90 ? "Trusted Market Leader" : s.brand >= 80 ? "Reliable Partner" : s.brand >= 70 ? "Acceptable Vendor" : s.brand >= 60 ? "Have to Manage Them" : s.brand >= 50 ? "Unreliable Supplier" : "Not Worth Doing Business With"}. Credibility directly sets your pricing power (currently ₹${unitPrice.toFixed(2)} Cr/order). Every +10% Credibility adds +2% revenue on every future order.`
+    },
+    {
+      k: `CEO Whitespace (${prevWs}% → ${s.ws}%)`,
+      why: s.ws > prevWs ? `Expanded by +${s.ws - prevWs}% by delegating cleanly and cutting busywork.` : s.ws < prevWs ? `Shrank by ${s.ws - prevWs}% as reactive work crowded your calendar.` : `Held steady at ${s.ws}%.`,
+      future: s.ws < 20 ? `WARNING: Below 20% Whitespace adds +₹2 Cr/week in firefighting overhead and leaves zero buffer for market shocks.` : s.ws >= 50 ? `STRONG: 50%+ Whitespace earns a -₹1.5 Cr/week Strategic Clarity Dividend every week.` : `Push toward 50%+ Whitespace to unlock the -₹1.5 Cr/week Strategic Clarity Dividend.`
+    }
+  ];
+
+  s.totMissed = (s.totMissed || 0) + missed;
+  s.history.push({ wk: s.wk, focus: W.focus, delivered, missed, backlog: s.backlog, tax: s.tax, qual: s.qual, brand: s.brand, wkRev, wkExp, wkProfit, maxPossible });
+  s.lastReview = { wkRev, wkExp, wkProfit, maxPossible, pctMax, delivered, demand, dTax: s.tax - prevTax, dQual: s.qual - prevQual, dBrand: s.brand - prevBrand, logic, monk, dashReport };
+
+  if (missed > 0) sfxWarn(); else sfxGood();
+  s.phase = "review";
+  saveProgress();
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function startWeek(n) { sfxClick(); s.wk = n; s.phase = "week"; saveProgress(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+function nextAfterReview() {
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  if (s.wk < 5) startWeek(s.wk + 1);
+  else { s.phase = "final"; saveProgress(); pushRunToSupabase(); render(); sfxFanfare(); showTrophyModal(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+}
+
+init();
+</script>
+</body>
+</html>
