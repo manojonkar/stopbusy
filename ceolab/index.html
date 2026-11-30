@@ -43,7 +43,7 @@ body { background: var(--canvas); color: var(--text); font-family: var(--sans); 
 
 .wrap { max-width: 1360px; margin: 20px auto 64px; padding: 0 24px; }
 
-/* 7-KPI Dashboard — Compact Single Line: Follow-Up, Quality, Revenue, Expenses, Net Profit, Credibility, Whitespace */
+/* 7-KPI Dashboard — Compact Single Line: Follow-Up, Quality, Revenue, Expenses, Net Profit, Credibility, Reflection Space */
 .kpis { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-bottom: 18px; }
 .kpi { background: var(--gold-bg); border: 1px solid var(--gold-border); border-top: 4px solid var(--gold); border-radius: 10px; padding: 10px 10px; box-shadow: 0 2px 8px rgba(217,119,6,0.08); }
 .kpi .lbl { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; }
@@ -347,7 +347,7 @@ body:not([data-theme="dark"]) .brief-box { background: linear-gradient(135deg, #
     <div class="kpi"><div class="lbl">Expenses</div><div class="val" id="k-exp">₹0 Cr</div><div class="sub">Fixed + Rework + Chase</div></div>
     <div class="kpi"><div class="lbl">Net Profit</div><div class="val" id="k-prof">₹0 Cr</div><div class="sub" id="k-cash">Cash: ₹50 Cr</div></div>
     <div class="kpi"><div class="lbl">Brand Credibility</div><div class="val" id="k-brand">70%</div><div class="sub" id="k-brand-sub">Stable</div></div>
-    <div class="kpi"><div class="lbl">CEO Whitespace</div><div class="val" id="k-ws">20%</div><div class="sub" id="k-ws-sub">Calendar Crowded</div></div>
+    <div class="kpi"><div class="lbl">Reflection Space</div><div class="val" id="k-ws">20%</div><div class="sub" id="k-ws-sub">Calendar Crowded</div></div>
     <div class="kpi" style="border-top:3px solid #f59e0b;background:rgba(245,158,11,0.12)"><div class="lbl" style="color:#b45309">HPO Score</div><div class="val" id="k-hpo" style="color:#b45309">62/100</div><div class="sub">4-Pillar Scorecard</div></div>
   </div>
   <a href="https://www.KILLBUSYness.com" target="_blank" rel="noopener" title="Visit www.KILLBUSYness.com" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;background:var(--bg);border:1.5px solid #f59e0b;border-radius:12px;padding:6px 10px;box-shadow:0 4px 14px rgba(11,37,69,0.08);flex-shrink:0">
@@ -405,7 +405,7 @@ const GLOSSARY = {
   "NFR (No Follow-Up Required)": "The ultimate operational standard (Ch 8): a commitment made is a commitment honoured, so nobody has to chase it. It scales from Leader (NFRL) to Team (NFRT), Department (NFRD), Company (NFRC) and Ecosystem (NFRE), and puts the Chase Machine out of work.",
   "The Competency Chain": "Seven links, one causal chain (Ch 4): Recruitment → Training → Promotion → Sales → Delivery → Brand → Future. A weak link damages everything downstream of it.",
   "CEO's Representative": "Closing the Competency Chain (Ch 4.h): every manager and supervisor acts on the CEO's behalf and decides for the whole company, not for one department's convenience.",
-  "Project Whitespace": "Phase 3 of the First 90 Days (Ch 9): taking back 50% of the leadership calendar from habitual busyness and protecting it for deep strategic thinking.",
+  "Reflection Space (Project Reflection Space)": "Phase 3 of the First 90 Days (Ch 9): taking back 50% of the leadership calendar from habitual busyness and protecting it for deep strategic thinking.",
   "Mount Neverest": "Recurring, dedicated leadership reflection days (Ch 5 & 10), so that the organization never mistakes achievement for arrival.",
   "The Three Silences": "Silence of the Soul (missing purpose), Silence of the Heart (compliance instead of care), and Silence of the Head (suppressed independent thinking) — Intro & Ch 1.",
   "Chase Machine": "The people, meetings and trackers that exist mainly to chase commitments already made (Ch 1).",
@@ -496,10 +496,10 @@ function enrichCXOQuote(role, baseTxt) {
     if (s.qual < 70) lead = `Quality has slipped to ${s.qual}%—defects are surfacing faster than we can patch them. `;
     else if (s.qual >= 90) lead = `At ${s.qual}% quality, our standards are finally holding firm. `;
   } else if (r.includes("hr")) {
-    if (s.ws < 20 || s.tax >= 30) lead = `Leaders are running on fumes with ${s.ws}% whitespace and constant firefighting. `;
+    if (s.ws < 20 || s.tax >= 30) lead = `Leaders are running on fumes with ${s.ws}% reflection space and constant firefighting. `;
     else if (strong) lead = `Morale is noticeably calmer now that ownership is taking root. `;
   } else if (r.includes("r&d")) {
-    if (s.ws < 20) lead = `With calendars packed at ${s.ws}% whitespace, innovation has barely any oxygen. `;
+    if (s.ws < 20) lead = `With calendars packed at ${s.ws}% reflection space, innovation has barely any oxygen. `;
     else if (s.qual >= 85) lead = `Our strong ${s.qual}% capability gives us a real window to build ahead. `;
   } else if (r.includes("marketing")) {
     if (s.brand < 65) lead = `Market perception is softening at ${s.brand}% credibility. `;
@@ -1294,7 +1294,7 @@ const WEEKS = [
   },
   {
     "wk": 5,
-    "focus": "Whitespace & Listening",
+    "focus": "Reflection Space & Listening",
     "kicker": "Week 5 of 10 • Reflection & The Three Silences",
     "title": "Packed Calendars, Red Tape & Deep Listening",
     "lead": "<p>You are working 65 hours a week, much of it in recurring reviews and approvals. A routine purchase needs six signatures.</p><p>In meetings, leaders listen mainly to confirm what they already believe. A middle manager tells you quietly that people have stopped bringing ideas.</p><p>What will you give up to hear them?</p>",
@@ -1355,8 +1355,8 @@ const WEEKS = [
             "lagWk": 8,
             "lagBrand": 6,
             "ok": true,
-            "ch": "Ch 9 (Project Whitespace)",
-            "recT": "Executed Project Whitespace (-50%)",
+            "ch": "Ch 9 (Reflection Space (Project Reflection Space))",
+            "recT": "Executed Reflection Space (Project Reflection Space) (-50%)",
             "recI": "Large blocks of thinking time open up and you read the market earlier. A further payoff arrives in Week 8."
           }
         ]
@@ -2405,7 +2405,7 @@ function buildVisualBanner() {
         <div class="vb-arr">&rarr;</div>
         <div class="vb-node ${bCls}"><div>🏆</div><div class="vb-lbl">Credibility</div><div class="vb-stat">${s.brand}%</div></div>
         <div class="vb-arr">&rarr;</div>
-        <div class="vb-node ${wCls}"><div>🧭</div><div class="vb-lbl">Whitespace</div><div class="vb-stat">${s.ws}%</div></div>
+        <div class="vb-node ${wCls}"><div>🧭</div><div class="vb-lbl">Reflection Space</div><div class="vb-stat">${s.ws}%</div></div>
       </div>
     </div>`;
 }
@@ -2452,7 +2452,7 @@ function buildBalancedScorecardHTML() {
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
             ${pill("Engagement", s.ee + "%", dTag(d.ee))}
             ${pill("Follow-Up", s.tax + "%", dTag(d.tax, "%", true))}
-            ${pill("Whitespace", s.ws + "%", dTag(d.ws))}
+            ${pill("Reflection Space", s.ws + "%", dTag(d.ws))}
           </div>
         </div>
         <div style="border-left:3px solid var(--gold);padding-left:10px">
@@ -2512,7 +2512,7 @@ function showTrophyModal() {
       <div style="background:var(--emerald-bg);border:1.5px solid var(--emerald-border);border-radius:12px;padding:12px 16px"><div style="font-size:0.76rem;text-transform:uppercase;color:var(--muted);font-weight:700">Follow-Up Load</div><strong style="font-size:1.3rem">${s.tax}%</strong> <span style="font-size:0.84rem;color:var(--emerald);font-weight:600">(Best: 0%)</span></div>
       <div style="background:var(--sapphire-bg);border:1.5px solid #bfdbfe;border-radius:12px;padding:12px 16px"><div style="font-size:0.76rem;text-transform:uppercase;color:var(--muted);font-weight:700">Competency Chain</div><strong style="font-size:1.3rem">${s.qual}%</strong> <span style="font-size:0.84rem;color:var(--sapphire);font-weight:600">(Best: 100%)</span></div>
       <div style="background:var(--emerald-bg);border:1.5px solid var(--emerald-border);border-radius:12px;padding:12px 16px"><div style="font-size:0.76rem;text-transform:uppercase;color:var(--muted);font-weight:700">Brand Credibility</div><strong style="font-size:1.3rem">${s.brand}%</strong> <span style="font-size:0.84rem;color:var(--emerald);font-weight:600">(Best: 100%)</span></div>
-      <div style="background:var(--gold-bg);border:1.5px solid var(--gold-border);border-radius:12px;padding:12px 16px"><div style="font-size:0.76rem;text-transform:uppercase;color:var(--muted);font-weight:700">CEO Whitespace</div><strong style="font-size:1.3rem">${s.ws}%</strong> <span style="font-size:0.84rem;color:var(--gold);font-weight:600">(Best: 85%)</span></div>
+      <div style="background:var(--gold-bg);border:1.5px solid var(--gold-border);border-radius:12px;padding:12px 16px"><div style="font-size:0.76rem;text-transform:uppercase;color:var(--muted);font-weight:700">Reflection Space</div><strong style="font-size:1.3rem">${s.ws}%</strong> <span style="font-size:0.84rem;color:var(--gold);font-weight:600">(Best: 85%)</span></div>
     </div>
     <button class="btn-main" style="max-width:420px;margin:0 auto" onclick="document.getElementById('trophy-modal').classList.add('hidden')">Open Full Executive Debrief &rarr;</button>`;
   document.getElementById("trophy-modal").classList.remove("hidden");
@@ -2542,7 +2542,7 @@ function shareLinkedIn() {
 }
 
 function copyShare() {
-  const txt = `I just completed The KILL BUSYness Engine (${s.industry})!\n🏆 Profit: ₹${s.profit} Cr / ₹331 Cr Max\n⚡ Follow-Up Load: ${s.tax}% | 🌟 Credibility: ${s.brand}% | 🧭 Whitespace: ${s.ws}%\nPlay here: ${window.location.origin}${window.location.pathname}${s.teamCode ? '?team=' + encodeURIComponent(s.teamCode) : ''}`;
+  const txt = `I just completed The KILL BUSYness Engine (${s.industry})!\n🏆 Profit: ₹${s.profit} Cr / ₹331 Cr Max\n⚡ Follow-Up Load: ${s.tax}% | 🌟 Credibility: ${s.brand}% | 🧭 Reflection Space: ${s.ws}%\nPlay here: ${window.location.origin}${window.location.pathname}${s.teamCode ? '?team=' + encodeURIComponent(s.teamCode) : ''}`;
   navigator.clipboard.writeText(txt).then(() => alert("Executive Scorecard copied! Paste it into WhatsApp or LinkedIn."));
 }
 
@@ -2744,7 +2744,7 @@ function render() {
         <div class="delta-box ${r.dTax === 0 ? '' : (taxPos ? 'pos' : 'neg')}"><div class="dl">Follow-Up Load</div><div class="dv">${s.tax}%</div><span class="${r.dTax === 0 ? 'pill-neu' : (taxPos ? 'pill-pos' : 'pill-neg')}">${r.dTax > 0 ? '▲ +' : (r.dTax < 0 ? '▼ ' : '')}${r.dTax}%</span></div>
         <div class="delta-box ${r.dQual === 0 ? '' : (qualPos ? 'pos' : 'neg')}"><div class="dl">Competency Chain</div><div class="dv">${s.qual}%</div><span class="${r.dQual === 0 ? 'pill-neu' : (qualPos ? 'pill-pos' : 'pill-neg')}">${r.dQual > 0 ? '▲ +' : (r.dQual < 0 ? '▼ ' : '')}${r.dQual}%</span></div>
         <div class="delta-box ${r.dBrand === 0 ? '' : (brandPos ? 'pos' : 'neg')}"><div class="dl">Brand Credibility</div><div class="dv">${s.brand}%</div><span class="${r.dBrand === 0 ? 'pill-neu' : (brandPos ? 'pill-pos' : 'pill-neg')}">${r.dBrand > 0 ? '▲ +' : (r.dBrand < 0 ? '▼ ' : '')}${r.dBrand}%</span></div>
-        <div class="delta-box ${s.ws >= 50 ? 'pos' : (s.ws < 20 ? 'neg' : '')}"><div class="dl">CEO Whitespace</div><div class="dv">${s.ws}%</div><span class="${s.ws >= 50 ? 'pill-pos' : (s.ws < 20 ? 'pill-neg' : 'pill-neu')}">${s.ws >= 50 ? 'Clarity Dividend' : (s.ws < 20 ? 'Firefighting' : 'Target: 50%+')}</span></div>
+        <div class="delta-box ${s.ws >= 50 ? 'pos' : (s.ws < 20 ? 'neg' : '')}"><div class="dl">Reflection Space</div><div class="dv">${s.ws}%</div><span class="${s.ws >= 50 ? 'pill-pos' : (s.ws < 20 ? 'pill-neg' : 'pill-neu')}">${s.ws >= 50 ? 'Clarity Dividend' : (s.ws < 20 ? 'Firefighting' : 'Target: 50%+')}</span></div>
       </div>
       ${buildBalancedScorecardHTML()}
       ${buildChartsHTML()}
@@ -2777,7 +2777,7 @@ function render() {
       <h2>${verdict}${s.ceoName ? ` — ${s.ceoName}` : ''}</h2>
       <div class="bench-bar cert-printable">
         <div><div style="font-size:0.74rem;text-transform:uppercase;color:#93c5fd;font-weight:700">Your Performance vs. Exact Maximum Achievable (V5.0)</div><strong>₹${s.profit} Cr</strong> <span style="color:#e2e8f0">out of ₹331 Cr Max (${pctOfBest}%) &bull; Gap: ₹${Math.max(0, 331 - s.profit)} Cr &bull; ${prevRunText}</span></div>
-        <div style="font-size:0.86rem">Follow-Up: <strong>${s.tax}%</strong> &bull; Quality: <strong>${s.qual}%</strong> &bull; Credibility: <strong>${s.brand}%</strong> &bull; Whitespace: <strong>${s.ws}%</strong></div>
+        <div style="font-size:0.86rem">Follow-Up: <strong>${s.tax}%</strong> &bull; Quality: <strong>${s.qual}%</strong> &bull; Credibility: <strong>${s.brand}%</strong> &bull; Reflection Space: <strong>${s.ws}%</strong></div>
       </div>
       ${s.wrongs.length ? `<div style="background:var(--crimson-bg);border:1.5px solid var(--crimson-border);border-radius:12px;padding:16px 20px;margin-bottom:18px"><div style="font-size:0.76rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:var(--crimson);margin-bottom:8px">🔍 Counterfactual Analysis — Top ${Math.min(3, s.wrongs.length)} Decisions That Cost You The Most Profit</div>${[...s.wrongs].sort((a,b) => (b.costCr||0) - (a.costCr||0)).slice(0, 3).map((w, i) => `<div style="font-size:0.9rem;margin-bottom:5px"><strong>${i + 1}. Week ${w.wk} — ${w.title} <span style="color:var(--crimson)">(~₹${w.costCr || 3.5} Cr cost)</span>:</strong> ${w.impact}</div>`).join("")}</div>` : ""}
       ${buildChainBar()}
@@ -3027,7 +3027,7 @@ function submitWeek(salesOpp = 10, isAutoTimeout = false) {
     if (chosen.dTax) impParts.push(`Follow-Up ${chosen.dTax > 0 ? '+' : ''}${chosen.dTax}%`);
     if (chosen.dQual) impParts.push(`Quality ${chosen.dQual > 0 ? '+' : ''}${chosen.dQual}%`);
     if (chosen.dBrand) impParts.push(`Credibility ${chosen.dBrand > 0 ? '+' : ''}${chosen.dBrand}%`);
-    if (chosen.dWs) impParts.push(`Whitespace ${chosen.dWs > 0 ? '+' : ''}${chosen.dWs}%`);
+    if (chosen.dWs) impParts.push(`Reflection Space ${chosen.dWs > 0 ? '+' : ''}${chosen.dWs}%`);
     if (chosen.invCost) impParts.push(`Short-term investment ₹${chosen.invCost} Cr`);
     const lagNote = chosen.lagWk ? ` ⏳ Future Impact (Week ${chosen.lagWk}): ${chosen.ok ? 'Compounds positively downstream.' : 'Creates delayed operational friction/rework downstream.'}` : "";
     logic.push({
@@ -3062,8 +3062,8 @@ function submitWeek(salesOpp = 10, isAutoTimeout = false) {
   const reworkCost = delivered * ((100 - s.qual) / 100) * 1.2;
   const chaseCost = (s.tax / 100) * 6.0;
   const wsCost = s.ws < 20 ? 2.0 : (s.ws >= 50 ? -1.5 : 0);
-  if (s.ws < 20) logic.push({ cls: "bad", title: "Low CEO Whitespace Bottleneck (+₹2 Cr Cost)", text: "Whitespace below 20% forced reactive firefighting across leadership.", ch: "Ch 5 & 9 (Project Whitespace)" });
-  else if (s.ws >= 50) logic.push({ cls: "good", title: "Strategic Clarity Dividend (-₹1.5 Cr Overhead)", text: "50%+ CEO Whitespace eliminated reactive waste and sharpened execution.", ch: "Ch 5 (Mount Neverest)" });
+  if (s.ws < 20) logic.push({ cls: "bad", title: "Low Reflection Space Bottleneck (+₹2 Cr Cost)", text: "Reflection Space below 20% forced reactive firefighting across leadership.", ch: "Ch 5 & 9 (Reflection Space (Project Reflection Space))" });
+  else if (s.ws >= 50) logic.push({ cls: "good", title: "Strategic Clarity Dividend (-₹1.5 Cr Overhead)", text: "50%+ Reflection Space eliminated reactive waste and sharpened execution.", ch: "Ch 5 (Mount Neverest)" });
   const wkExp = Math.max(4, Math.round(8.0 + (delivered * 2.0) + reworkCost + chaseCost + (s.backlog * 1.5) + invExpense + wsCost + trapCost));
   const wkProfit = wkRev - wkExp;
   s.totRev += wkRev;
@@ -3172,7 +3172,7 @@ function submitWeek(salesOpp = 10, isAutoTimeout = false) {
     `Overload claimed ${missed} orders; a calm 'no' at intake protects both your people's peace and your brand's promise.`,
     `${missed} commitments drifted into backlog, my friend—expansion only compounds when intake respects real capacity.`,
     `Watch how ${missed} slipped orders immediately pulled Follow-Up back up, dear friend; restraint is the quiet guardian of flow.`,
-    `In a week of shocks, ${missed} missed deliveries remind us, my friend, that whitespace and margin are sacred.`,
+    `In a week of shocks, ${missed} missed deliveries remind us, my friend, that reflection space and margin are sacred.`,
     `This overload has visited us before, dear friend—${missed} missed orders cost far more in credibility than the revenue they promised.`,
     `${missed} orders went unfulfilled, my friend; wisdom is declining work your vessel cannot carry cleanly.`,
     `Even under competitive fire, dear friend, promising ${missed} orders beyond capacity only deepens the storm.`,
@@ -3220,9 +3220,9 @@ function submitWeek(salesOpp = 10, isAutoTimeout = false) {
       future: `Client perception: ${s.brand >= 90 ? "Trusted Market Leader" : s.brand >= 80 ? "Reliable Partner" : s.brand >= 70 ? "Acceptable Vendor" : s.brand >= 60 ? "Have to Manage Them" : s.brand >= 50 ? "Unreliable Supplier" : "Not Worth Doing Business With"}. Credibility directly sets your pricing power (currently ₹${unitPrice.toFixed(2)} Cr/order). Every +10% Credibility adds +2% revenue on every future order.`
     },
     {
-      k: `CEO Whitespace (${prevWs}% → ${s.ws}%)`,
+      k: `Reflection Space (${prevWs}% → ${s.ws}%)`,
       why: s.ws > prevWs ? `Expanded by +${s.ws - prevWs}% by delegating cleanly and cutting busywork.` : s.ws < prevWs ? `Shrank by ${s.ws - prevWs}% as reactive work crowded your calendar.` : `Held steady at ${s.ws}%.`,
-      future: s.ws < 20 ? `WARNING: Below 20% Whitespace adds +₹2 Cr/week in firefighting overhead and leaves zero buffer for market shocks.` : s.ws >= 50 ? `STRONG: 50%+ Whitespace earns a -₹1.5 Cr/week Strategic Clarity Dividend every week.` : `Push toward 50%+ Whitespace to unlock the -₹1.5 Cr/week Strategic Clarity Dividend.`
+      future: s.ws < 20 ? `WARNING: Below 20% Reflection Space adds +₹2 Cr/week in firefighting overhead and leaves zero buffer for market shocks.` : s.ws >= 50 ? `STRONG: 50%+ Reflection Space earns a -₹1.5 Cr/week Strategic Clarity Dividend every week.` : `Push toward 50%+ Reflection Space to unlock the -₹1.5 Cr/week Strategic Clarity Dividend.`
     }
   ];
 
