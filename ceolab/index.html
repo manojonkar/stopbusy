@@ -2544,32 +2544,47 @@ function getShareUrl() {
   if (path.includes("minilab")) return "https://www.stopbusy.com/minilab/";
   return "https://www.KILLBUSYness.com/ceolab";
 }
+function getDraftA() {
+  const url = getShareUrl();
+  return `Just completed the KILL BUSYness Executive Simulation — and I genuinely enjoyed it!\n\nIt's a sharp, eye-opening leadership mirror that shows how everyday "sensible" habits quietly create follow-up overload, rework, and firefighting — and what it really takes to build a calm, High-Performance Organization.\n\nWorth 15 minutes of your week. Try it out and see how your leadership instincts hold up:\n${url}`;
+}
+function getDraftB() {
+  const url = getShareUrl();
+  return `I just completed the KILL BUSYness Executive Simulation (based on Kill BUSYness: Build High-Performance Organizations by Manoj Onkar).\n\nWhat made it genuinely valuable — and surprisingly fun — was seeing how small, well-intentioned leadership shortcuts quietly compound into a "Chase Machine," while disciplined ownership, quality, and reflection space transform the entire organization.\n\nIf you lead a business or a core team, I highly recommend experiencing it yourself (and sharing it with your leadership team for a 30-minute debrief):\n${url}\n\n#KillBUSYness #HighPerformanceOrganizations #ExecutiveLeadership #NoFollowUp`;
+}
+function loadShareDraft(which) {
+  const box = document.getElementById("share-msg-box");
+  if (!box) return;
+  box.value = which === "B" ? getDraftB() : getDraftA();
+}
+function getEditedShareMsg(fallbackDraft) {
+  const box = document.getElementById("share-msg-box");
+  const val = box ? box.value.trim() : "";
+  return val || (fallbackDraft === "B" ? getDraftB() : getDraftA());
+}
 function shareWhatsApp(ev) {
   if (!isHumanShareAllowed(ev)) return;
-  const url = getShareUrl();
-  const msg = `Just completed the KILL BUSYness Executive Simulation — and I genuinely enjoyed it!\n\nIt's a sharp, eye-opening leadership mirror that shows how everyday "sensible" habits quietly create follow-up overload, rework, and firefighting — and what it really takes to build a calm, High-Performance Organization.\n\nWorth 15 minutes of your week. Try it out and see how your leadership instincts hold up:\n${url}`;
+  const msg = getEditedShareMsg("A");
   window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
 }
 function shareLinkedIn(ev) {
   if (!isHumanShareAllowed(ev)) return;
   const url = getShareUrl();
-  const post = `I just completed the KILL BUSYness Executive Simulation (based on Kill BUSYness: Build High-Performance Organizations by Manoj Onkar).\n\nWhat made it genuinely valuable — and surprisingly fun — was seeing how small, well-intentioned leadership shortcuts quietly compound into a "Chase Machine," while disciplined ownership, quality, and reflection space transform the entire organization.\n\nIf you lead a business or a core team, I highly recommend experiencing it yourself (and sharing it with your leadership team for a 30-minute debrief):\n${url}\n\n#KillBUSYness #HighPerformanceOrganizations #ExecutiveLeadership #NoFollowUp`;
+  const post = getEditedShareMsg("B");
   try { navigator.clipboard.writeText(post); } catch (e) {}
   window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`, "_blank", "noopener");
-  alert("Your LinkedIn post text has been copied! Paste it into LinkedIn (and attach your A5 Certificate if you like).");
+  alert("Your edited LinkedIn post has been copied! Paste it into LinkedIn (and attach your A5 Certificate if you like).");
 }
 function shareEmail(ev) {
   if (!isHumanShareAllowed(ev)) return;
-  const url = getShareUrl();
   const subj = "I just tried the KILL BUSYness Executive Simulation — worth 15 minutes!";
-  const body = `I just completed the KILL BUSYness Executive Simulation (based on Kill BUSYness: Build High-Performance Organizations by Manoj Onkar).\n\nWhat made it genuinely valuable — and surprisingly fun — was seeing how small, well-intentioned leadership shortcuts quietly compound into a "Chase Machine," while disciplined ownership, quality, and reflection space transform the entire organization.\n\nIf you lead a business or a core team, I highly recommend experiencing it yourself (and sharing it with your leadership team for a 30-minute debrief):\n${url}`;
+  const body = getEditedShareMsg("B");
   window.location.href = `mailto:?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
 }
 function copyShare(ev) {
   if (!isHumanShareAllowed(ev)) return;
-  const url = getShareUrl();
-  const txt = `Just completed the KILL BUSYness Executive Simulation — and I genuinely enjoyed it!\n\nIt's a sharp, eye-opening leadership mirror that shows how everyday "sensible" habits quietly create follow-up overload, rework, and firefighting — and what it really takes to build a calm, High-Performance Organization.\n\nTry it out here: ${url}`;
-  navigator.clipboard.writeText(txt).then(() => alert("Share message copied (no scores included)! Paste it anywhere or attach your A5 Certificate."));
+  const txt = getEditedShareMsg("A");
+  navigator.clipboard.writeText(txt).then(() => alert("Your share message has been copied! Paste it anywhere or attach your A5 Certificate."));
 }
 
 function createTeamLink() {
@@ -2874,7 +2889,17 @@ function render() {
           <strong>Want to go deeper?</strong> Visit <a href="https://www.KILLBUSYness.com" target="_blank" rel="noopener" style="color:#fde68a;font-weight:700">www.KILLBUSYness.com</a> to access the <strong>eBook</strong>, <strong>Audiobook</strong>, <strong>Organizational BUSYness Audit</strong>, and executive transformation resources.
         </div>
       </div>
-      <div style="font-size:0.84rem;color:var(--muted);margin-top:14px;margin-bottom:-8px">✨ <strong>Share your experience</strong> (no scores are ever shared) — and feel free to attach your A5 Certificate!</div>
+      <div style="background:var(--subtle);border:1.5px solid var(--border-strong);border-radius:12px;padding:16px 18px;margin-top:16px">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+          <strong style="font-size:0.86rem;color:var(--navy)">✨ Personalize &amp; Share Your Experience (No Scores Shared)</strong>
+          <div style="display:flex;gap:6px">
+            <button type="button" class="btn-sec" style="padding:5px 10px;font-size:0.78rem" onclick="loadShareDraft('A')">WhatsApp Draft</button>
+            <button type="button" class="btn-sec" style="padding:5px 10px;font-size:0.78rem" onclick="loadShareDraft('B')">LinkedIn / Email Draft</button>
+          </div>
+        </div>
+        <textarea id="share-msg-box" rows="5" style="width:100%;padding:10px 12px;border:1.5px solid var(--border-strong);border-radius:8px;font-family:inherit;font-size:0.88rem;line-height:1.45;background:var(--bg);color:var(--text);resize:vertical">${getDraftA()}</textarea>
+        <div style="font-size:0.78rem;color:var(--muted);margin-top:5px">Edit your message above as you like, then click a share button below (and feel free to attach your A5 Certificate!).</div>
+      </div>
       <div class="btn-row">
         <button class="btn-main" onclick="init(true)">${s.profit >= 331 ? "Play Again (Maximum Achieved!)" : `Play Again &amp; Beat ₹${Math.max(331, s.profit)} Cr`}</button>
         <button class="btn-sec" onclick="window.print()">🖨 Download A5 Certificate</button>
