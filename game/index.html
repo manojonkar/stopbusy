@@ -215,7 +215,8 @@ th { font-size: 0.74rem; text-transform: uppercase; color: var(--muted); backgro
 @media (min-width: 1024px) {
   body { font-size: 16.5px; }
   .screen { padding: 36px 44px; }
-  .lever-grid { grid-template-columns: repeat(3, 1fr); }
+  .lever-grid { grid-template-columns: repeat(2, 1fr); }
+  .lever-grid .lever:first-child { grid-column: 1 / -1; }
   .brief-txt { font-size: 1.16rem; }
   .monk-quote { font-size: 1.42rem; }
 }
