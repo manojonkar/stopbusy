@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>The KILL BUSYness CEO Lab (V6.0) — HPO Scorecard Simulation</title>
+<title>The KILL BUSYness CEO Lab — HPO Scorecard Simulation</title>
 <base href="/game/">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
 <style>
@@ -2580,7 +2580,7 @@ function shareLinkedIn(ev) {
   const post = getEditedShareMsg("B");
   try { navigator.clipboard.writeText(post); } catch (e) {}
   window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`, "_blank", "noopener");
-  alert("Your edited LinkedIn post has been copied! Paste it into LinkedIn (and attach your A5 Certificate if you like).");
+  alert("Your edited LinkedIn post has been copied! Paste it into LinkedIn (and attach your Certificate if you like).");
 }
 function shareEmail(ev) {
   if (!isHumanShareAllowed(ev)) return;
@@ -2591,7 +2591,7 @@ function shareEmail(ev) {
 function copyShare(ev) {
   if (!isHumanShareAllowed(ev)) return;
   const txt = getEditedShareMsg("A");
-  navigator.clipboard.writeText(txt).then(() => alert("Your share message has been copied! Paste it anywhere or attach your A5 Certificate."));
+  navigator.clipboard.writeText(txt).then(() => alert("Your share message has been copied! Paste it anywhere or attach your Certificate."));
 }
 
 function createTeamLink() {
@@ -2613,7 +2613,7 @@ async function saveFeedback() {
   const rate = document.getElementById("fb-rate").value;
   if (!note) { alert("Please enter a brief note or 'aha!' moment first."); return; }
   const ok = await pushRunToSupabase(note, +rate);
-  document.getElementById("fb-status").textContent = ok ? `✓ Thank you! Feedback (${rate}/5) saved to live cohort dashboard.` : "⚠️ Could not save feedback — please check connection or database setup.";
+  document.getElementById("fb-status").textContent = ok ? `✓ Thank you! Your feedback (${rate}/5) has been recorded.` : "⚠️ Could not save feedback — please check your internet connection.";
 }
 
 // 4-Min Decision / 1-Min Report Timer + Worst-Option Default + 3-Pause System
@@ -2787,7 +2787,7 @@ function render() {
         <div><div style="font-size:0.72rem;text-transform:uppercase;color:#93c5fd;font-weight:700">Week ${s.wk} Accomplishment vs. Maximum Possible</div><strong>Net Profit: ₹${r.wkProfit} Cr</strong> <span style="color:#e2e8f0">(Rev: ₹${r.wkRev} Cr − Exp: ₹${r.wkExp} Cr) &bull; ${r.pctMax}% of ₹${r.maxPossible} Cr Max</span></div>
         <div style="text-align:right;font-size:0.84rem;color:#fde68a;font-weight:700">
           <div>${r.delivered} / ${r.demand} Orders Delivered</div>
-          <div style="font-size:0.76rem;color:#cbd5e1;font-weight:600">Max Sales Opp (100% Cred): ${r.maxSalesOpp} &bull; Missed Sales Opp: <span style="color:${r.missedSalesOpp > 0 ? '#fca5a5' : '#86efac'}">${r.missedSalesOpp}</span></div>
+          <div style="font-size:0.76rem;color:#cbd5e1;font-weight:600">Max Sales Opp: ${r.maxSalesOpp} &bull; Missed Sales Opp: <span style="color:${r.missedSalesOpp > 0 ? '#fca5a5' : '#86efac'}">${r.missedSalesOpp}</span></div>
         </div>
       </div>
       ${buildChainBar()}
@@ -2829,7 +2829,7 @@ function render() {
       <span class="kicker">10-Week Executive Debrief • ${s.industry}</span>
       <h2>${verdict}${s.ceoName ? ` — ${s.ceoName}` : ''}</h2>
       <div class="bench-bar cert-printable">
-        <div><div style="font-size:0.74rem;text-transform:uppercase;color:#93c5fd;font-weight:700">Your Performance vs. Exact Maximum Achievable (V5.0)</div><strong>₹${s.profit} Cr</strong> <span style="color:#e2e8f0">out of ₹331 Cr Max (${pctOfBest}%) &bull; Gap: ₹${Math.max(0, 331 - s.profit)} Cr &bull; ${prevRunText}</span></div>
+        <div><div style="font-size:0.74rem;text-transform:uppercase;color:#93c5fd;font-weight:700">Your Performance vs. Maximum Achievable</div><strong>₹${s.profit} Cr</strong> <span style="color:#e2e8f0">out of ₹331 Cr Max (${pctOfBest}%) &bull; Gap: ₹${Math.max(0, 331 - s.profit)} Cr &bull; ${prevRunText}</span></div>
         <div style="font-size:0.86rem">Follow-Up: <strong>${s.tax}%</strong> &bull; Quality: <strong>${s.qual}%</strong> &bull; Credibility: <strong>${s.brand}%</strong> &bull; Reflection Space: <strong>${s.ws}%</strong><br><span style="color:#fde68a">Max Sales Opp: <strong>${s.history.reduce((a,h)=>a+(h.maxSalesOpp||0),0)}</strong> &bull; Missed Sales Opp: <strong>${s.history.reduce((a,h)=>a+(h.missedSalesOpp||0),0)}</strong></span></div>
       </div>
       ${s.wrongs.length ? `<div style="background:var(--crimson-bg);border:1.5px solid var(--crimson-border);border-radius:12px;padding:16px 20px;margin-bottom:18px"><div style="font-size:0.76rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:var(--crimson);margin-bottom:8px">🔍 Counterfactual Analysis — Top ${Math.min(3, s.wrongs.length)} Decisions That Cost You The Most Profit</div>${[...s.wrongs].sort((a,b) => (b.costCr||0) - (a.costCr||0)).slice(0, 3).map((w, i) => `<div style="font-size:0.9rem;margin-bottom:5px"><strong>${i + 1}. Week ${w.wk} — ${w.title} <span style="color:var(--crimson)">(~₹${w.costCr || 3.5} Cr cost)</span>:</strong> ${w.impact}</div>`).join("")}</div>` : ""}
@@ -2904,18 +2904,18 @@ function render() {
       </div>
       <div style="background:var(--subtle);border:1.5px solid var(--border-strong);border-radius:12px;padding:16px 18px;margin-top:16px">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
-          <strong style="font-size:0.86rem;color:var(--navy)">✨ Personalize &amp; Share Your Experience (No Scores Shared)</strong>
+          <strong style="font-size:0.86rem;color:var(--navy)">✨ Personalize &amp; Share Your Experience</strong>
           <div style="display:flex;gap:6px">
             <button type="button" class="btn-sec" style="padding:5px 10px;font-size:0.78rem" onclick="loadShareDraft('A')">WhatsApp Draft</button>
             <button type="button" class="btn-sec" style="padding:5px 10px;font-size:0.78rem" onclick="loadShareDraft('B')">LinkedIn / Email Draft</button>
           </div>
         </div>
         <textarea id="share-msg-box" rows="5" style="width:100%;padding:10px 12px;border:1.5px solid var(--border-strong);border-radius:8px;font-family:inherit;font-size:0.88rem;line-height:1.45;background:var(--bg);color:var(--text);resize:vertical">${getDraftA()}</textarea>
-        <div style="font-size:0.78rem;color:var(--muted);margin-top:5px">Edit your message above as you like, then click a share button below (and feel free to attach your A5 Certificate!).</div>
+        <div style="font-size:0.78rem;color:var(--muted);margin-top:5px">Edit your message above as you like, then click a share button below (and feel free to attach your Certificate!).</div>
       </div>
       <div class="btn-row">
         <button class="btn-main" onclick="init(true)">${s.profit >= 331 ? "Play Again (Maximum Achieved!)" : `Play Again &amp; Beat ₹${Math.max(331, s.profit)} Cr`}</button>
-        <button class="btn-sec" onclick="window.print()">🖨 Download A5 Certificate</button>
+        <button class="btn-sec" onclick="window.print()">🖨 Download Certificate</button>
         <button class="btn-sec" onclick="shareWhatsApp(event)">💬 Share on WhatsApp</button>
         <button class="btn-sec" onclick="shareLinkedIn(event)">💼 Share on LinkedIn</button>
         <button class="btn-sec" onclick="shareEmail(event)">✉️ Share via Email</button>
