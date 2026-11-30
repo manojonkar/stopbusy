@@ -2554,9 +2554,25 @@ function render() {
       ${s.wrongs.length ? `<div style="background:var(--crimson-bg);border:1.5px solid var(--crimson-border);border-radius:12px;padding:16px 20px;margin-bottom:18px"><div style="font-size:0.76rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:var(--crimson);margin-bottom:8px">🔍 Counterfactual Analysis — Top ${Math.min(3, s.wrongs.length)} Decisions That Cost You The Most Profit</div>${[...s.wrongs].sort((a,b) => (b.costCr||0) - (a.costCr||0)).slice(0, 3).map((w, i) => `<div style="font-size:0.9rem;margin-bottom:5px"><strong>${i + 1}. Week ${w.wk} — ${w.title} <span style="color:var(--crimson)">(~₹${w.costCr || 3.5} Cr cost)</span>:</strong> ${w.impact}</div>`).join("")}</div>` : ""}
       ${buildChainBar()}
       ${buildChartsHTML()}
-      <div class="debrief-cols">
-        <div class="debrief-col right-col"><h3>▲ What You Did Right &amp; How It Helped</h3>${s.rights.length ? `<div class="rights-grid">${s.rights.map(x => `<div class="d-entry"><strong>W${x.wk}: ${x.title}</strong><span>${x.impact}</span>${x.ch ? `<br><span class="ch-tag">${x.ch}</span>` : ''}</div>`).join("")}</div>` : '<p style="color:var(--muted)">Try replaying with stricter Version 2.0 standards.</p>'}</div>
-        <div class="debrief-col fix-col"><h3>▼ What Could Be Done Differently &amp; Chapter Guide</h3>${s.wrongs.length ? s.wrongs.map(x => `<div class="d-entry"><strong>W${x.wk}: ${x.title}</strong><span>${x.impact}</span>${x.ch ? `<br><span class="ch-tag">Read: ${x.ch}</span>` : ''}</div>`).join("") : '<p style="color:var(--emerald)">Exceptional discipline across all 10 weeks!</p>'}</div>
+      <div class="debrief-cols" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+        <div class="debrief-col right-col">
+          <h3>▲ What You Did Right &amp; How It Helped</h3>
+          ${s.rights.length ? `
+            <p style="font-size:0.9rem;color:var(--muted);margin-bottom:10px">You made <strong>${s.rights.length} / 40</strong> High-Performance leadership calls that strengthened ownership, quality, and clarity.</p>
+            <div class="rights-grid">${s.rights.slice(0, 2).map(x => `<div class="d-entry"><strong>W${x.wk}: ${x.title}</strong><span>${x.impact}</span>${x.ch ? `<br><span class="ch-tag">${x.ch}</span>` : ''}</div>`).join("")}</div>
+            ${s.rights.length > 2 ? `<div id="more-rights" class="hidden" style="margin-top:8px"><div class="rights-grid">${s.rights.slice(2).map(x => `<div class="d-entry"><strong>W${x.wk}: ${x.title}</strong><span>${x.impact}</span>${x.ch ? `<br><span class="ch-tag">${x.ch}</span>` : ''}</div>`).join("")}</div></div>
+            <button class="btn-sec" style="margin-top:10px;padding:7px 14px;font-size:0.82rem" onclick="const el=document.getElementById('more-rights');const open=!el.classList.toggle('hidden');this.textContent=open?'Show Less ▴':'Know More — View All ${s.rights.length} Decisions ▾'">Know More — View All ${s.rights.length} Decisions ▾</button>` : ''}
+          ` : '<p style="color:var(--muted)">Try replaying with stricter Version 2.0 standards.</p>'}
+        </div>
+        <div class="debrief-col fix-col">
+          <h3>▼ What Could Be Done Differently &amp; Chapter Guide</h3>
+          ${s.wrongs.length ? `
+            <p style="font-size:0.9rem;color:var(--muted);margin-bottom:10px"><strong>${s.wrongs.length}</strong> decisions added follow-up friction, rework, or delayed drag. Here are the key opportunities:</p>
+            ${s.wrongs.slice(0, 2).map(x => `<div class="d-entry"><strong>W${x.wk}: ${x.title}</strong><span>${x.impact}</span>${x.ch ? `<br><span class="ch-tag">Read: ${x.ch}</span>` : ''}</div>`).join("")}
+            ${s.wrongs.length > 2 ? `<div id="more-wrongs" class="hidden" style="margin-top:8px">${s.wrongs.slice(2).map(x => `<div class="d-entry"><strong>W${x.wk}: ${x.title}</strong><span>${x.impact}</span>${x.ch ? `<br><span class="ch-tag">Read: ${x.ch}</span>` : ''}</div>`).join("")}</div>
+            <button class="btn-sec" style="margin-top:10px;padding:7px 14px;font-size:0.82rem" onclick="const el=document.getElementById('more-wrongs');const open=!el.classList.toggle('hidden');this.textContent=open?'Show Less ▴':'Know More — View All ${s.wrongs.length} Decisions ▾'">Know More — View All ${s.wrongs.length} Decisions ▾</button>` : ''}
+          ` : '<p style="color:var(--emerald)">Exceptional discipline across all 10 weeks!</p>'}
+        </div>
       </div>
       <div style="margin:16px 0">
         <strong style="font-size:0.86rem;text-transform:uppercase;color:var(--navy)">Explore Kill BUSYness Principles (Click to Read):</strong>
