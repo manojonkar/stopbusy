@@ -2784,7 +2784,10 @@ function render() {
       </div>
       <div class="max-bar">
         <div><div style="font-size:0.72rem;text-transform:uppercase;color:#93c5fd;font-weight:700">Week ${s.wk} Accomplishment vs. Maximum Possible</div><strong>Net Profit: ₹${r.wkProfit} Cr</strong> <span style="color:#e2e8f0">(Rev: ₹${r.wkRev} Cr − Exp: ₹${r.wkExp} Cr) &bull; ${r.pctMax}% of ₹${r.maxPossible} Cr Max</span></div>
-        <div style="font-size:0.86rem;color:#fde68a;font-weight:700">${r.delivered} / ${r.demand} Orders Delivered</div>
+        <div style="text-align:right;font-size:0.84rem;color:#fde68a;font-weight:700">
+          <div>${r.delivered} / ${r.demand} Orders Delivered</div>
+          <div style="font-size:0.76rem;color:#cbd5e1;font-weight:600">Max Sales Opp (100% Cred): ${r.maxSalesOpp} &bull; Missed Sales Opp: <span style="color:${r.missedSalesOpp > 0 ? '#fca5a5' : '#86efac'}">${r.missedSalesOpp}</span></div>
+        </div>
       </div>
       ${buildChainBar()}
       <div class="delta-grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
@@ -2826,7 +2829,7 @@ function render() {
       <h2>${verdict}${s.ceoName ? ` — ${s.ceoName}` : ''}</h2>
       <div class="bench-bar cert-printable">
         <div><div style="font-size:0.74rem;text-transform:uppercase;color:#93c5fd;font-weight:700">Your Performance vs. Exact Maximum Achievable (V5.0)</div><strong>₹${s.profit} Cr</strong> <span style="color:#e2e8f0">out of ₹331 Cr Max (${pctOfBest}%) &bull; Gap: ₹${Math.max(0, 331 - s.profit)} Cr &bull; ${prevRunText}</span></div>
-        <div style="font-size:0.86rem">Follow-Up: <strong>${s.tax}%</strong> &bull; Quality: <strong>${s.qual}%</strong> &bull; Credibility: <strong>${s.brand}%</strong> &bull; Reflection Space: <strong>${s.ws}%</strong></div>
+        <div style="font-size:0.86rem">Follow-Up: <strong>${s.tax}%</strong> &bull; Quality: <strong>${s.qual}%</strong> &bull; Credibility: <strong>${s.brand}%</strong> &bull; Reflection Space: <strong>${s.ws}%</strong><br><span style="color:#fde68a">Max Sales Opp: <strong>${s.history.reduce((a,h)=>a+(h.maxSalesOpp||0),0)}</strong> &bull; Missed Sales Opp: <strong>${s.history.reduce((a,h)=>a+(h.missedSalesOpp||0),0)}</strong></span></div>
       </div>
       ${s.wrongs.length ? `<div style="background:var(--crimson-bg);border:1.5px solid var(--crimson-border);border-radius:12px;padding:16px 20px;margin-bottom:18px"><div style="font-size:0.76rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:var(--crimson);margin-bottom:8px">🔍 Counterfactual Analysis — Top ${Math.min(3, s.wrongs.length)} Decisions That Cost You The Most Profit</div>${[...s.wrongs].sort((a,b) => (b.costCr||0) - (a.costCr||0)).slice(0, 3).map((w, i) => `<div style="font-size:0.9rem;margin-bottom:5px"><strong>${i + 1}. Week ${w.wk} — ${w.title} <span style="color:var(--crimson)">(~₹${w.costCr || 3.5} Cr cost)</span>:</strong> ${w.impact}</div>`).join("")}</div>` : ""}
       ${buildChainBar()}
@@ -2858,7 +2861,7 @@ function render() {
         <div id="gloss-box" class="gloss-box hidden"></div>
       </div>
       <h3 style="margin:26px 0 10px;font-family:var(--serif);font-size:1.25rem;color:var(--navy);border-top:2px solid var(--border);padding-top:18px">📊 10-Week Financial &amp; KPI Performance Summary</h3>
-      <div style="overflow-x:auto"><table><thead><tr><th>Wk</th><th>Focus</th><th>Delivered</th><th>Missed</th><th>Follow-Up</th><th>Quality</th><th>Credibility</th><th>Revenue</th><th>Expense</th><th>Net Profit</th></tr></thead><tbody>${s.history.map(h => `<tr><td>W${h.wk}</td><td>${h.focus}</td><td>${h.delivered}</td><td style="color:${(h.missed||0)>0?'var(--crimson)':'var(--emerald)'};font-weight:700">${h.missed || 0}</td><td>${h.tax}%</td><td>${h.qual}%</td><td>${h.brand}%</td><td>₹${h.wkRev} Cr</td><td>₹${h.wkExp} Cr</td><td><strong>₹${h.wkProfit} Cr</strong></td></tr>`).join("")}</tbody></table></div>
+      <div style="overflow-x:auto"><table><thead><tr><th>Wk</th><th>Focus</th><th>Max Sales Opp</th><th>Delivered</th><th>Missed Sales Opp</th><th>Backlog</th><th>Follow-Up</th><th>Quality</th><th>Credibility</th><th>Revenue</th><th>Expense</th><th>Net Profit</th></tr></thead><tbody>${s.history.map(h => `<tr><td>W${h.wk}</td><td>${h.focus}</td><td>${h.maxSalesOpp ?? '-'}</td><td>${h.delivered}</td><td style="color:${(h.missedSalesOpp||0)>0?'var(--crimson)':'var(--emerald)'};font-weight:700">${h.missedSalesOpp ?? '-'}</td><td style="color:${(h.missed||0)>0?'var(--crimson)':'var(--emerald)'}">${h.missed || 0}</td><td>${h.tax}%</td><td>${h.qual}%</td><td>${h.brand}%</td><td>₹${h.wkRev} Cr</td><td>₹${h.wkExp} Cr</td><td><strong>₹${h.wkProfit} Cr</strong></td></tr>`).join("")}<tr style="background:var(--subtle);font-weight:800;border-top:2px solid var(--border-strong)"><td colspan="2">TOTAL</td><td>${s.history.reduce((a,h)=>a+(h.maxSalesOpp||0),0)}</td><td>${s.history.reduce((a,h)=>a+(h.delivered||0),0)}</td><td style="color:var(--crimson)">${s.history.reduce((a,h)=>a+(h.missedSalesOpp||0),0)}</td><td>${s.history.reduce((a,h)=>a+(h.missed||0),0)}</td><td>${s.tax}%</td><td>${s.qual}%</td><td>${s.brand}%</td><td>₹${s.totRev} Cr</td><td>₹${s.totExp} Cr</td><td>₹${s.profit} Cr</td></tr></tbody></table></div>
       <div style="background:var(--gold-bg);border:1.5px solid var(--gold-border);border-left:5px solid var(--gold);border-radius:12px;padding:18px 20px;margin:20px 0">
         <div style="font-size:0.82rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:var(--navy);margin-bottom:8px">📝 Monday Morning Commitment &amp; Core Team Debrief</div>
         <p style="font-size:0.9rem;color:var(--muted);margin-bottom:10px">Your simulation is over. Your company opens on Monday. Write down your commitments:</p>
@@ -3053,6 +3056,8 @@ function submitWeek(salesOpp = 10, isAutoTimeout = false) {
     if (best.dBrand) optBrand = Math.max(15, Math.min(100, optBrand + best.dBrand));
   });
   const baseCap = baseCapFor(s.wk);
+  const SWINGS_WK = [0, 0.10, 0.20, -0.10, 0, 0.20, 0.10, -0.10, -0.20, 0.20];
+  const maxSalesOpp = Math.max(3, Math.round(baseCap * (1 + (SWINGS_WK[s.wk - 1] || 0)) * 1.60));
   const optCap = Math.max(2, Math.floor(baseCap * (1 - optTax / 100)));
   const optMult = (optBrand + 3) >= 85 ? 2.4 : (optBrand + 3) >= 68 ? 1.5 : 0.7;
   // maxPossible computed below using full P&L
@@ -3287,9 +3292,12 @@ function submitWeek(salesOpp = 10, isAutoTimeout = false) {
     }
   ];
 
+  const missedSalesOpp = Math.max(0, maxSalesOpp - delivered);
   s.totMissed = (s.totMissed || 0) + missed;
-  s.history.push({ wk: s.wk, focus: W.focus, delivered, missed, backlog: s.backlog, tax: s.tax, qual: s.qual, brand: s.brand, wkRev, wkExp, wkProfit, maxPossible, timedOut: !!isAutoTimeout });
-  s.lastReview = { wkRev, wkExp, wkProfit, maxPossible, pctMax, delivered, demand, dTax: s.tax - prevTax, dQual: s.qual - prevQual, dBrand: s.brand - prevBrand, logic, monk, dashReport, timedOut: !!isAutoTimeout };
+  s.totMaxSalesOpp = (s.totMaxSalesOpp || 0) + maxSalesOpp;
+  s.totMissedSalesOpp = (s.totMissedSalesOpp || 0) + missedSalesOpp;
+  s.history.push({ wk: s.wk, focus: W.focus, delivered, missed, backlog: s.backlog, maxSalesOpp, missedSalesOpp, tax: s.tax, qual: s.qual, brand: s.brand, wkRev, wkExp, wkProfit, maxPossible, timedOut: !!isAutoTimeout });
+  s.lastReview = { wkRev, wkExp, wkProfit, maxPossible, pctMax, delivered, demand, maxSalesOpp, missedSalesOpp, dTax: s.tax - prevTax, dQual: s.qual - prevQual, dBrand: s.brand - prevBrand, logic, monk, dashReport, timedOut: !!isAutoTimeout };
 
   if (missed > 0) sfxWarn(); else sfxGood();
   s.phase = "review";
