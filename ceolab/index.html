@@ -361,6 +361,12 @@ body:not([data-theme="dark"]) .brief-box { background: linear-gradient(135deg, #
 
 <div class="modal-overlay hidden" id="trophy-modal"><div class="modal-box" id="trophy-content"></div></div>
 
+<footer class="global-portal-bar" style="max-width:1360px;margin:0 auto 28px;padding:12px 20px;text-align:center;font-size:0.84rem;color:var(--muted);border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px">
+  <span>🌐 Portal: <a href="https://www.KILLBUSYness.com" target="_blank" rel="noopener" style="color:var(--sapphire);font-weight:700;text-decoration:none">www.KILLBUSYness.com</a></span>
+  <span style="opacity:0.4">|</span>
+  <span>📱 App: <a href="https://app.KILLBUSYness.com" target="_blank" rel="noopener" style="color:var(--sapphire);font-weight:700;text-decoration:none">https://app.KILLBUSYness.com</a> <em style="font-style:normal;color:var(--muted)">(Downloadable via Chrome &amp; Safari)</em></span>
+</footer>
+
 <script>
 const STORAGE_KEY = "kbe_v6_ceolab_save";
 const SB_URL = "https://oictzdcrdqgwawezwjzr.supabase.co";
@@ -402,14 +408,14 @@ async function pushRunToSupabase(note = "", rating = null) {
 }
 const RUNS_KEY = "kbe_v6_ceolab_runs";
 const GLOSSARY = {
-  "NFR (No Follow-Up Required)": "The ultimate operational standard (Ch 8): a commitment made is a commitment honoured, so nobody has to chase it. It scales from Leader (NFRL) to Team (NFRT), Department (NFRD), Company (NFRC) and Ecosystem (NFRE), and puts the Chase Machine out of work.",
-  "The Competency Chain": "Seven links, one causal chain (Ch 4): Recruitment → Training → Promotion → Sales → Delivery → Brand → Future. A weak link damages everything downstream of it.",
-  "CEO's Representative": "Closing the Competency Chain (Ch 4.h): every manager and supervisor acts on the CEO's behalf and decides for the whole company, not for one department's convenience.",
-  "Reflection Space (Project Reflection Space)": "Phase 3 of the First 90 Days (Ch 9): taking back 50% of the leadership calendar from habitual busyness and protecting it for deep strategic thinking.",
-  "Mount Neverest": "Recurring, dedicated leadership reflection days (Ch 5 & 10), so that the organization never mistakes achievement for arrival.",
-  "The Three Silences": "Silence of the Soul (missing purpose), Silence of the Heart (compliance instead of care), and Silence of the Head (suppressed independent thinking) — Intro & Ch 1.",
-  "Chase Machine": "The people, meetings and trackers that exist mainly to chase commitments already made (Ch 1).",
-  "Follow-Up Load": "The share of delivery capacity lost to chasing. The lower it is, the more orders you can deliver."
+  "NFR (No Follow-Up Required)": { txt: "The ultimate operational standard (Ch 8): a commitment made is a commitment honoured, so nobody has to chase it. It scales from Leader (NFRL) to Team (NFRT), Department (NFRD), Company (NFRC) and Ecosystem (NFRE), and puts the Chase Machine out of work.", ch: "Chapter 8", url: "https://www.KILLBUSYness.com/read/8" },
+  "The Competency Chain": { txt: "Seven links, one causal chain (Ch 4): Recruitment → Training → Promotion → Sales → Delivery → Brand → Future. A weak link damages everything downstream of it.", ch: "Chapter 4", url: "https://www.KILLBUSYness.com/read/4" },
+  "CEO's Representative": { txt: "Closing the Competency Chain (Ch 4.h): every manager and supervisor acts on the CEO's behalf and decides for the whole company, not for one department's convenience.", ch: "Chapter 4", url: "https://www.KILLBUSYness.com/read/4" },
+  "Reflection Space": { txt: "Phase 3 of the First 90 Days (Ch 9): taking back 50% of the leadership calendar from habitual busyness and protecting it for deep strategic thinking.", ch: "Chapter 9", url: "https://www.KILLBUSYness.com/read/9" },
+  "Mount Neverest": { txt: "Recurring, dedicated leadership reflection days (Ch 5 & 10), so that the organization never mistakes achievement for arrival.", ch: "Chapter 5", url: "https://www.KILLBUSYness.com/read/5" },
+  "The Three Silences": { txt: "Silence of the Soul (missing purpose), Silence of the Heart (compliance instead of care), and Silence of the Head (suppressed independent thinking) — Intro & Ch 1.", ch: "Chapter 1", url: "https://www.KILLBUSYness.com/read/1" },
+  "Chase Machine": { txt: "The people, meetings and trackers that exist mainly to chase commitments already made (Ch 1).", ch: "Chapter 1", url: "https://www.KILLBUSYness.com/read/1" },
+  "Follow-Up Load": { txt: "The share of delivery capacity lost to chasing. The lower it is, the more orders you can deliver.", ch: "Chapter 1", url: "https://www.KILLBUSYness.com/read/1" }
 };
 
 let s = {}, inp = {}, soundOn = true, audioCtx = null, ambGain = null, ambStarted = false, lastMonkText = "";
@@ -2595,7 +2601,9 @@ function createTeamLink() {
 
 function showGloss(k) {
   const box = document.getElementById("gloss-box");
-  box.innerHTML = `<strong>${k}:</strong> ${GLOSSARY[k]}`;
+  const g = GLOSSARY[k];
+  if (!g) return;
+  box.innerHTML = `<strong>${k}:</strong> ${g.txt}<div style="margin-top:8px"><a href="${g.url}" target="_blank" rel="noopener" style="display:inline-block;padding:5px 12px;border-radius:6px;background:var(--navy);color:#fde68a;font-size:0.82rem;font-weight:700;text-decoration:none">📖 Read ${g.ch} on www.KILLBUSYness.com &rarr;</a></div>`;
   box.classList.remove("hidden");
 }
 
