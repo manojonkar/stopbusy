@@ -301,7 +301,7 @@ body:not([data-theme="dark"]) .brief-box { background: linear-gradient(135deg, #
     <div style="font-size:2.4rem;margin-bottom:6px">⏸️</div>
     <div style="font-size:0.82rem;font-weight:800;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold)">Simulation Paused</div>
     <h2 style="font-size:1.75rem;margin:8px 0">Your Timer Is Frozen</h2>
-    <p style="color:var(--muted);font-size:0.96rem;margin-bottom:14px">Take care of what you need. The screen is hidden while paused so your boardroom timing stays fair.</p>
+    <p style="color:var(--muted);font-size:0.96rem;margin-bottom:14px">Your timer is paused. Resume whenever you're ready.</p>
     <div id="pause-rem-txt" style="font-size:0.9rem;font-weight:700;color:var(--navy);background:var(--subtle);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:18px">Pauses remaining: 2 of 3</div>
     <button class="btn-main" style="width:100%" onclick="resumeFromPause()">▶ Resume Simulation</button>
   </div>
@@ -2773,7 +2773,7 @@ function render() {
     const r = s.lastReview;
     const taxPos = r.dTax <= 0, qualPos = r.dQual >= 0, brandPos = r.dBrand >= 0;
     stage.innerHTML = `
-      <span class="kicker">Week ${s.wk} Outcome &amp; Cause-and-Effect Logic</span>
+      <span class="kicker">Week ${s.wk} Outcome</span>
       <h2>What Your Week ${s.wk} Decisions Produced</h2>
       ${r.timedOut ? `<div style="background:var(--crimson-bg);border:1.5px solid var(--crimson-border);border-left:5px solid var(--crimson);border-radius:10px;padding:12px 16px;margin:10px 0 14px;font-size:0.92rem;color:var(--crimson);font-weight:700">⏱️ Time Expired (4:00) — Unanswered decisions were automatically defaulted to the worst option and Week ${s.wk} was submitted.</div>` : ""}
       <div class="monk-card">
@@ -2802,10 +2802,10 @@ function render() {
       ${buildBalancedScorecardHTML()}
       ${buildChartsHTML()}
       ${r.dashReport ? `<div style="background:var(--subtle);border:1.5px solid var(--border-strong);border-left:5px solid var(--navy);border-radius:14px;padding:18px 20px;margin:18px 0">
-        <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:0.09em;color:var(--navy);margin-bottom:10px">📊 Detailed Weekly Executive Report — Dashboard Changes, Why &amp; Future Impact</div>
+        <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:0.09em;color:var(--navy);margin-bottom:10px">📊 Weekly Executive Report</div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:10px">${r.dashReport.map((item, idx) => `<div style="${idx === 0 ? 'grid-column:1 / -1;' : ''}background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:11px 14px;font-size:0.9rem;line-height:1.5"><strong style="color:var(--navy)">${item.k}:</strong> ${item.why} <span style="color:var(--sapphire);font-weight:600">→ Future Impact:</span> ${item.future}</div>`).join("")}</div>
       </div>` : ""}
-      <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:0.09em;color:var(--navy);margin:14px 0 8px">🧭 Decision-by-Decision Breakdown (Every Success &amp; Failure Explained)</div>
+      <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:0.09em;color:var(--navy);margin:14px 0 8px">🧭 Decision Breakdown</div>
       <div class="logic-list">${r.logic.map(l => `<div class="logic-item ${l.cls}"><span class="imp-badge">${l.cls === 'good' ? '▲ SUCCESS' : '▼ TRAP / COST'}</span><div><strong>${l.title}</strong><p>${l.text}</p>${l.ch ? `<span class="ch-tag">📖 ${l.ch}</span>` : ""}</div></div>`).join("")}</div>
       <button class="btn-main" onclick="nextAfterReview()">${s.wk < 10 ? `Proceed to Week ${s.wk + 1} →` : "Open Final 10-Week Executive Debrief →"}</button>`;
     speakMonk(r.monk);
@@ -2832,7 +2832,7 @@ function render() {
         <div><div style="font-size:0.74rem;text-transform:uppercase;color:#93c5fd;font-weight:700">Your Performance vs. Maximum Achievable</div><strong>₹${s.profit} Cr</strong> <span style="color:#e2e8f0">out of ₹331 Cr Max (${pctOfBest}%) &bull; Gap: ₹${Math.max(0, 331 - s.profit)} Cr &bull; ${prevRunText}</span></div>
         <div style="font-size:0.86rem">Follow-Up: <strong>${s.tax}%</strong> &bull; Quality: <strong>${s.qual}%</strong> &bull; Credibility: <strong>${s.brand}%</strong> &bull; Reflection Space: <strong>${s.ws}%</strong><br><span style="color:#fde68a">Max Sales Opp: <strong>${s.history.reduce((a,h)=>a+(h.maxSalesOpp||0),0)}</strong> &bull; Missed Sales Opp: <strong>${s.history.reduce((a,h)=>a+(h.missedSalesOpp||0),0)}</strong></span></div>
       </div>
-      ${s.wrongs.length ? `<div style="background:var(--crimson-bg);border:1.5px solid var(--crimson-border);border-radius:12px;padding:16px 20px;margin-bottom:18px"><div style="font-size:0.76rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:var(--crimson);margin-bottom:8px">🔍 Counterfactual Analysis — Top ${Math.min(3, s.wrongs.length)} Decisions That Cost You The Most Profit</div>${[...s.wrongs].sort((a,b) => (b.costCr||0) - (a.costCr||0)).slice(0, 3).map((w, i) => `<div style="font-size:0.9rem;margin-bottom:5px"><strong>${i + 1}. Week ${w.wk} — ${w.title} <span style="color:var(--crimson)">(~₹${w.costCr || 3.5} Cr cost)</span>:</strong> ${w.impact}</div>`).join("")}</div>` : ""}
+      ${s.wrongs.length ? `<div style="background:var(--crimson-bg);border:1.5px solid var(--crimson-border);border-radius:12px;padding:16px 20px;margin-bottom:18px"><div style="font-size:0.76rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:var(--crimson);margin-bottom:8px">🔍 Top ${Math.min(3, s.wrongs.length)} Costliest Decisions</div>${[...s.wrongs].sort((a,b) => (b.costCr||0) - (a.costCr||0)).slice(0, 3).map((w, i) => `<div style="font-size:0.9rem;margin-bottom:5px"><strong>${i + 1}. Week ${w.wk} — ${w.title} <span style="color:var(--crimson)">(~₹${w.costCr || 3.5} Cr cost)</span>:</strong> ${w.impact}</div>`).join("")}</div>` : ""}
       ${buildChainBar()}
       ${buildBalancedScorecardHTML()}
       ${buildChartsHTML()}
@@ -2857,7 +2857,7 @@ function render() {
         </div>
       </div>
       <div style="margin:16px 0">
-        <strong style="font-size:0.86rem;text-transform:uppercase;color:var(--navy)">Explore Kill BUSYness Principles (Click to Read):</strong>
+        <strong style="font-size:0.86rem;text-transform:uppercase;color:var(--navy)">Explore Kill BUSYness Principles:</strong>
         <div class="gloss-row">${Object.keys(GLOSSARY).map(k => `<button class="gloss-btn" onclick="showGloss('${k.replace(/'/g, "\\'")}')">${k}</button>`).join("")}</div>
         <div id="gloss-box" class="gloss-box hidden"></div>
       </div>
@@ -2911,7 +2911,7 @@ function render() {
           </div>
         </div>
         <textarea id="share-msg-box" rows="5" style="width:100%;padding:10px 12px;border:1.5px solid var(--border-strong);border-radius:8px;font-family:inherit;font-size:0.88rem;line-height:1.45;background:var(--bg);color:var(--text);resize:vertical">${getDraftA()}</textarea>
-        <div style="font-size:0.78rem;color:var(--muted);margin-top:5px">Edit your message above as you like, then click a share button below (and feel free to attach your Certificate!).</div>
+        <div style="font-size:0.78rem;color:var(--muted);margin-top:5px">Edit your message above, then share below (attach your Certificate if you like).</div>
       </div>
       <div class="btn-row">
         <button class="btn-main" onclick="init(true)">${s.profit >= 331 ? "Play Again (Maximum Achieved!)" : `Play Again &amp; Beat ₹${Math.max(331, s.profit)} Cr`}</button>
@@ -2999,7 +2999,7 @@ function render() {
     <span class="kicker">${W.kicker}</span>
     <h2>${W.title}</h2>
     <div class="brief-box">
-      <span class="brief-lbl">Executive Situation Briefing — Read Carefully Before Deciding</span>
+      <span class="brief-lbl">Executive Briefing</span>
       <div class="brief-txt">${W.lead}</div>
       ${pendingRipples.length ? `<div class="brief-ripple">🔔 From Your Earlier Decisions: ${pendingRipples.join(" • ")}</div>` : ""}
       <div class="brief-meta">
@@ -3010,7 +3010,7 @@ function render() {
     </div>
     <div class="cxo-section">
       <div class="cxo-bar">
-        <span class="cxo-title">🎙️ CXO Inputs — Voices From Your Leadership Team</span>
+        <span class="cxo-title">🎙️ Leadership Team Inputs</span>
         <button class="cxo-play-all" onclick="speakAllCXOs()">🔊 Play All CXO Inputs</button>
       </div>
       <div class="whisper-grid">
