@@ -2968,7 +2968,7 @@ function render() {
       if (okOpt) ordered.splice(targetSlot, 0, okOpt);
       return `<div class="lever"><div class="lever-top"><label>${lv.label}</label><span class="decided-tag">✓ Decided</span></div><span class="desc">${lv.desc}</span><div class="opt-stack">${ordered.map(o => {
         const isDef = worstOpt && o.v === worstOpt.v;
-        return `<button class="opt-btn${isDef ? ' on' : ''}" onclick="setOpt('${lv.id}','${o.v}',this)">${o.t}</button>`;
+        return `<button class="opt-btn${isDef ? ' active' : ''}" onclick="setOpt('${lv.id}','${o.v}',this)">${o.t}</button>`;
       }).join("")}</div></div>`;
     }
   }).join("");
