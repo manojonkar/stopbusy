@@ -2966,9 +2966,9 @@ function render() {
       const targetSlot = (s.wk * 2 + W.levers.indexOf(lv)) % 3;
       const ordered = badOpts.slice();
       if (okOpt) ordered.splice(targetSlot, 0, okOpt);
-      return `<div class="lever"><div class="lever-top"><label>${lv.label}</label><span class="default-tag">Default Selected</span><span class="decided-tag">✓ Decided</span></div><span class="desc">${lv.desc}</span><div class="opt-stack">${ordered.map(o => {
+      return `<div class="lever"><div class="lever-top"><label>${lv.label}</label><span class="decided-tag">✓ Decided</span></div><span class="desc">${lv.desc}</span><div class="opt-stack">${ordered.map(o => {
         const isDef = worstOpt && o.v === worstOpt.v;
-        return `<button class="opt-btn${isDef ? ' default-active' : ''}" onclick="setOpt('${lv.id}','${o.v}',this)">${o.t}${isDef ? '<span class="opt-default-pill">Default</span>' : ''}</button>`;
+        return `<button class="opt-btn${isDef ? ' on' : ''}" onclick="setOpt('${lv.id}','${o.v}',this)">${o.t}</button>`;
       }).join("")}</div></div>`;
     }
   }).join("");
