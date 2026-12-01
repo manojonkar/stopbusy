@@ -2834,9 +2834,15 @@ function render() {
       </div>
       ${buildBalancedScorecardHTML()}
       ${buildChartsHTML()}
-      ${r.dashReport ? `<div style="background:var(--subtle);border:1.5px solid var(--border-strong);border-left:5px solid var(--navy);border-radius:14px;padding:18px 20px;margin:18px 0">
-        <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:0.09em;color:var(--navy);margin-bottom:10px">📊 Weekly Executive Report</div>
-        <div class="dash-report-grid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px">${r.dashReport.map((item, idx) => `<div style="${idx === 0 ? 'grid-column:1 / -1;' : ''}background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:11px 14px;font-size:0.9rem;line-height:1.5"><strong style="color:var(--navy)">${item.k}:</strong> ${item.why} <span style="color:var(--sapphire);font-weight:600">→ Future Impact:</span> ${item.future}</div>`).join("")}</div>
+      ${r.dashReport ? `<div style="background:var(--subtle);border:1.5px solid var(--border-strong);border-left:5px solid var(--navy);border-radius:14px;padding:16px 20px;margin:18px 0">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+          <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:0.09em;color:var(--navy)">📊 Weekly Executive Report</div>
+          <button class="btn-sec" style="padding:5px 12px;font-size:0.78rem" onclick="const el=document.getElementById('wk-rep-full');const open=!el.classList.toggle('hidden');this.textContent=open?'Show Less ▴':'Know More — View Full Weekly Report ▾'">Know More — View Full Weekly Report ▾</button>
+        </div>
+        <div style="font-size:0.9rem;line-height:1.5;color:var(--text)">
+          <strong>Net Profit ₹${r.wkProfit} Cr</strong> (${r.delivered}/${r.demand} orders delivered) &bull; Follow-Up <strong>${s.tax}%</strong> (${r.dTax > 0 ? '+' : ''}${r.dTax}%) &bull; Quality <strong>${s.qual}%</strong> (${r.dQual > 0 ? '+' : ''}${r.dQual}%) &bull; Credibility <strong>${s.brand}%</strong> (${r.dBrand > 0 ? '+' : ''}${r.dBrand}%) &bull; Reflection Space <strong>${s.ws}%</strong>.
+        </div>
+        <div id="wk-rep-full" class="dash-report-grid hidden" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px">${r.dashReport.map((item, idx) => `<div style="${idx === 0 ? 'grid-column:1 / -1;' : ''}background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:11px 14px;font-size:0.9rem;line-height:1.5"><strong style="color:var(--navy)">${item.k}:</strong> ${item.why} <span style="color:var(--sapphire);font-weight:600">→ Future Impact:</span> ${item.future}</div>`).join("")}</div>
       </div>` : ""}
       <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:0.09em;color:var(--navy);margin:14px 0 8px">🧭 Decision Breakdown</div>
       <div class="logic-list">${r.logic.map(l => `<div class="logic-item ${l.cls}"><span class="imp-badge">${l.cls === 'good' ? '▲ STRENGTH' : '▼ FRICTION / COST'}</span><div><strong>${l.title}</strong><p>${l.text}</p>${l.ch ? `<span class="ch-tag">📖 ${l.ch}</span>` : ""}</div></div>`).join("")}</div>
