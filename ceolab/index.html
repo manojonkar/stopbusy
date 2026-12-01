@@ -2784,7 +2784,7 @@ function render() {
             &bull; <strong>Capacity &amp; Growth:</strong> Follow-Up Load eats capacity (at 25% load, 10 base delivers 7). Base capacity grows: <strong>10 → 12 (W4) → 15 (W7) → 18 (W9)</strong>.<br>
             &bull; <strong>Overload &amp; Trust:</strong> Missed orders carry forward, raise Follow-Up Load, and hurt Credibility. Credibility moves both your price and incoming demand.<br>
             &bull; <strong>Delayed Time:</strong> Some choices cost money now and pay later. Others feel good now and hurt weeks afterwards.<br>&bull; <strong>HPO Score:</strong> Financial Health 30%, Customer &amp; Market 25%, People &amp; Culture 25%, Future &amp; Ecosystem 20%.<br>
-            &bull; <strong>Weekly Timer &amp; Pause:</strong> <strong>4 minutes</strong> to decide each week + <strong>1 minute</strong> to read the Weekly Report (unanswered choices default to the worst option). You may <strong>Pause up to 3 times</strong> during the simulation.
+            &bull; <strong>Weekly Timer &amp; Pause:</strong> <strong>4 minutes</strong> to decide each week + <strong>1 minute</strong> to review your Weekly Report (unanswered items use the pre-selected default). You may <strong>Pause up to 3 times</strong> during the simulation.
           </div>
           <div class="setup-row">
             <div class="setup-field"><label>Your Name (Optional)</label><input type="text" placeholder="e.g., Manoj" value="${s.ceoName}" oninput="s.ceoName=this.value.trim()"></div>
@@ -2808,7 +2808,7 @@ function render() {
     stage.innerHTML = `
       <span class="kicker">Week ${s.wk} Outcome</span>
       <h2>What Your Week ${s.wk} Decisions Produced</h2>
-      ${r.timedOut ? `<div style="background:var(--crimson-bg);border:1.5px solid var(--crimson-border);border-left:5px solid var(--crimson);border-radius:10px;padding:12px 16px;margin:10px 0 14px;font-size:0.92rem;color:var(--crimson);font-weight:700">⏱️ Time Expired (4:00) — Unanswered decisions were automatically defaulted to the worst option and Week ${s.wk} was submitted.</div>` : ""}
+      ${r.timedOut ? `<div style="background:var(--crimson-bg);border:1.5px solid var(--crimson-border);border-left:5px solid var(--crimson);border-radius:10px;padding:12px 16px;margin:10px 0 14px;font-size:0.92rem;color:var(--crimson);font-weight:700">⏱️ Time's Up — Week ${s.wk} closed automatically using your current selections (and default choices for any unanswered items).</div>` : ""}
       <div class="monk-card">
         <div class="monk-avatar"><img src="assets/cxo_monk.jpg" alt="The Monk"></div>
         <div class="monk-body">
@@ -2839,7 +2839,7 @@ function render() {
         <div class="dash-report-grid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px">${r.dashReport.map((item, idx) => `<div style="${idx === 0 ? 'grid-column:1 / -1;' : ''}background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:11px 14px;font-size:0.9rem;line-height:1.5"><strong style="color:var(--navy)">${item.k}:</strong> ${item.why} <span style="color:var(--sapphire);font-weight:600">→ Future Impact:</span> ${item.future}</div>`).join("")}</div>
       </div>` : ""}
       <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:0.09em;color:var(--navy);margin:14px 0 8px">🧭 Decision Breakdown</div>
-      <div class="logic-list">${r.logic.map(l => `<div class="logic-item ${l.cls}"><span class="imp-badge">${l.cls === 'good' ? '▲ SUCCESS' : '▼ TRAP / COST'}</span><div><strong>${l.title}</strong><p>${l.text}</p>${l.ch ? `<span class="ch-tag">📖 ${l.ch}</span>` : ""}</div></div>`).join("")}</div>
+      <div class="logic-list">${r.logic.map(l => `<div class="logic-item ${l.cls}"><span class="imp-badge">${l.cls === 'good' ? '▲ STRENGTH' : '▼ FRICTION / COST'}</span><div><strong>${l.title}</strong><p>${l.text}</p>${l.ch ? `<span class="ch-tag">📖 ${l.ch}</span>` : ""}</div></div>`).join("")}</div>
       <button class="btn-main" onclick="nextAfterReview()">${s.wk < 10 ? `Proceed to Week ${s.wk + 1} →` : "Open Final 10-Week Executive Debrief →"}</button>`;
     speakMonk(r.monk);
     startPhaseTimer("review");
@@ -2850,7 +2850,7 @@ function render() {
     stopPhaseTimer();
     pill.textContent = "Final Executive Debrief";
     const pctOfBest = Math.min(100, Math.max(0, Math.round((s.profit / 331) * 100)));
-    const verdict = s.profit >= 281 ? "Version 2.0 High-Performance Architect" : s.profit >= 182 ? "Transitioning Leader — Strong Momentum" : "Version 1.0 BUSYness Trap";
+    const verdict = s.profit >= 281 ? "High Performance Leader" : s.profit >= 182 ? "On the Path to HPO" : "Time to Eliminate BUSYness";
     // Save run for What-If history comparison
     let pastRuns = [];
     try { pastRuns = JSON.parse(localStorage.getItem(RUNS_KEY) || "[]"); } catch (e) {}
