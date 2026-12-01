@@ -119,7 +119,7 @@ body[data-theme="dark"] .opt-btn.default-active { background: rgba(217,119,6,0.1
 .opt-btn:hover { border-color: var(--sapphire); background: var(--sapphire-bg); transform: translateX(2px); }
 .opt-btn.active { border-color: var(--sapphire); background: var(--sapphire); color: #fff; }
 
-/* Interactive 7-Link Competency Chain Bar */
+/* Interactive 7-Link Team Competency Bar */
 .chain-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 14px 0 18px; padding: 12px 14px; background: var(--subtle); border: 1px solid var(--border); border-radius: 10px; }
 .c-node { flex: 1; min-width: 92px; text-align: center; padding: 7px 6px; border-radius: 7px; font-size: 0.74rem; font-weight: 700; border: 1.5px solid var(--border); background: var(--bg); }
 .c-node.g { border-color: var(--emerald); background: var(--emerald-bg); color: var(--emerald); }
@@ -350,7 +350,7 @@ body:not([data-theme="dark"]) .brief-box { background: linear-gradient(135deg, #
   <div style="display:flex;align-items:stretch;gap:10px;margin-bottom:20px;flex-wrap:wrap">
   <div class="kpis" style="flex:1;min-width:260px;margin-bottom:0;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:7px">
     <div class="kpi"><div class="lbl">Follow-Up Load</div><div class="val" id="k-tax">25%</div><div class="sub" id="k-tax-sub">Moderate Chasing</div></div>
-    <div class="kpi"><div class="lbl">Competency Chain</div><div class="val" id="k-qual">70%</div><div class="sub" id="k-qual-sub">Workable, Some Rework</div></div>
+    <div class="kpi"><div class="lbl">Team Competency</div><div class="val" id="k-qual">50%</div><div class="sub" id="k-qual-sub">Foundational — High Rework</div></div>
     <div class="kpi"><div class="lbl">Revenue</div><div class="val" id="k-rev">₹0 Cr</div><div class="sub">Total sales billed</div></div>
     <div class="kpi"><div class="lbl">Expenses</div><div class="val" id="k-exp">₹0 Cr</div><div class="sub">Fixed + Rework + Chase</div></div>
     <div class="kpi"><div class="lbl">Net Profit</div><div class="val" id="k-prof">₹0 Cr</div><div class="sub" id="k-cash">Cash: ₹50 Cr</div></div>
@@ -417,8 +417,8 @@ async function pushRunToSupabase(note = "", rating = null) {
 const RUNS_KEY = "kbe_v6_ceolab_runs";
 const GLOSSARY = {
   "NFR (No Follow-Up Required)": { txt: "The ultimate operational standard (Ch 8): a commitment made is a commitment honoured, so nobody has to chase it. It scales from Leader (NFRL) to Team (NFRT), Department (NFRD), Company (NFRC) and Ecosystem (NFRE), and puts the Chase Machine out of work.", ch: "Chapter 8", url: "https://www.KILLBUSYness.com/read/8" },
-  "The Competency Chain": { txt: "Seven links, one causal chain (Ch 4): Recruitment → Training → Promotion → Sales → Delivery → Brand → Future. A weak link damages everything downstream of it.", ch: "Chapter 4", url: "https://www.KILLBUSYness.com/read/4" },
-  "CEO's Representative": { txt: "Closing the Competency Chain (Ch 4.h): every manager and supervisor acts on the CEO's behalf and decides for the whole company, not for one department's convenience.", ch: "Chapter 4", url: "https://www.KILLBUSYness.com/read/4" },
+  "The Team Competency": { txt: "Seven links, one causal chain (Ch 4): Recruitment → Training → Promotion → Sales → Delivery → Brand → Future. A weak link damages everything downstream of it.", ch: "Chapter 4", url: "https://www.KILLBUSYness.com/read/4" },
+  "CEO's Representative": { txt: "Closing the Team Competency (Ch 4.h): every manager and supervisor acts on the CEO's behalf and decides for the whole company, not for one department's convenience.", ch: "Chapter 4", url: "https://www.KILLBUSYness.com/read/4" },
   "Reflection Space": { txt: "Phase 3 of the First 90 Days (Ch 9): taking back 50% of the leadership calendar from habitual busyness and protecting it for deep strategic thinking.", ch: "Chapter 9", url: "https://www.KILLBUSYness.com/read/9" },
   "Mount Neverest": { txt: "Recurring, dedicated leadership reflection days (Ch 5 & 10), so that the organization never mistakes achievement for arrival.", ch: "Chapter 5", url: "https://www.KILLBUSYness.com/read/5" },
   "The Three Silences": { txt: "Silence of the Soul (missing purpose), Silence of the Heart (compliance instead of care), and Silence of the Head (suppressed independent thinking) — Intro & Ch 1.", ch: "Chapter 1", url: "https://www.KILLBUSYness.com/read/1" },
@@ -2335,7 +2335,7 @@ function init(fresh = false) {
   }
   clearProgress();
   s = {
-    phase: "intro", wk: 1, profit: 0, totRev: 0, totExp: 0, cash: 50, tax: 25, qual: 70, brand: 70, ws: 20,
+    phase: "intro", wk: 1, profit: 0, totRev: 0, totExp: 0, cash: 50, tax: 25, qual: 50, brand: 70, ws: 20,
     backlog: 0, delayed: [], rights: [], wrongs: [], choices: [], lastReview: null, history: [],
     csat: 70, ee: 62, vsat: 68, esg: 66, npd: 45, newMkt: 45, ordersInHand: 10, hpoScore: 62,
     ceoName: "", industry: "Manufacturing & Industrial", mode: "standard", teamCode: urlTeam,
@@ -2363,7 +2363,7 @@ function updateHUD() {
   document.getElementById("k-brand-sub").textContent = bLbl;
   const tSub = document.getElementById("k-tax-sub");
   if (tSub) tSub.textContent = s.tax === 0 ? "True NFR Culture" : s.tax <= 10 ? "High Ownership" : s.tax <= 25 ? "Moderate Chasing" : s.tax <= 45 ? "Chase Machine Active" : "Firefighting Crisis";
-  const qSub = document.getElementById("k-qual-sub");
+  const qSub = s.qual >= 90 ? "World-Class Execution" : s.qual >= 75 ? "Strong Capability" : s.qual >= 55 ? "Developing — Some Rework" : "Foundational — High Rework";
   if (qSub) qSub.textContent = s.qual >= 90 ? "World-Class Execution" : s.qual >= 80 ? "Strong & Consistent" : s.qual >= 70 ? "Workable, Some Rework" : s.qual >= 55 ? "Fragile — High Rework" : "Broken Chain";
   const wSub = document.getElementById("k-ws-sub");
   if (wSub) wSub.textContent = s.ws >= 60 ? "Strategic Architect" : s.ws >= 50 ? "Clarity Dividend Active" : s.ws >= 30 ? "Building Space" : s.ws >= 20 ? "Calendar Crowded" : "11 PM Boardroom Trap";
@@ -2520,7 +2520,7 @@ function showTrophyModal() {
     <div class="modal-score">HPO Score: ${s.hpoScore}/100 &bull; ₹${s.profit} Cr / ₹331 Cr Max (${pct}%)</div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0 24px;text-align:left">
       <div style="background:var(--emerald-bg);border:1.5px solid var(--emerald-border);border-radius:12px;padding:12px 16px"><div style="font-size:0.76rem;text-transform:uppercase;color:var(--muted);font-weight:700">Follow-Up Load</div><strong style="font-size:1.3rem">${s.tax}%</strong> <span style="font-size:0.84rem;color:var(--emerald);font-weight:600">(Best: 0%)</span></div>
-      <div style="background:var(--sapphire-bg);border:1.5px solid #bfdbfe;border-radius:12px;padding:12px 16px"><div style="font-size:0.76rem;text-transform:uppercase;color:var(--muted);font-weight:700">Competency Chain</div><strong style="font-size:1.3rem">${s.qual}%</strong> <span style="font-size:0.84rem;color:var(--sapphire);font-weight:600">(Best: 100%)</span></div>
+      <div style="background:var(--sapphire-bg);border:1.5px solid #bfdbfe;border-radius:12px;padding:12px 16px"><div style="font-size:0.76rem;text-transform:uppercase;color:var(--muted);font-weight:700">Team Competency</div><strong style="font-size:1.3rem">${s.qual}%</strong> <span style="font-size:0.84rem;color:var(--sapphire);font-weight:600">(Best: 100%)</span></div>
       <div style="background:var(--emerald-bg);border:1.5px solid var(--emerald-border);border-radius:12px;padding:12px 16px"><div style="font-size:0.76rem;text-transform:uppercase;color:var(--muted);font-weight:700">Brand Credibility</div><strong style="font-size:1.3rem">${s.brand}%</strong> <span style="font-size:0.84rem;color:var(--emerald);font-weight:600">(Best: 100%)</span></div>
       <div style="background:var(--gold-bg);border:1.5px solid var(--gold-border);border-radius:12px;padding:12px 16px"><div style="font-size:0.76rem;text-transform:uppercase;color:var(--muted);font-weight:700">Reflection Space</div><strong style="font-size:1.3rem">${s.ws}%</strong> <span style="font-size:0.84rem;color:var(--gold);font-weight:600">(Best: 85%)</span></div>
     </div>
@@ -2818,17 +2818,18 @@ function render() {
       </div>
       <div class="max-bar">
         <div><div style="font-size:0.72rem;text-transform:uppercase;color:#93c5fd;font-weight:700">Week ${s.wk} Accomplishment vs. Maximum Possible</div><strong>Net Profit: ₹${r.wkProfit} Cr</strong> <span style="color:#e2e8f0">(Rev: ₹${r.wkRev} Cr − Exp: ₹${r.wkExp} Cr) &bull; ${r.pctMax}% of ₹${r.maxPossible} Cr Max</span></div>
-        <div style="text-align:right;font-size:0.84rem;color:#fde68a;font-weight:700">
-          <div>${r.delivered} / ${r.demand} Orders Delivered</div>
-          <div style="font-size:0.76rem;color:#cbd5e1;font-weight:600">Max Sales Opp: ${r.maxSalesOpp} &bull; Missed Sales Opp: <span style="color:${r.missedSalesOpp > 0 ? '#fca5a5' : '#86efac'}">${r.missedSalesOpp}</span></div>
-        </div>
+        <div style="text-align:right;font-size:0.86rem;color:#fde68a;font-weight:700">${r.delivered} / ${r.demand} Orders Delivered</div>
+      </div>
+      <div style="background:${r.missedSalesOpp > 0 ? 'linear-gradient(135deg,#fef2f2,#fffbeb)' : 'var(--emerald-bg)'};border:1.5px solid ${r.missedSalesOpp > 0 ? '#f87171' : 'var(--emerald-border)'};border-left:5px solid ${r.missedSalesOpp > 0 ? '#dc2626' : 'var(--emerald)'};border-radius:12px;padding:12px 16px;margin:-6px 0 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <div style="font-size:0.9rem;font-weight:800;color:${r.missedSalesOpp > 0 ? '#b91c1c' : '#047857'}">📉 Missed Sales Opportunity: ${r.missedSalesOpp} Orders <span style="font-weight:600">(~₹${Math.round(r.missedSalesOpp * 5)} Cr Potential Revenue Uncaptured)</span></div>
+        <div style="font-size:0.82rem;font-weight:700;color:var(--navy)">Max Sales Opportunity: <strong>${r.maxSalesOpp}</strong> &bull; Delivered: <strong>${r.delivered}</strong></div>
       </div>
       ${buildChainBar()}
       <div class="delta-grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
         <div class="delta-box pos"><div class="dl">Week ${s.wk} Revenue</div><div class="dv">₹${r.wkRev} Cr</div><span class="pill-neu">Exp: ₹${r.wkExp} Cr</span></div>
         <div class="delta-box ${r.wkProfit >= 20 ? 'pos' : 'neg'}"><div class="dl">Week ${s.wk} Profit</div><div class="dv">₹${r.wkProfit} Cr</div><span class="${r.wkProfit >= 20 ? 'pill-pos' : 'pill-neg'}">${r.pctMax}% of Max</span></div>
         <div class="delta-box ${r.dTax === 0 ? '' : (taxPos ? 'pos' : 'neg')}"><div class="dl">Follow-Up Load</div><div class="dv">${s.tax}%</div><span class="${r.dTax === 0 ? 'pill-neu' : (taxPos ? 'pill-pos' : 'pill-neg')}">${r.dTax > 0 ? '▲ +' : (r.dTax < 0 ? '▼ ' : '')}${r.dTax}%</span></div>
-        <div class="delta-box ${r.dQual === 0 ? '' : (qualPos ? 'pos' : 'neg')}"><div class="dl">Competency Chain</div><div class="dv">${s.qual}%</div><span class="${r.dQual === 0 ? 'pill-neu' : (qualPos ? 'pill-pos' : 'pill-neg')}">${r.dQual > 0 ? '▲ +' : (r.dQual < 0 ? '▼ ' : '')}${r.dQual}%</span></div>
+        <div class="delta-box ${r.dQual === 0 ? '' : (qualPos ? 'pos' : 'neg')}"><div class="dl">Team Competency</div><div class="dv">${s.qual}%</div><span class="${r.dQual === 0 ? 'pill-neu' : (qualPos ? 'pill-pos' : 'pill-neg')}">${r.dQual > 0 ? '▲ +' : (r.dQual < 0 ? '▼ ' : '')}${r.dQual}%</span></div>
         <div class="delta-box ${r.dBrand === 0 ? '' : (brandPos ? 'pos' : 'neg')}"><div class="dl">Brand Credibility</div><div class="dv">${s.brand}%</div><span class="${r.dBrand === 0 ? 'pill-neu' : (brandPos ? 'pill-pos' : 'pill-neg')}">${r.dBrand > 0 ? '▲ +' : (r.dBrand < 0 ? '▼ ' : '')}${r.dBrand}%</span></div>
         <div class="delta-box ${s.ws >= 50 ? 'pos' : (s.ws < 20 ? 'neg' : '')}"><div class="dl">Reflection Space</div><div class="dv">${s.ws}%</div><span class="${s.ws >= 50 ? 'pill-pos' : (s.ws < 20 ? 'pill-neg' : 'pill-neu')}">${s.ws >= 50 ? 'Clarity Dividend' : (s.ws < 20 ? 'Firefighting' : 'Target: 50%+')}</span></div>
       </div>
@@ -2900,7 +2901,8 @@ function render() {
         <div class="gloss-row">${Object.keys(GLOSSARY).map(k => `<button class="gloss-btn" onclick="showGloss('${k.replace(/'/g, "\\'")}')">${k}</button>`).join("")}</div>
         <div id="gloss-box" class="gloss-box hidden"></div>
       </div>
-      <h3 style="margin:26px 0 10px;font-family:var(--serif);font-size:1.25rem;color:var(--navy);border-top:2px solid var(--border);padding-top:18px">📊 10-Week Financial &amp; KPI Performance Summary</h3>
+      <h3 style="margin:26px 0 6px;font-family:var(--serif);font-size:1.25rem;color:var(--navy);border-top:2px solid var(--border);padding-top:18px">📊 10-Week Financial &amp; KPI Performance Summary</h3>
+      <p style="font-size:0.86rem;color:var(--muted);margin-bottom:10px">💡 <em>Missed Sales Opportunity is designed to test your restraint: High-Performance Leaders don't capture it by overloading today's capacity — they unlock it by eliminating Follow-Up Load and building Brand Credibility.</em></p>
       <div style="overflow-x:auto"><table><thead><tr><th>Wk</th><th>Focus</th><th>Max Sales Opp</th><th>Delivered</th><th>Missed Sales Opp</th><th>Backlog</th><th>Follow-Up</th><th>Quality</th><th>Credibility</th><th>Revenue</th><th>Expense</th><th>Net Profit</th></tr></thead><tbody id="wk-detail-rows" class="hidden">${s.history.map(h => `<tr><td>W${h.wk}</td><td>${h.focus}</td><td>${h.maxSalesOpp ?? '-'}</td><td>${h.delivered}</td><td style="color:${(h.missedSalesOpp||0)>0?'var(--crimson)':'var(--emerald)'};font-weight:700">${h.missedSalesOpp ?? '-'}</td><td style="color:${(h.missed||0)>0?'var(--crimson)':'var(--emerald)'}">${h.missed || 0}</td><td>${h.tax}%</td><td>${h.qual}%</td><td>${h.brand}%</td><td>₹${h.wkRev} Cr</td><td>₹${h.wkExp} Cr</td><td><strong>₹${h.wkProfit} Cr</strong></td></tr>`).join("")}</tbody><tbody><tr style="background:var(--subtle);font-weight:800;border-top:2px solid var(--border-strong)"><td colspan="2">TOTAL</td><td>${s.history.reduce((a,h)=>a+(h.maxSalesOpp||0),0)}</td><td>${s.history.reduce((a,h)=>a+(h.delivered||0),0)}</td><td style="color:var(--crimson)">${s.history.reduce((a,h)=>a+(h.missedSalesOpp||0),0)}</td><td>${s.history.reduce((a,h)=>a+(h.missed||0),0)}</td><td>${s.tax}%</td><td>${s.qual}%</td><td>${s.brand}%</td><td>₹${s.totRev} Cr</td><td>₹${s.totExp} Cr</td><td>₹${s.profit} Cr</td></tr></tbody></table></div>
       <div style="margin-top:8px;margin-bottom:14px"><button class="btn-sec" style="padding:7px 14px;font-size:0.82rem" onclick="const el=document.getElementById('wk-detail-rows');const open=!el.classList.toggle('hidden');this.textContent=open?'Hide Week-by-Week Breakdown ▴':'📊 View Week-by-Week Breakdown ▾'">📊 View Week-by-Week Breakdown ▾</button></div>
       <div style="background:var(--gold-bg);border:1.5px solid var(--gold-border);border-left:5px solid var(--gold);border-radius:12px;padding:18px 20px;margin:20px 0">
@@ -3027,7 +3029,14 @@ function render() {
     if (lv.type === "slider") {
       const defVal = Math.min(salesOpp, 7);
       inp[lv.id] = defVal;
-      return `<div class="lever"><div class="lever-top"><label>${lv.label}</label></div><span class="desc">Sales Opportunity: <strong>${salesOpp} orders</strong> (${swingLbl}${brandSalesLbl}) &bull; Base Capacity: ${baseCap}/wk</span><input type="range" min="2" max="${salesOpp}" value="${defVal}" oninput="inp['${lv.id}']=+this.value;document.getElementById('ro-${lv.id}').textContent=this.value+' Orders'"><div class="readout" id="ro-${lv.id}">${defVal} Orders</div></div>`;
+      const peakOpp = Math.max(3, Math.round(baseCap * (1 + swing) * 1.60));
+      const lastWkHist = s.history.length ? s.history[s.history.length - 1] : null;
+      const prevMissedOpp = lastWkHist ? (lastWkHist.missedSalesOpp || 0) : 0;
+      return `<div class="lever"><div class="lever-top"><label>${lv.label}</label></div>
+        <div style="background:linear-gradient(135deg,#fffbeb,#fef2f2);border:1px solid #fca5a5;border-left:4px solid #dc2626;border-radius:8px;padding:8px 12px;margin:6px 0 8px;font-size:0.84rem;color:#991b1b;font-weight:700">
+          🔥 Peak Market Potential: <strong>${peakOpp} Orders (~₹${Math.round(peakOpp * 5)} Cr)</strong>${prevMissedOpp > 0 ? ` &nbsp;|&nbsp; ⚠️ Last week you left <strong>${prevMissedOpp} orders (~₹${Math.round(prevMissedOpp * 5)} Cr)</strong> on the table!` : ''}
+        </div>
+        <span class="desc">Available Sales Opportunity: <strong>${salesOpp} orders</strong> (${swingLbl}${brandSalesLbl}) &bull; Base Capacity: ${baseCap}/wk</span><input type="range" min="2" max="${salesOpp}" value="${defVal}" oninput="inp['${lv.id}']=+this.value;document.getElementById('ro-${lv.id}').textContent=this.value+' Orders'"><div class="readout" id="ro-${lv.id}">${defVal} Orders</div></div>`;
     } else {
       const okOpt = lv.opts.find(o => o.ok);
       const worstOpt = getWorstOpt(lv);
@@ -3202,18 +3211,16 @@ function submitWeek(salesOpp = 10, isAutoTimeout = false) {
     if (["star","comm","outage","board","eco","succ","score"].includes(id)) dEsg += ok ? 5 : -5;
   });
   const prevCsat = s.csat, prevEe = s.ee, prevVsat = s.vsat, prevEsg = s.esg, prevNpd = s.npd, prevNewMkt = s.newMkt, prevHpo = s.hpoScore || 62;
-  s.ee = clamp(s.ee + dEe + (s.tax <= 10 ? 2 : s.tax >= 30 ? -2 : 0));
-  const netEeDelta = s.ee - prevEe;
-  // Causal Cascade: EE -> Quality -> Credibility (which drives Sales Opportunity & Unit Price)
-  if (netEeDelta !== 0) {
-    s.qual = Math.max(30, Math.min(100, s.qual + netEeDelta));
-    if (netEeDelta > 0 && s.qual >= 80) s.brand = Math.min(100, s.brand + 2);
-    else if (netEeDelta < 0 && s.qual < 70) s.brand = Math.max(15, s.brand - 3);
-  }
-  s.csat   = clamp(s.csat + (missed === 0 ? 4 : -missed * 4) + (s.qual >= 85 ? 3 : s.qual < 65 ? -3 : 0));
-  s.vsat   = clamp(s.vsat + dVsat + (missed === 0 ? 2 : -3));
-  s.esg    = clamp(s.esg + dEsg + (s.qual >= 80 ? 1 : -1));
-  s.npd    = clamp(s.npd + dNpd + (s.ws >= 40 ? 3 : 0));
+  // Causal Cascade: Every ±5% change in Team Competency (s.qual) -> ±5% Quality & EE -> CSAT, VSAT, NPD, ESG, Credibility
+  const dComp = s.qual - prevQual;
+  const compSteps = Math.round(dComp / 5);
+  s.ee = clamp(s.ee + dEe + dComp + (s.tax <= 10 ? 2 : s.tax >= 30 ? -2 : 0));
+  if (dComp > 0 && s.qual >= 80) s.brand = Math.min(100, s.brand + 2);
+  else if (dComp < 0 && s.qual < 65) s.brand = Math.max(15, s.brand - 3);
+  s.csat   = clamp(s.csat + (compSteps * 3) + (missed === 0 ? 4 : -missed * 4) + (s.qual >= 80 ? 3 : s.qual < 65 ? -3 : 0));
+  s.vsat   = clamp(s.vsat + dVsat + (compSteps * 2) + (missed === 0 ? 2 : -3));
+  s.esg    = clamp(s.esg + dEsg + (s.qual >= 75 ? 2 : -1));
+  s.npd    = clamp(s.npd + dNpd + (s.qual >= 75 ? 2 : 0) + (s.ws >= 40 ? 3 : 0));
   s.newMkt = clamp(s.newMkt + (s.brand >= 80 ? 5 : 1) + (s.csat >= 80 ? 3 : -1) + (s.npd >= 70 ? 2 : 0));
   s.ordersInHand = Math.max(4, Math.round(baseCap * (0.85 + (s.csat / 100) * 0.35 + (s.newMkt / 100) * 0.25)));
   const cumMaxByWk = [11, 26, 49, 78, 111, 144, 184, 227, 279, 331];
@@ -3336,7 +3343,7 @@ function submitWeek(salesOpp = 10, isAutoTimeout = false) {
       future: `Your effective delivery capacity entering Week ${Math.min(10, s.wk + 1)} is ${nextCap} orders/week${baseCapFor(Math.min(10, s.wk + 1)) > baseCap ? ` (including planned base capacity expansion to ${baseCapFor(Math.min(10, s.wk + 1))}/wk!)` : ""} (every 10% drop in Follow-Up permanently unlocks more capacity).`
     },
     {
-      k: `Competency / Quality (${prevQual}% → ${s.qual}%)`,
+      k: `Team Competency & Quality (${prevQual}% → ${s.qual}%)`,
       why: s.qual > prevQual ? `Improved by +${s.qual - prevQual}% through rigorous hiring, training, or standards.` : s.qual < prevQual ? `Dropped by ${s.qual - prevQual}% due to shortcuts or delayed rework arriving this week.` : `Held steady at ${s.qual}%.`,
       future: `At ${s.qual}% Quality, hidden rework costs ₹${reworkCost.toFixed(1)} Cr/week. Pushing Quality above 85% eliminates rework drag and protects client trust.`
     },
