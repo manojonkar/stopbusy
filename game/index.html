@@ -3198,7 +3198,17 @@ function submitWeek(salesOpp = 10, isAutoTimeout = false) {
   }
   if (missed > 0) monkLines.push(overloadLines[wkIdx]);
   else monkLines.push(onTimeLines[wkIdx]);
-  const monk = monkLines.join("\n");
+  let friendUsed = false;
+  const cleanMonkLines = monkLines.map(line => {
+    if (!/\bfriend\b/i.test(line)) return line;
+    if (!friendUsed) { friendUsed = true; return line; }
+    return line
+      .replace(/,?\s*\b(my|dear)\s+friend\b[:,;—–-]?\s*/gi, " ")
+      .replace(/\s{2,}/g, " ")
+      .replace(/\s+([,.;:—–-])/g, "$1")
+      .trim();
+  });
+  const monk = cleanMonkLines.join("\n");
 
   const nextCap = Math.max(2, Math.floor(baseCapFor(Math.min(10, s.wk + 1)) * (1 - s.tax / 100)));
   const dashReport = [
