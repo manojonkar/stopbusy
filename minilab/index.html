@@ -97,7 +97,14 @@ h2 { font-size: 1.7rem; margin-bottom: 10px; }
 
 /* 5-Lever Cards */
 .lever-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(295px, 1fr)); gap: 16px; margin-bottom: 22px; }
-.lever { background: var(--bg); border: 1.5px solid var(--border-strong); border-top: 4px solid var(--sapphire); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 14px rgba(11,37,69,0.04); transition: transform 0.18s, box-shadow 0.18s, border-color 0.2s; }
+.lever { background: var(--bg); border: 1.5px solid var(--border-strong); border-top: 4px solid var(--sapphire); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; justify-content: flex-start; box-shadow: 0 4px 14px rgba(11,37,69,0.04); transition: transform 0.18s, box-shadow 0.18s, border-color 0.2s; }
+.default-tag { font-size: 0.66rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; background: var(--amber-bg, #fef3c7); color: var(--amber, #b45309); border: 1px solid var(--amber-border, #f59e0b); padding: 2px 8px; border-radius: 999px; display: inline-block; }
+.lever.decided .default-tag { display: none; }
+.opt-btn.default-active { border-color: #d97706; background: #fffbeb; color: #92400e; }
+body[data-theme="dark"] .opt-btn.default-active { background: rgba(217,119,6,0.18); border-color: #f59e0b; color: #fde68a; }
+.opt-default-pill { display: inline-block; font-size: 0.64rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; background: #d97706; color: #fff; padding: 1px 6px; border-radius: 4px; margin-left: 8px; vertical-align: middle; }
+.opt-btn.active .opt-default-pill { background: rgba(255,255,255,0.25); color: #fff; }
+@media (max-width: 760px) { .dash-report-grid { grid-template-columns: 1fr !important; } }
 .lever:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(11,37,69,0.08); }
 .lever.decided { border-top-color: var(--emerald); border-color: var(--emerald-border); }
 .lever-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
@@ -108,7 +115,7 @@ h2 { font-size: 1.7rem; margin-bottom: 10px; }
 .lever input[type="range"] { width: 100%; accent-color: var(--sapphire); cursor: pointer; height: 7px; }
 .readout { font-family: var(--serif); font-size: 1.35rem; font-weight: 700; color: var(--sapphire); margin-top: 10px; }
 .opt-stack { display: flex; flex-direction: column; gap: 8px; }
-.opt-btn { text-align: left; padding: 11px 14px; border: 1.5px solid var(--border-strong); background: var(--bg); border-radius: 9px; font-size: 0.94rem; font-weight: 600; cursor: pointer; color: var(--text); transition: all 0.15s; }
+.opt-btn { text-align: left; padding: 11px 14px; border: 1.5px solid var(--border-strong); background: var(--bg); border-radius: 9px; font-size: 0.94rem; font-weight: 600; line-height: 1.4; cursor: pointer; color: var(--text); transition: all 0.15s; }
 .opt-btn:hover { border-color: var(--sapphire); background: var(--sapphire-bg); transform: translateX(2px); }
 .opt-btn.active { border-color: var(--sapphire); background: var(--sapphire); color: #fff; }
 
@@ -1038,7 +1045,7 @@ const WEEKS = [
           },
           {
             "v": "ready",
-            "t": "Appoint whoever has the strongest record of leading people",
+            "t": "Select on proven leadership readiness rather than technical tenure alone",
             "dTax": -5,
             "dQual": 4,
             "lagWk": 5,
@@ -2373,21 +2380,19 @@ function updateHUD() {
 function setOpt(key, val, btn) {
   sfxClick();
   inp[key] = val;
-  btn.parentElement.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("active"));
+  btn.parentElement.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("active", "default-active"));
   btn.classList.add("active");
   const card = btn.closest(".lever");
   if (card) card.classList.add("decided");
   const W = WEEKS[s.wk - 1];
   const reqIds = W.levers.filter(l => l.type === "opt").map(l => l.id);
-  const done = reqIds.filter(id => inp[id] !== undefined).length;
+  const decidedCount = document.querySelectorAll(".lever.decided").length;
   const runBtn = document.getElementById("run-wk-btn");
   if (runBtn) {
-    if (done === reqIds.length) {
-      runBtn.disabled = false; runBtn.style.opacity = "1"; runBtn.style.cursor = "pointer";
-      runBtn.textContent = `Run Week ${s.wk} →`;
-    } else {
-      runBtn.textContent = `Select all ${reqIds.length} decisions to Run Week ${s.wk} (${done} / ${reqIds.length})`;
-    }
+    runBtn.disabled = false; runBtn.style.opacity = "1"; runBtn.style.cursor = "pointer";
+    runBtn.textContent = decidedCount === reqIds.length
+      ? `Run Week ${s.wk} →`
+      : `Run Week ${s.wk} → (${decidedCount}/${reqIds.length} reviewed, rest on Default)`;
   }
 }
 
@@ -2498,21 +2503,19 @@ function buildChartsHTML() {
 
 function showTrophyModal() {
   const pct = Math.min(100, Math.max(0, Math.round((s.profit / 111) * 100)));
-  const tier = pct >= 90 ? "Platinum" : pct >= 75 ? "Gold" : pct >= 55 ? "Silver" : pct >= 35 ? "Bronze" : "Challenger";
-  const fill = pct >= 90 ? "#f59e0b" : pct >= 75 ? "#fbbf24" : pct >= 55 ? "#94a3b8" : pct >= 35 ? "#b45309" : "#3b82f6";
+  const tier = pct >= 90 ? "High Performance Leader" : pct >= 75 ? "On the Path to HPO" : pct >= 55 ? "Stepping Out of BUSYness" : "Time to Eliminate BUSYness";
+  const fill = pct >= 90 ? "#f59e0b" : pct >= 75 ? "#fbbf24" : pct >= 55 ? "#94a3b8" : "#3b82f6";
   const headline = pct >= 90
-    ? "Outstanding! You are building a High Performance Organization. Now prove it can run without your follow-up."
+    ? "Congratulations Leader, You are building an HPO. Keep it up!"
     : pct >= 75
-    ? "Strong leadership! You are well on your way. A few habits still pull work back to your desk; your debrief shows which."
+    ? "Well Done Leader, You are on the path to an HPO. Keep refining!"
     : pct >= 55
-    ? "Real progress. Follow-up, quality or focus is still leaking profit. Your debrief shows where to act first."
-    : pct >= 35
-    ? "Your company is busier than it is effective. Pick the one habit that cost you most and play again."
-    : "BUSYness won this round. Better to learn that here than in your company. Study your costliest choices and try again.";
+    ? "Good Effort Leader, You are stepping out of BUSYness. Stay focused!"
+    : "Attention Leader, BUSYness is still in charge. Try again and eliminate the drag!";
   if (pct >= 75) fireConfetti();
   document.getElementById("trophy-content").innerHTML = `
     <div style="margin:0 auto 12px"><svg viewBox="0 0 64 64" width="120" height="120"><path d="M18 10h28v16c0 9-6 16-14 16s-14-7-14-16V10z" fill="${fill}" stroke="#0b2545" stroke-width="2.5"/><path d="M18 14H10c0 9 4 14 8 14M46 14h8c0 9-4 14-8 14" fill="none" stroke="#0b2545" stroke-width="2.5" stroke-linecap="round"/><rect x="28" y="42" width="8" height="10" fill="#0b2545"/><rect x="20" y="52" width="24" height="5" rx="2" fill="#0b2545"/><polygon points="32,16 34.5,21 40,21.5 36,25 37,30.5 32,27.8 27,30.5 28,25 24,21.5 29.5,21" fill="#fff"/></svg></div>
-    <div style="font-size:0.9rem;font-weight:800;text-transform:uppercase;letter-spacing:0.12em;color:var(--gold)">${tier} Executive Trophy</div>
+    <div style="font-size:0.9rem;font-weight:800;text-transform:uppercase;letter-spacing:0.12em;color:var(--gold)">${tier}</div>
     <h2>${headline}</h2>
     <div class="modal-score">HPO Score: ${s.hpoScore}/100 &bull; ₹${s.profit} Cr / ₹111 Cr Max (${pct}%)</div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0 24px;text-align:left">
@@ -2568,6 +2571,36 @@ function getEditedShareMsg(fallbackDraft) {
   const box = document.getElementById("share-msg-box");
   const val = box ? box.value.trim() : "";
   return val || (fallbackDraft === "B" ? getDraftB() : getDraftA());
+}
+let pendingShareChannel = "whatsapp";
+function openSharePanel(channel) {
+  pendingShareChannel = channel;
+  const panel = document.getElementById("share-customize-panel");
+  const box = document.getElementById("share-msg-box");
+  const btn = document.getElementById("share-confirm-btn");
+  if (!panel || !box || !btn) return;
+  const useDraftB = (channel === "linkedin" || channel === "email");
+  box.value = useDraftB ? getDraftB() : getDraftA();
+  const labels = {
+    whatsapp: "💬 Share on WhatsApp →",
+    linkedin: "💼 Copy & Open LinkedIn →",
+    email: "✉️ Open Email Draft →",
+    copy: "📋 Copy Message →"
+  };
+  btn.textContent = labels[channel] || "Share →";
+  panel.style.display = "block";
+  panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  box.focus();
+}
+function closeSharePanel() {
+  const panel = document.getElementById("share-customize-panel");
+  if (panel) panel.style.display = "none";
+}
+function executePendingShare(ev) {
+  if (pendingShareChannel === "whatsapp") shareWhatsApp(ev);
+  else if (pendingShareChannel === "linkedin") shareLinkedIn(ev);
+  else if (pendingShareChannel === "email") shareEmail(ev);
+  else copyShare(ev);
 }
 function shareWhatsApp(ev) {
   if (!isHumanShareAllowed(ev)) return;
@@ -2803,7 +2836,7 @@ function render() {
       ${buildChartsHTML()}
       ${r.dashReport ? `<div style="background:var(--subtle);border:1.5px solid var(--border-strong);border-left:5px solid var(--navy);border-radius:14px;padding:18px 20px;margin:18px 0">
         <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:0.09em;color:var(--navy);margin-bottom:10px">📊 Weekly Executive Report</div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:10px">${r.dashReport.map((item, idx) => `<div style="${idx === 0 ? 'grid-column:1 / -1;' : ''}background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:11px 14px;font-size:0.9rem;line-height:1.5"><strong style="color:var(--navy)">${item.k}:</strong> ${item.why} <span style="color:var(--sapphire);font-weight:600">→ Future Impact:</span> ${item.future}</div>`).join("")}</div>
+        <div class="dash-report-grid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px">${r.dashReport.map((item, idx) => `<div style="${idx === 0 ? 'grid-column:1 / -1;' : ''}background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:11px 14px;font-size:0.9rem;line-height:1.5"><strong style="color:var(--navy)">${item.k}:</strong> ${item.why} <span style="color:var(--sapphire);font-weight:600">→ Future Impact:</span> ${item.future}</div>`).join("")}</div>
       </div>` : ""}
       <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:0.09em;color:var(--navy);margin:14px 0 8px">🧭 Decision Breakdown</div>
       <div class="logic-list">${r.logic.map(l => `<div class="logic-item ${l.cls}"><span class="imp-badge">${l.cls === 'good' ? '▲ SUCCESS' : '▼ TRAP / COST'}</span><div><strong>${l.title}</strong><p>${l.text}</p>${l.ch ? `<span class="ch-tag">📖 ${l.ch}</span>` : ""}</div></div>`).join("")}</div>
@@ -2902,25 +2935,29 @@ function render() {
           <strong>Want to go deeper?</strong> Visit <a href="https://www.KILLBUSYness.com" target="_blank" rel="noopener" style="color:#fde68a;font-weight:700">www.KILLBUSYness.com</a> to access the <strong>eBook</strong>, <strong>Audiobook</strong>, <strong>Organizational BUSYness Audit</strong>, and executive transformation resources.
         </div>
       </div>
-      <div style="background:var(--subtle);border:1.5px solid var(--border-strong);border-radius:12px;padding:16px 18px;margin-top:16px">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
-          <strong style="font-size:0.86rem;color:var(--navy)">✨ Personalize &amp; Share Your Experience</strong>
-          <div style="display:flex;gap:6px">
-            <button type="button" class="btn-sec" style="padding:5px 10px;font-size:0.78rem" onclick="loadShareDraft('A')">WhatsApp Draft</button>
-            <button type="button" class="btn-sec" style="padding:5px 10px;font-size:0.78rem" onclick="loadShareDraft('B')">LinkedIn / Email Draft</button>
-          </div>
-        </div>
-        <textarea id="share-msg-box" rows="5" style="width:100%;padding:10px 12px;border:1.5px solid var(--border-strong);border-radius:8px;font-family:inherit;font-size:0.88rem;line-height:1.45;background:var(--bg);color:var(--text);resize:vertical">${getDraftA()}</textarea>
-        <div style="font-size:0.78rem;color:var(--muted);margin-top:5px">Edit your message above, then share below (attach your Certificate if you like).</div>
-      </div>
       <div class="btn-row">
         <button class="btn-main" onclick="init(true)">${s.profit >= 111 ? "Play Again (Maximum Achieved!)" : `Play Again &amp; Beat ₹${Math.max(111, s.profit)} Cr`}</button>
         <button class="btn-sec" onclick="window.print()">🖨 Download Certificate</button>
-        <button class="btn-sec" onclick="shareWhatsApp(event)">💬 Share on WhatsApp</button>
-        <button class="btn-sec" onclick="shareLinkedIn(event)">💼 Share on LinkedIn</button>
-        <button class="btn-sec" onclick="shareEmail(event)">✉️ Share via Email</button>
-        <button class="btn-sec" onclick="copyShare(event)">📋 Copy Share Message</button>
+        <button class="btn-sec" onclick="openSharePanel('whatsapp')">💬 Share on WhatsApp</button>
+        <button class="btn-sec" onclick="openSharePanel('linkedin')">💼 Share on LinkedIn</button>
+        <button class="btn-sec" onclick="openSharePanel('email')">✉️ Share via Email</button>
+        <button class="btn-sec" onclick="openSharePanel('copy')">📋 Copy Share Message</button>
         <button class="btn-sec" onclick="createTeamLink()">👥 Challenge Core Team</button>
+      </div>
+      <div id="share-customize-panel" style="display:none;background:var(--subtle);border:1.5px solid var(--sapphire);border-radius:12px;padding:16px 18px;margin-top:14px">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+          <strong style="font-size:0.88rem;color:var(--navy)">✨ Personalize Your Share Message</strong>
+          <div style="display:flex;gap:6px;align-items:center">
+            <button type="button" class="btn-sec" style="padding:5px 10px;font-size:0.78rem" onclick="loadShareDraft('A')">WhatsApp Draft</button>
+            <button type="button" class="btn-sec" style="padding:5px 10px;font-size:0.78rem" onclick="loadShareDraft('B')">LinkedIn / Email Draft</button>
+            <button type="button" class="btn-sec" style="padding:5px 10px;font-size:0.78rem" onclick="closeSharePanel()">✕ Close</button>
+          </div>
+        </div>
+        <textarea id="share-msg-box" rows="5" style="width:100%;padding:10px 12px;border:1.5px solid var(--border-strong);border-radius:8px;font-family:inherit;font-size:0.88rem;line-height:1.45;background:var(--bg);color:var(--text);resize:vertical">${getDraftA()}</textarea>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:10px">
+          <span style="font-size:0.78rem;color:var(--muted)">Edit your message above, then confirm to share (attach your Certificate if you like).</span>
+          <button type="button" id="share-confirm-btn" class="btn-main" style="padding:9px 18px;font-size:0.86rem;width:auto" onclick="executePendingShare(event)">Send Share →</button>
+        </div>
       </div>
       <div id="a5-cert-print">
         <div class="a5-outer"><div class="a5-inner">
@@ -2987,11 +3024,16 @@ function render() {
       return `<div class="lever"><div class="lever-top"><label>${lv.label}</label></div><span class="desc">Sales Opportunity: <strong>${salesOpp} orders</strong> (${swingLbl}${brandSalesLbl}) &bull; Base Capacity: ${baseCap}/wk</span><input type="range" min="2" max="${salesOpp}" value="${defVal}" oninput="inp['${lv.id}']=+this.value;document.getElementById('ro-${lv.id}').textContent=this.value+' Orders'"><div class="readout" id="ro-${lv.id}">${defVal} Orders</div></div>`;
     } else {
       const okOpt = lv.opts.find(o => o.ok);
+      const worstOpt = getWorstOpt(lv);
+      if (worstOpt) inp[lv.id] = worstOpt.v;
       const badOpts = lv.opts.filter(o => !o.ok).sort(() => Math.random() - 0.5);
       const targetSlot = (s.wk * 2 + W.levers.indexOf(lv)) % 3;
       const ordered = badOpts.slice();
       if (okOpt) ordered.splice(targetSlot, 0, okOpt);
-      return `<div class="lever"><div class="lever-top"><label>${lv.label}</label><span class="decided-tag">✓ Decided</span></div><span class="desc">${lv.desc}</span><div class="opt-stack">${ordered.map(o => `<button class="opt-btn" onclick="setOpt('${lv.id}','${o.v}',this)">${o.t}</button>`).join("")}</div></div>`;
+      return `<div class="lever"><div class="lever-top"><label>${lv.label}</label><span class="default-tag">Default Selected</span><span class="decided-tag">✓ Decided</span></div><span class="desc">${lv.desc}</span><div class="opt-stack">${ordered.map(o => {
+        const isDef = worstOpt && o.v === worstOpt.v;
+        return `<button class="opt-btn${isDef ? ' default-active' : ''}" onclick="setOpt('${lv.id}','${o.v}',this)">${o.t}${isDef ? '<span class="opt-default-pill">Default</span>' : ''}</button>`;
+      }).join("")}</div></div>`;
     }
   }).join("");
 
@@ -3030,7 +3072,7 @@ function render() {
       </div>
     </div>
     <div class="lever-grid">${leversHTML}</div>
-    <button class="btn-main" id="run-wk-btn" disabled style="opacity:0.45;cursor:not-allowed" onclick="submitWeek(${salesOpp})">Select all 4 decisions to Run Week ${s.wk} (0 / 4)</button>`;
+    <button class="btn-main" id="run-wk-btn" onclick="submitWeek(${salesOpp})">Run Week ${s.wk} → (0/4 reviewed — Defaults Selected)</button>`;
   startPhaseTimer("week");
 }
 
