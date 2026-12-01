@@ -2633,6 +2633,12 @@ function createTeamLink() {
   navigator.clipboard.writeText(url).then(() => alert(`Team Challenge Link copied!\n\n${url}\n\nShare this with your Core Team to play and compare results.`));
 }
 
+function copyPact() {
+  const v = id => (document.getElementById(id)?.value || "").trim() || "(not filled yet)";
+  const txt = `⚡ MY KILL BUSYness LEADERSHIP ACTION PACT\n\n1. Follow-up I will stop: ${v('pact-1')}\n2. Meeting I will cancel/convert: ${v('pact-2')}\n3. BUSYness we will stop this quarter: ${v('pact-3')}\n4. My 30-day accountability check: ${v('pact-4')}\n\n— Committed via www.KILLBUSYness.com`;
+  navigator.clipboard.writeText(txt).then(() => alert("Your Leadership Action Pact has been copied! Paste it into your calendar, notes, or send it to your accountability partner."));
+}
+
 function showGloss(k) {
   const box = document.getElementById("gloss-box");
   const g = GLOSSARY[k];
@@ -2905,21 +2911,41 @@ function render() {
       <p style="font-size:0.86rem;color:var(--muted);margin-bottom:10px">💡 <em>Missed Sales Opportunity is designed to test your restraint: High-Performance Leaders don't capture it by overloading today's capacity — they unlock it by eliminating Follow-Up Load and building Brand Credibility.</em></p>
       <div style="overflow-x:auto"><table><thead><tr><th>Wk</th><th>Focus</th><th>Max Sales Opp</th><th>Delivered</th><th>Missed Sales Opp</th><th>Backlog</th><th>Follow-Up</th><th>Quality</th><th>Credibility</th><th>Revenue</th><th>Expense</th><th>Net Profit</th></tr></thead><tbody id="wk-detail-rows" class="hidden">${s.history.map(h => `<tr><td>W${h.wk}</td><td>${h.focus}</td><td>${h.maxSalesOpp ?? '-'}</td><td>${h.delivered}</td><td style="color:${(h.missedSalesOpp||0)>0?'var(--crimson)':'var(--emerald)'};font-weight:700">${h.missedSalesOpp ?? '-'}</td><td style="color:${(h.missed||0)>0?'var(--crimson)':'var(--emerald)'}">${h.missed || 0}</td><td>${h.tax}%</td><td>${h.qual}%</td><td>${h.brand}%</td><td>₹${h.wkRev} Cr</td><td>₹${h.wkExp} Cr</td><td><strong>₹${h.wkProfit} Cr</strong></td></tr>`).join("")}</tbody><tbody><tr style="background:var(--subtle);font-weight:800;border-top:2px solid var(--border-strong)"><td colspan="2">TOTAL</td><td>${s.history.reduce((a,h)=>a+(h.maxSalesOpp||0),0)}</td><td>${s.history.reduce((a,h)=>a+(h.delivered||0),0)}</td><td style="color:var(--crimson)">${s.history.reduce((a,h)=>a+(h.missedSalesOpp||0),0)}</td><td>${s.history.reduce((a,h)=>a+(h.missed||0),0)}</td><td>${s.tax}%</td><td>${s.qual}%</td><td>${s.brand}%</td><td>₹${s.totRev} Cr</td><td>₹${s.totExp} Cr</td><td>₹${s.profit} Cr</td></tr></tbody></table></div>
       <div style="margin-top:8px;margin-bottom:14px"><button class="btn-sec" style="padding:7px 14px;font-size:0.82rem" onclick="const el=document.getElementById('wk-detail-rows');const open=!el.classList.toggle('hidden');this.textContent=open?'Hide Week-by-Week Breakdown ▴':'📊 View Week-by-Week Breakdown ▾'">📊 View Week-by-Week Breakdown ▾</button></div>
-      <div style="background:var(--gold-bg);border:1.5px solid var(--gold-border);border-left:5px solid var(--gold);border-radius:12px;padding:18px 20px;margin:20px 0">
-        <div style="font-size:0.82rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:var(--navy);margin-bottom:8px">📝 Monday Morning Commitment &amp; Core Team Debrief</div>
-        <p style="font-size:0.9rem;color:var(--muted);margin-bottom:10px">Your simulation is over. Your company opens on Monday. Write down your commitments:</p>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-bottom:14px">
-          <div><label style="font-size:0.78rem;font-weight:700;color:var(--navy)">1. One follow-up I will stop doing (and its new owner):</label><input style="width:100%;padding:8px 10px;margin-top:4px;border:1px solid var(--border-strong);border-radius:8px;font-size:0.88rem" placeholder="e.g., Weekly dispatch chase → Production Head"></div>
-          <div><label style="font-size:0.78rem;font-weight:700;color:var(--navy)">2. One meeting I will end or turn into a decision meeting:</label><input style="width:100%;padding:8px 10px;margin-top:4px;border:1px solid var(--border-strong);border-radius:8px;font-size:0.88rem" placeholder="e.g., Monday 2-hr status review"></div>
-          <div><label style="font-size:0.78rem;font-weight:700;color:var(--navy)">3. One thing we will stop this quarter:</label><input style="width:100%;padding:8px 10px;margin-top:4px;border:1px solid var(--border-strong);border-radius:8px;font-size:0.88rem" placeholder="e.g., Low-margin custom bids"></div>
-          <div><label style="font-size:0.78rem;font-weight:700;color:var(--navy)">4. Who will check on me, and when (within 30 days):</label><input style="width:100%;padding:8px 10px;margin-top:4px;border:1px solid var(--border-strong);border-radius:8px;font-size:0.88rem" placeholder="e.g., CFO on 15th of next month"></div>
+      <div style="background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);border:2px solid var(--navy);border-radius:16px;overflow:hidden;margin:22px 0;box-shadow:0 10px 28px rgba(11,37,69,0.08)">
+        <div style="background:linear-gradient(135deg,#0b2545 0%,#1d4ed8 100%);color:#fff;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+          <div>
+            <div style="font-size:0.74rem;font-weight:800;text-transform:uppercase;letter-spacing:0.12em;color:#fde68a;margin-bottom:3px">⚡ From Insight to Action</div>
+            <h3 style="font-family:var(--serif);font-size:1.35rem;color:#fff;margin:0">Your Leadership Action Pact</h3>
+            <p style="font-size:0.88rem;color:#dbeafe;margin:4px 0 0">Insight without action is just another form of BUSYness. Lock in 4 concrete shifts starting tomorrow.</p>
+          </div>
+          <button type="button" class="btn-sec" style="background:#fde68a;color:#0b2545;border-color:#f59e0b;padding:8px 14px;font-size:0.82rem" onclick="copyPact()">📋 Copy My Pact</button>
         </div>
-        <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-size:0.88rem;line-height:1.55">
-          <strong style="color:var(--navy)">Core Team Debrief (30 Minutes):</strong><br>
-          1. Which decision did we argue about most, and what does that reveal about us?<br>
-          2. Where is a Chase Machine running in our company today, and what feeds it?<br>
-          3. Which choice looked sensible in the game but cost us later? Where are we making it now?<br>
-          4. What will each of us stop by next Monday, and how will the others know?
+        <div style="padding:18px 22px">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;margin-bottom:16px">
+            <div style="background:var(--bg);border:1.5px solid var(--border);border-left:4px solid #1d4ed8;border-radius:10px;padding:12px 14px">
+              <label style="font-size:0.8rem;font-weight:800;color:var(--navy);display:block;margin-bottom:6px"><span style="color:#1d4ed8">01</span> Stop Chasing — One follow-up I will permanently stop (and its new owner):</label>
+              <input id="pact-1" style="width:100%;padding:9px 11px;border:1.5px solid var(--border-strong);border-radius:8px;font-size:0.88rem;background:var(--subtle);color:var(--text)" placeholder="e.g., Daily dispatch chase → Production Head">
+            </div>
+            <div style="background:var(--bg);border:1.5px solid var(--border);border-left:4px solid #059669;border-radius:10px;padding:12px 14px">
+              <label style="font-size:0.8rem;font-weight:800;color:var(--navy);display:block;margin-bottom:6px"><span style="color:#059669">02</span> Reclaim Reflection Space — One meeting I will cancel or make decision-only:</label>
+              <input id="pact-2" style="width:100%;padding:9px 11px;border:1.5px solid var(--border-strong);border-radius:8px;font-size:0.88rem;background:var(--subtle);color:var(--text)" placeholder="e.g., Weekly 2-hr status review">
+            </div>
+            <div style="background:var(--bg);border:1.5px solid var(--border);border-left:4px solid #d97706;border-radius:10px;padding:12px 14px">
+              <label style="font-size:0.8rem;font-weight:800;color:var(--navy);display:block;margin-bottom:6px"><span style="color:#d97706">03</span> Kill Low-Value BUSYness — One habit or initiative we will stop this quarter:</label>
+              <input id="pact-3" style="width:100%;padding:9px 11px;border:1.5px solid var(--border-strong);border-radius:8px;font-size:0.88rem;background:var(--subtle);color:var(--text)" placeholder="e.g., Low-margin custom bids">
+            </div>
+            <div style="background:var(--bg);border:1.5px solid var(--border);border-left:4px solid #7c3aed;border-radius:10px;padding:12px 14px">
+              <label style="font-size:0.8rem;font-weight:800;color:var(--navy);display:block;margin-bottom:6px"><span style="color:#7c3aed">04</span> Accountability Partner — Who will check on me within 30 days (and when):</label>
+              <input id="pact-4" style="width:100%;padding:9px 11px;border:1.5px solid var(--border-strong);border-radius:8px;font-size:0.88rem;background:var(--subtle);color:var(--text)" placeholder="e.g., CFO on the 15th of next month">
+            </div>
+          </div>
+          <div style="background:var(--gold-bg);border:1px solid var(--gold-border);border-radius:10px;padding:13px 16px;font-size:0.88rem;line-height:1.6">
+            <strong style="color:var(--navy);display:block;margin-bottom:4px">🧭 30-Minute Core Team Debrief — 4 Questions for Your Leadership Team:</strong>
+            1. Which decision did we argue about most, and what does that reveal about us?<br>
+            2. Where is a Chase Machine running in our company today, and what feeds it?<br>
+            3. Which choice looked sensible in the simulation but cost us later? Where are we making it now?<br>
+            4. What will each of us stop starting this week, and how will the others know?
+          </div>
         </div>
       </div>
       <div class="callout" style="background:var(--subtle);border-color:var(--border);border-left-color:var(--sapphire)">
