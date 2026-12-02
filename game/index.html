@@ -243,7 +243,9 @@ input, textarea, select { -webkit-user-select: text; -moz-user-select: text; use
 img { -webkit-user-drag: none; pointer-events: none; }
 @media print {
   @page { size: A5 landscape; margin: 0; }
-  body * { visibility: hidden !important; }
+  html, body { width: 210mm !important; height: 148mm !important; max-height: 148mm !important; overflow: hidden !important; margin: 0 !important; padding: 0 !important; background: #fff !important; }
+  .nav, .prog-wrap, .global-portal-bar, .modal-overlay, #confetti-canvas, .kpis, .screen > :not(#a5-cert-print) { display: none !important; }
+  .wrap, .screen { margin: 0 !important; padding: 0 !important; border: none !important; box-shadow: none !important; max-width: none !important; background: transparent !important; }
   #a5-cert-print, #a5-cert-print * { visibility: visible !important; }
   #a5-cert-print {
     display: block !important;
@@ -256,6 +258,8 @@ img { -webkit-user-drag: none; pointer-events: none; }
     padding: 7mm !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
   }
 }
 #a5-cert-print { display: none; }
@@ -2941,7 +2945,7 @@ function render() {
             <div style="width:34mm;display:flex;align-items:center;justify-content:flex-end;flex-shrink:0"><img src="assets/mi-logo.jpeg" alt="Management Innovations" style="height:10.5mm;border-radius:4px;background:#fff;padding:1.5px 4px;border:none"></div>
           </div>
           <div style="text-align:center;padding:2mm 4mm">
-            <div style="font-size:8.5pt;font-weight:800;letter-spacing:0.22em;text-transform:uppercase;color:#b45309;margin-bottom:2.5mm">Certificate of Executive Completion</div>
+            <div style="font-size:8.5pt;font-weight:800;letter-spacing:0.22em;text-transform:uppercase;color:#b45309;margin-bottom:2.5mm">Certificate of Successful Participation</div>
             <div style="font-size:9.5pt;color:#475569;font-style:italic;font-family:'Playfair Display',serif;margin-bottom:2mm">This is proudly presented to</div>
             <div style="font-family:'Playfair Display',serif;font-size:25pt;font-weight:700;color:#0b2545;line-height:1.15;display:inline-block;border-bottom:1.5px solid #d97706;padding:0 12mm 1.5mm;margin-bottom:3.5mm">${(s.ceoName || "Executive Leader").replace(/</g, "&lt;")}</div>
             <p style="font-size:9.2pt;line-height:1.55;color:#1e293b;max-width:158mm;margin:0 auto">for successfully completing the <strong style="color:#0b2545">KILL BUSYness Executive Simulation</strong>, demonstrating leadership commitment to eliminating operational BUSYness, building No-Follow-Up accountability, and architecting a High-Performance Organization.</p>
@@ -2955,7 +2959,7 @@ function render() {
             <div style="flex:0 0 auto;display:flex;align-items:center;gap:3.5mm">
               <img src="assets/book-cover.jpg" alt="KILL BUSYness Book Cover" style="height:19mm;border-radius:3px;border:1.5px solid #d97706;box-shadow:0 3px 8px rgba(11,37,69,0.2)">
               <div style="text-align:left">
-                <div style="display:inline-block;background:linear-gradient(135deg,#0b2545,#1e3a8a);color:#fde68a;font-size:7pt;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;padding:2mm 4.5mm;border-radius:999px;border:1.5px solid #f59e0b">★ Verified Completion ★</div>
+                <div style="display:inline-block;background:linear-gradient(135deg,#0b2545,#1e3a8a);color:#fde68a;font-size:7pt;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;padding:2mm 4.5mm;border-radius:999px;border:1.5px solid #f59e0b">★ Verified Participation ★</div>
                 <div style="font-size:7.2pt;font-weight:700;color:#0b2545;margin-top:1.5mm">www.KILLBUSYness.com</div>
               </div>
             </div>
