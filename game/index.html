@@ -2575,6 +2575,19 @@ function createTeamLink() {
   navigator.clipboard.writeText(url).then(() => alert(`Team Challenge Link copied!\n\n${url}\n\nShare this with your Core Team to play and compare results.`));
 }
 
+function downloadCert() {
+  if (!s.ceoName || !s.ceoName.trim()) {
+    const entered = prompt("Enter your full name as you would like it printed on your Certificate:", "");
+    if (entered && entered.trim()) {
+      s.ceoName = entered.trim();
+      saveProgress();
+      const el = document.getElementById("cert-recipient-name");
+      if (el) el.textContent = s.ceoName;
+    }
+  }
+  window.print();
+}
+
 function copyPact() {
   const v = id => (document.getElementById(id)?.value || "").trim() || "(not filled yet)";
   const txt = `⚡ MY KILL BUSYness LEADERSHIP ACTION PACT\n\n1. Follow-up I will stop: ${v('pact-1')}\n2. Meeting I will cancel/convert: ${v('pact-2')}\n3. BUSYness we will stop this quarter: ${v('pact-3')}\n4. My 30-day accountability check: ${v('pact-4')}\n\n— Committed via www.KILLBUSYness.com`;
@@ -2911,7 +2924,7 @@ function render() {
       </div>
       <div class="btn-row">
         <button class="btn-main" onclick="init(true)">${s.profit >= 331 ? "Play Again (Maximum Achieved!)" : `Play Again &amp; Beat ₹${Math.max(331, s.profit)} Cr`}</button>
-        <button class="btn-sec" onclick="window.print()">🖨 Download Certificate</button>
+        <button class="btn-sec" onclick="downloadCert()">🖨 Download Certificate</button>
         <button class="btn-sec" onclick="openSharePanel('whatsapp')">💬 Share on WhatsApp</button>
         <button class="btn-sec" onclick="openSharePanel('linkedin')">💼 Share on LinkedIn</button>
         <button class="btn-sec" onclick="openSharePanel('email')">✉️ Share via Email</button>
@@ -2947,7 +2960,7 @@ function render() {
           <div style="text-align:center;padding:2mm 4mm">
             <div style="font-size:8.5pt;font-weight:800;letter-spacing:0.22em;text-transform:uppercase;color:#b45309;margin-bottom:2.5mm">Certificate of Successful Participation</div>
             <div style="font-size:9.5pt;color:#475569;font-style:italic;font-family:'Playfair Display',serif;margin-bottom:2mm">This is proudly presented to</div>
-            <div style="font-family:'Playfair Display',serif;font-size:25pt;font-weight:700;color:#0b2545;line-height:1.15;display:inline-block;border-bottom:1.5px solid #d97706;padding:0 12mm 1.5mm;margin-bottom:3.5mm">${(s.ceoName || "Executive Leader").replace(/</g, "&lt;")}</div>
+            <div id="cert-recipient-name" style="font-family:'Playfair Display',serif;font-size:25pt;font-weight:700;color:#0b2545;line-height:1.15;display:inline-block;border-bottom:1.5px solid #d97706;padding:0 12mm 1.5mm;margin-bottom:3.5mm">${(s.ceoName || "Executive Leader").replace(/</g, "&lt;")}</div>
             <p style="font-size:9.2pt;line-height:1.55;color:#1e293b;max-width:158mm;margin:0 auto">for successfully completing the <strong style="color:#0b2545">KILL BUSYness Executive Simulation</strong>, demonstrating leadership commitment to eliminating operational BUSYness, building No-Follow-Up accountability, and architecting a High-Performance Organization.</p>
           </div>
           <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:10mm;padding-top:3mm;border-top:1px solid #e2e8f0">
