@@ -1987,13 +1987,29 @@ async function nextWeek() {
   render();
 }
 
-function copyJoinLink() {
-  const url = `${window.location.origin}${window.location.pathname}?room=${me.roomCode}`;
-  navigator.clipboard.writeText(url).then(() => alert(`Live Boardroom Join Link Copied!
+function getJoinUrl() {
+  return `${window.location.origin}${window.location.pathname}?room=${me.roomCode}`;
+}
+function getJoinMsg() {
+  return `Join our Live 4-Seat KILL BUSYness Boardroom Simulation!
 
-${url}
+Room Code: ${me.roomCode}
+Click to join and claim your Executive Seat:
+${getJoinUrl()}`;
+}
+function copyJoinLink() {
+  navigator.clipboard.writeText(getJoinUrl()).then(() => alert(`Live Boardroom Join Link Copied!
+
+${getJoinUrl()}
 
 Share this with your leadership team so each leader can join on their own laptop/phone.`));
+}
+function shareRoomWhatsApp() {
+  window.open(`https://wa.me/?text=${encodeURIComponent(getJoinMsg())}`, "_blank", "noopener");
+}
+function shareRoomEmail() {
+  const subj = `Join our Live KILL BUSYness Boardroom (Room ${me.roomCode})`;
+  window.location.href = `mailto:?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(getJoinMsg())}`;
 }
 
 function render() {
@@ -2032,7 +2048,11 @@ function render() {
           <div style="font-size:0.76rem;font-weight:800;text-transform:uppercase;color:var(--gold)">Boardroom Lobby • Room ${esc(room.room_code)}</div>
           <h2 style="font-family:var(--serif);color:var(--navy)">Select Your Executive Seat</h2>
         </div>
-        <button class="btn btn-s" onclick="copyJoinLink()">📋 Copy Join Link for Team</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-s" style="padding:8px 13px;font-size:0.84rem" onclick="copyJoinLink()">📋 Copy Link</button>
+          <button class="btn btn-s" style="padding:8px 13px;font-size:0.84rem" onclick="shareRoomWhatsApp()">💬 WhatsApp</button>
+          <button class="btn btn-s" style="padding:8px 13px;font-size:0.84rem" onclick="shareRoomEmail()">✉️ Email</button>
+        </div>
       </div>
       <div class="grid-2" style="margin-bottom:18px">
         ${SEATS.map(st => {
