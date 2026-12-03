@@ -2897,6 +2897,7 @@ function render() {
             <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
               <input type="text" placeholder="Team Code (e.g., ACME2026)" value="${s.teamCode || ''}" oninput="s.teamCode=this.value.trim().toUpperCase()" style="padding:7px 10px;border:1.5px solid var(--border-strong);border-radius:8px;font-size:0.86rem;min-width:190px;background:#fff">
               <button type="button" class="btn-sec" style="padding:7px 12px;font-size:0.8rem" onclick="createTeamLink()">📋 Copy Team Invite Link</button>
+              <a href="room.html" class="btn-sec" style="padding:7px 12px;font-size:0.8rem;text-decoration:none;background:linear-gradient(135deg,#0b2545,#1d4ed8);color:#fff;border-color:#1e40af">🚀 Launch Live 4-Seat Boardroom &rarr;</a>
             </div>
             <div style="color:var(--muted);font-size:0.78rem;margin-top:5px">In Team Mode, each week's 4 decisions are tagged by Executive Seat (CEO, Operations, People/Quality, Sales) for live boardroom debate — or share the invite link so each leader plays on their own device!</div>
           </div>

@@ -1,0 +1,2124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Live 4-Seat Boardroom — KILL BUSYness Executive Simulation</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#ffffff; --canvas:#fdfbf7; --subtle:#fbf6ec; --border:#eadfcd; --border-strong:#dec9a4;
+  --navy:#0b2545; --sapphire:#1d4ed8; --gold:#c89b3c; --emerald:#059669; --crimson:#dc2626; --muted:#64748b;
+  --serif:'Playfair Display',Georgia,serif; --sans:'Inter',system-ui,sans-serif;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:linear-gradient(180deg,#fdfbf7 0%,#faf4e8 50%,#fdfbf7 100%); color:#0f172a; font-family:var(--sans); font-size:15.5px; line-height:1.55; min-height:100vh; }
+.nav { background:var(--navy); color:#fff; padding:10px 22px; border-bottom:2px solid rgba(245,158,11,0.45); box-shadow:0 4px 20px rgba(11,37,69,0.2); }
+.nav-in { max-width:1280px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+.brand { display:flex; align-items:center; gap:10px; }
+.brand strong { font-family:var(--serif); font-size:1.15rem; line-height:1.2; }
+.wrap { max-width:1200px; margin:22px auto 48px; padding:0 18px; }
+.card { background:#fff; border:1.5px solid #e8dcc6; border-radius:18px; padding:26px 30px; box-shadow:0 14px 44px rgba(139,98,32,0.08); margin-bottom:18px; }
+.kpis { display:grid; grid-template-columns:repeat(6,1fr); gap:10px; margin-bottom:18px; }
+.kpi { background:#fffdf9; border:1.5px solid var(--border); border-top:4px solid var(--gold); border-radius:12px; padding:10px 12px; text-align:center; }
+.kpi .l { font-size:0.65rem; font-weight:800; text-transform:uppercase; color:var(--muted); }
+.kpi .v { font-family:var(--serif); font-size:1.35rem; font-weight:700; color:var(--navy); margin-top:2px; font-variant-numeric:tabular-nums; }
+.btn { padding:11px 18px; border-radius:10px; font-weight:700; font-size:0.92rem; cursor:pointer; border:none; transition:all 0.16s ease; }
+.btn-p { background:linear-gradient(135deg,#0b2545,#1d4ed8); color:#fff; box-shadow:0 6px 16px rgba(11,37,69,0.2); }
+.btn-p:hover:not(:disabled) { transform:translateY(-1px); }
+.btn-p:disabled { opacity:0.45; cursor:not-allowed; }
+.btn-s { background:#fffdf9; border:1.5px solid var(--border-strong); color:var(--navy); }
+.grid-2 { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+.seat-card { background:#fffdf9; border:1.5px solid var(--border); border-radius:14px; padding:16px; transition:all 0.18s ease; }
+.seat-card.mine { border-color:#1d4ed8; background:#eff6ff; box-shadow:0 6px 18px rgba(29,78,216,0.12); }
+.seat-card.taken { border-color:#10b981; background:#ecfdf5; }
+.opt-btn { width:100%; text-align:left; padding:12px 14px; border:1.5px solid var(--border); border-radius:10px; background:#fff; color:#0f172a; font-size:0.92rem; font-weight:600; cursor:pointer; margin-top:8px; transition:all 0.16s ease; }
+.opt-btn:hover { border-color:#d4af37; background:#fdf8ee; }
+.opt-btn.active { background:linear-gradient(135deg,#0b2545,#1d4ed8); color:#fff; border-color:#1e40af; }
+.pill { display:inline-block; padding:3px 10px; border-radius:999px; font-size:0.75rem; font-weight:800; }
+.pill-ok { background:#ecfdf5; color:#047857; border:1px solid #a7f3d0; }
+.pill-wait { background:#fffbeb; color:#b45309; border:1px solid #fde68a; }
+input, select { padding:10px 12px; border:1.5px solid var(--border-strong); border-radius:9px; font-size:0.94rem; background:#fff; width:100%; }
+.flow-track { display:grid; grid-template-columns:1fr 20px 1fr 20px 1fr 20px 1fr 20px 1fr; align-items:center; gap:4px; margin:12px 0; }
+.flow-node { background:#fff; border:1.5px solid #e2e8f0; border-radius:10px; padding:8px; text-align:center; }
+.flow-node.ok { border-color:#10b981; background:#ecfdf5; }
+.flow-node.warn { border-color:#f59e0b; background:#fffbeb; }
+.flow-node.bad { border-color:#ef4444; background:#fef2f2; }
+@media (max-width:820px) { .kpis { grid-template-columns:repeat(2,1fr); } .grid-2, .flow-track { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-in">
+    <div class="brand">
+      <img src="../game/assets/emblem_circle.png" alt="Lion" style="width:38px;height:38px;border-radius:50%;border:2px solid #f59e0b;background:#fff">
+      <div><strong>KILL <em style="font-style:normal;color:#ef4444">BUSY</em>ness — Live 4-Seat Boardroom</strong><div style="font-size:0.72rem;color:#93c5fd;letter-spacing:0.06em;text-transform:uppercase">Real-Time Multi-Device Executive Simulation</div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <span id="room-badge" style="font-size:0.84rem;font-weight:800;color:#fde68a"></span>
+      <a href="index.html" style="color:#fde68a;text-decoration:none;font-size:0.86rem;font-weight:700">← Solo Mode</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="app"></main>
+
+<script>
+const SB_URL = "https://oictzdcrdqgwawezwjzr.supabase.co";
+const SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9pY3R6ZGNyZHFnd2F3ZXp3anpyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU5OTc5MzQsImV4cCI6MjEwMTU3MzkzNH0._-QPa4TDifIriTJlcuP05w6eCPnXUjcFDQNcFEQ0kB8";
+const WEEKS = [
+  {
+    "wk": 1,
+    "focus": "Week 1 Kickoff",
+    "kicker": "Week 1 of 10 • Week 1 Kickoff & Rising Demand",
+    "title": "Strong Demand, Tight Deadlines",
+    "lead": "<p>Monday, Week 1. You are the CEO.</p><p>Demand is healthy. Your company is busy, perhaps too busy. Like many companies, it runs on reminders.</p><p>Your Production Head spends half the week chasing overdue commitments and wants to hire coordinators now. A flagship project starts soon, and it has no Lead Engineer. Meetings run long, and they end without owners.</p><p>What you decide today becomes the operating tone.</p>",
+    "whispers": [
+      {
+        "who": "Production Head",
+        "txt": "“I lose half my week to chasing. Give me two coordinators and I can get back to running production.”"
+      },
+      {
+        "who": "Sales Head",
+        "txt": "“Demand has not looked this good all year. Book it now. We have always found a way to deliver.”"
+      },
+      {
+        "who": "Quality Head",
+        "txt": "“A wrong Lead Engineer hurts us for months. An empty chair at kickoff hurts us on day one, and the client is watching.”"
+      }
+    ],
+    "levers": [
+      {
+        "id": "orders",
+        "type": "slider",
+        "label": "1. Weekly Order Intake",
+        "desc": "Orders accepted this week.",
+        "min": 2,
+        "max": 10,
+        "val": 7,
+        "unit": " Orders"
+      },
+      {
+        "id": "coords",
+        "type": "opt",
+        "label": "2. Follow-Up Support",
+        "desc": "Production asks for coordinators to track overdue commitments.",
+        "opts": [
+          {
+            "v": "no",
+            "t": "No coordinators: each owner must close their own commitments",
+            "dTax": -7,
+            "ok": true,
+            "ch": "Ch 1 & 8 (NFR)",
+            "recT": "Eliminated Accountability Tax",
+            "recI": "This is the first step to No Follow-Up Required (NFR): owners keep their own promises, and capacity returns to delivery."
+          },
+          {
+            "v": "one",
+            "t": "One coordinator for 30 days while owners reset commitments",
+            "dTax": 3,
+            "ok": false,
+            "ch": "Ch 1 (Chase Machine)",
+            "recT": "Hired 1 Temporary Coordinator",
+            "recI": "A temporary chaser tells owners that someone else will remember. Follow-up rises."
+          },
+          {
+            "v": "yes",
+            "t": "Two coordinators to track commitments daily and protect dates",
+            "dTax": 10,
+            "ok": false,
+            "ch": "Ch 1 (Chase Machine)",
+            "recT": "Hired 2 Coordinators",
+            "recI": "Two full-time chasers make late commitments normal. The Chase Machine grows and eats capacity."
+          }
+        ]
+      },
+      {
+        "id": "hire",
+        "type": "opt",
+        "label": "3. Urgent Engineering Hire",
+        "desc": "A key project needs a Lead Engineer before kickoff.",
+        "opts": [
+          {
+            "v": "fast",
+            "t": "Hire the available candidate now so kickoff starts on time",
+            "lagWk": 3,
+            "lagQual": -12,
+            "lagBrand": -5,
+            "chainIdx": 0,
+            "ok": false,
+            "ch": "Ch 4.a (Recruitment)",
+            "recT": "Hired Available Fast (W1)",
+            "recI": "The chair is filled today. The skill gap surfaces in Week 3 as weaker quality and credibility."
+          },
+          {
+            "v": "contract",
+            "t": "Use a short-term contractor to lead until the right hire joins",
+            "lagWk": 3,
+            "lagQual": -4,
+            "chainIdx": 0,
+            "ok": false,
+            "ch": "Ch 4.a (Recruitment)",
+            "recT": "Used Short-Term Contractor (W1)",
+            "recI": "The bridge holds for kickoff, but the handover costs you quality in Week 3."
+          },
+          {
+            "v": "rigor",
+            "t": "Run the full selection process before naming a Lead Engineer",
+            "invCost": 2,
+            "lagWk": 3,
+            "lagQual": 10,
+            "chainIdx": 0,
+            "ok": true,
+            "ch": "Ch 4.a (Recruitment)",
+            "recT": "Followed Rigorous Selection Process",
+            "recI": "Proper selection costs money and patience now. The right engineer lifts quality from Week 3."
+          }
+        ]
+      },
+      {
+        "id": "meet",
+        "type": "opt",
+        "label": "4. Executive Meeting Design",
+        "desc": "Weekly meetings currently run long with no clear owners.",
+        "opts": [
+          {
+            "v": "vis",
+            "t": "Run structured status reviews so every leader stays aligned on facts",
+            "dWs": -6,
+            "ok": false,
+            "ch": "Ch 1 (Meetings)",
+            "recI": "Everyone is informed and little is decided. Leadership time disappears."
+          },
+          {
+            "v": "short",
+            "t": "Cap each status meeting at 45 minutes with a strict agenda",
+            "dWs": -2,
+            "ok": false,
+            "ch": "Ch 1 (Meetings)",
+            "recI": "Shorter status meetings still produce status. Calendars stay crowded."
+          },
+          {
+            "v": "dec",
+            "t": "Replace status updates with meetings held only for decisions",
+            "dWs": 6,
+            "dTax": -4,
+            "ok": true,
+            "ch": "Ch 1 (Decision Meetings)",
+            "recI": "Meetings now end in decisions with owners. Leadership time opens up and fewer things need chasing."
+          }
+        ]
+      },
+      {
+        "id": "mirror",
+        "type": "opt",
+        "label": "5. Rolling Out Standards",
+        "desc": "How do you introduce higher reliability to your VPs?",
+        "opts": [
+          {
+            "v": "memo",
+            "t": "Publish a crisp reliability charter with clear accountability metrics",
+            "dBrand": -2,
+            "lagWk": 2,
+            "lagQual": -2,
+            "ok": false,
+            "ch": "Ch 8 (CEO Mirror)",
+            "recI": "A memo asks for what conduct has not yet shown. Credibility slips, and quality follows in Week 2."
+          },
+          {
+            "v": "hr",
+            "t": "Have HR train all managers in reliability, starting this month",
+            "dBrand": 1,
+            "ok": false,
+            "ch": "Ch 8 (CEO Mirror)",
+            "recI": "A workshop raises awareness a little. Managers still watch what you do."
+          },
+          {
+            "v": "model",
+            "t": "Apply the standard to your own commitments before theirs",
+            "dBrand": 4,
+            "ok": true,
+            "ch": "Ch 8 (CEO Mirror)",
+            "recI": "People copy the leader who keeps their word first. Credibility rises."
+          }
+        ]
+      }
+    ],
+    "monkGood": "When a leader keeps a promise before writing a memo, people learn from the conduct, not the command. Which promise of yours is your team watching today?",
+    "monkBad": "When urgency chooses for you, you do not cure the leak; you build a monument to it. Where in your company is someone paid to remind others of their word?"
+  },
+  {
+    "wk": 2,
+    "focus": "Purpose & Friction",
+    "kicker": "Week 2 of 10 • Growth Friction & Purpose",
+    "title": "New Hires, Purpose Gap & A Tempting Bid",
+    "lead": "<p>Week 2. Growth is starting to hurt.</p><p>New hires are joining, and Production needs them productive this week, not after weeks of coaching. Your purpose still looks inspiring on the wall. Two levels down, it has become a KPI checklist.</p><p>Sales has brought in your largest custom order of the quarter. It sits outside your standard capability, and the margin is thin. Make your calls.</p>",
+    "whispers": [
+      {
+        "who": "Sales Head",
+        "txt": "“It is the biggest order of the quarter. Sign it. Our people always rise to a challenge.”"
+      },
+      {
+        "who": "CFO",
+        "txt": "“On paper it covers its direct costs and keeps the plant loaded. What it does to our standard orders is not in my spreadsheet.”"
+      },
+      {
+        "who": "Production Head",
+        "txt": "“We are short-handed today. Give new hires one day of orientation and they start earning tomorrow. They learn fastest on the job.”"
+      }
+    ],
+    "levers": [
+      {
+        "id": "orders",
+        "type": "slider",
+        "label": "1. Weekly Order Intake",
+        "desc": "Orders accepted this week.",
+        "min": 3,
+        "max": 10,
+        "val": 6,
+        "unit": " Orders"
+      },
+      {
+        "id": "train",
+        "type": "opt",
+        "label": "2. New-Hire Onboarding",
+        "desc": "How are new hires integrated into the team?",
+        "opts": [
+          {
+            "v": "short",
+            "t": "One day of orientation, then learn on live work with the team",
+            "dQual": -6,
+            "lagWk": 4,
+            "lagQual": -6,
+            "lagBrand": -2,
+            "chainIdx": 1,
+            "ok": false,
+            "ch": "Ch 4.b (Training)",
+            "recT": "1-Day Orientation Only",
+            "recI": "New hires copy whatever they see, shortcuts included. Quality drops now and again in Week 4."
+          },
+          {
+            "v": "buddy",
+            "t": "Shadow a senior colleague for three days before starting",
+            "dQual": -1,
+            "lagWk": 4,
+            "lagQual": -2,
+            "chainIdx": 1,
+            "ok": false,
+            "ch": "Ch 4.b (Training)",
+            "recI": "Three days of shadowing passes on habits, good and bad. Quality still slips."
+          },
+          {
+            "v": "rigor",
+            "t": "Run structured onboarding and coaching before expecting full independent output",
+            "invCost": 2.5,
+            "dQual": 7,
+            "lagWk": 4,
+            "lagQual": 5,
+            "chainIdx": 1,
+            "ok": true,
+            "ch": "Ch 4.b (Training)",
+            "recT": "Structured Onboarding Coaching",
+            "recI": "Training costs money and time now, and repays you in quality now and again in Week 4."
+          }
+        ]
+      },
+      {
+        "id": "bid",
+        "type": "opt",
+        "label": "3. Low-Margin Custom Bid",
+        "desc": "A large order outside your standard capability.",
+        "opts": [
+          {
+            "v": "sign",
+            "t": "Accept it: bank the revenue and solve delivery as it comes",
+            "dBrand": -8,
+            "lagWk": 4,
+            "lagBrand": -6,
+            "lagTax": 5,
+            "chainIdx": 3,
+            "ok": false,
+            "ch": "Ch 4.d (Sales)",
+            "recT": "Signed Wrong-Fit Custom Bid",
+            "recI": "Wrong-fit work strains delivery. Credibility suffers now and in Week 4, when follow-up also rises."
+          },
+          {
+            "v": "half",
+            "t": "Accept a smaller trial batch to learn what this client needs",
+            "dBrand": -3,
+            "dTax": 3,
+            "chainIdx": 3,
+            "ok": false,
+            "ch": "Ch 4.d (Sales)",
+            "recI": "A smaller wrong-fit order is still wrong-fit. It adds follow-up and dents credibility."
+          },
+          {
+            "v": "pass",
+            "t": "Turn the order down and keep to your right-fit work",
+            "dBrand": 2,
+            "chainIdx": 3,
+            "ok": true,
+            "ch": "Ch 4.d (Sales)",
+            "recT": "Declined Wrong-Fit Bid",
+            "recI": "Saying no is hard when the order is large. Right-fit clients get your full attention, and credibility rises."
+          }
+        ]
+      },
+      {
+        "id": "purpGap",
+        "type": "opt",
+        "label": "4. The Purpose Transmission Gap",
+        "desc": "Purpose is evaporating into dry KPIs on the floor.",
+        "opts": [
+          {
+            "v": "kpi",
+            "t": "Drive clear quarterly KPI scorecards so winning builds pride and belief",
+            "dBrand": -3,
+            "ok": false,
+            "ch": "Ch 2 (Purpose)",
+            "recI": "Targets without meaning produce compliance. Clients notice the difference."
+          },
+          {
+            "v": "poster",
+            "t": "Relaunch the purpose with townhalls, posters and newsletters",
+            "dBrand": -1,
+            "ok": false,
+            "ch": "Ch 2 (Purpose)",
+            "recI": "People hear the words again but still cannot connect them to their work."
+          },
+          {
+            "v": "trans",
+            "t": "Ask every manager to connect each day's work to why we exist",
+            "dBrand": 2,
+            "dQual": 3,
+            "ok": true,
+            "ch": "Ch 2 (Purpose)",
+            "recI": "Managers turn purpose into daily choices. Quality and credibility improve."
+          }
+        ]
+      },
+      {
+        "id": "dash",
+        "type": "opt",
+        "label": "5. Competitor Poaching Key Talent",
+        "desc": "A rival offers a 35% salary hike to poach two of your best delivery leads.",
+        "opts": [
+          {
+            "v": "many",
+            "t": "Match the 35% hike immediately with a 1-year retention lock-in bond",
+            "dTax": 5,
+            "ok": false,
+            "ch": "Ch 2 & 4 (Retention & Purpose)",
+            "recI": "Reactive counter-offers trigger internal resentment and signal that threatening to leave pays."
+          },
+          {
+            "v": "both",
+            "t": "Offer a one-time retention bonus while personally checking in on them every week",
+            "dTax": 2,
+            "ok": false,
+            "ch": "Ch 2 & 4 (Retention & Purpose)",
+            "recI": "Temporary bonuses buy short-term relief but pull leadership into constant retention firefighting."
+          },
+          {
+            "v": "one",
+            "t": "Reinforce purpose, growth ownership, and clear career paths without panic bidding",
+            "dTax": -4,
+            "ok": true,
+            "ch": "Ch 2 & 4 (Retention & Purpose)",
+            "recI": "People stay for meaningful ownership and growth, not just counter-offers. Culture and stability strengthen."
+          }
+        ]
+      }
+    ],
+    "monkGood": "Not every order is business; some are BUSYness wearing the mask of revenue. When managers carry purpose into daily work, a brickyard becomes a temple. What did you last say no to?",
+    "monkBad": "A river that flows into every ditch loses the force to reach the ocean. Can your newest colleague say why today's work matters?"
+  },
+  {
+    "wk": 3,
+    "focus": "Strategy & Promo",
+    "kicker": "Week 3 of 10 • Strategy & Portfolio Focus",
+    "title": "Strategic Choices & A Key Promotion",
+    "lead": "<p>Your teams serve five business lines and chase several customer segments at once.</p><p>The Plant Manager role is open, and your strongest engineer expects it after years of service. Marketing wants 20% of leadership bandwidth for a brand refresh.</p><p>Every demand has a sponsor. Your leaders have only so many hours.</p>",
+    "whispers": [
+      {
+        "who": "Marketing Head",
+        "txt": "“Prospects judge us before they meet us. Give us a fifth of leadership time and we will look like the company we are becoming.”"
+      },
+      {
+        "who": "Production Head",
+        "txt": "“Promote our senior engineer. Nobody knows the machines better, and we may lose that knowledge if the job goes to someone else.”"
+      },
+      {
+        "who": "HR Head",
+        "txt": "“We have people who know the machines and people who can run a shift. Whoever we choose, someone good will feel overlooked.”"
+      }
+    ],
+    "levers": [
+      {
+        "id": "orders",
+        "type": "slider",
+        "label": "1. Weekly Order Intake",
+        "desc": "Orders accepted this week.",
+        "min": 3,
+        "max": 10,
+        "val": 6,
+        "unit": " Orders"
+      },
+      {
+        "id": "lines",
+        "type": "opt",
+        "label": "2. Portfolio Focus",
+        "desc": "How many business lines will your team support?",
+        "opts": [
+          {
+            "v": "all",
+            "t": "Retain all five lines to protect top-line scale and market presence",
+            "dTax": 6,
+            "ok": false,
+            "ch": "Ch 3 (Strategy)",
+            "recT": "Kept All 5 Business Lines",
+            "recI": "Five lines compete for the same people. Priorities clash and follow-up climbs."
+          },
+          {
+            "v": "cut1",
+            "t": "Pause the smallest line and keep the other four running",
+            "dWs": 3,
+            "dTax": -1,
+            "ok": false,
+            "ch": "Ch 3 (Strategy)",
+            "recI": "A small cut frees a little time, but the portfolio is still too wide."
+          },
+          {
+            "v": "focus",
+            "t": "Exit two low-margin lines and move their people to the rest",
+            "dWs": 10,
+            "dTax": -6,
+            "ok": true,
+            "ch": "Ch 3 (Saying NO)",
+            "recT": "Exercised Discipline of Saying 'NO'",
+            "recI": "Giving up revenue takes nerve. It releases leadership time and sharply reduces follow-up."
+          }
+        ]
+      },
+      {
+        "id": "promo",
+        "type": "opt",
+        "label": "3. Plant Manager Promotion",
+        "desc": "How do you select the new Plant Manager?",
+        "opts": [
+          {
+            "v": "tenure",
+            "t": "Promote the senior engineer who has earned it through service",
+            "dTax": 5,
+            "dQual": -4,
+            "lagWk": 5,
+            "lagQual": -5,
+            "chainIdx": 2,
+            "ok": false,
+            "ch": "Ch 4.c (Promotion)",
+            "recT": "Promoted on Technical Skill Alone",
+            "recI": "You risk losing a fine engineer and gaining an unready manager. Follow-up rises and quality falls, again in Week 5."
+          },
+          {
+            "v": "acting",
+            "t": "Name the engineer Acting Manager and review after 60 days",
+            "dTax": 2,
+            "lagWk": 5,
+            "lagQual": -2,
+            "chainIdx": 2,
+            "ok": false,
+            "ch": "Ch 4.c (Promotion)",
+            "recI": "A trial without preparation leaves the team unsure who leads. The drag shows now and in Week 5."
+          },
+          {
+            "v": "ready",
+            "t": "Select on proven leadership readiness rather than technical tenure alone",
+            "dTax": -5,
+            "dQual": 4,
+            "lagWk": 5,
+            "lagQual": 5,
+            "chainIdx": 2,
+            "ok": true,
+            "ch": "Ch 4.c (Promotion)",
+            "recT": "Promoted on Leadership Readiness",
+            "recI": "Leadership is chosen on evidence, with gains now and in Week 5. Take care of whoever you passed over."
+          }
+        ]
+      },
+      {
+        "id": "strat",
+        "type": "opt",
+        "label": "4. Market Positioning",
+        "desc": "Sales wants to chase 4 unrelated customer segments.",
+        "opts": [
+          {
+            "v": "wide",
+            "t": "Stay agile across all four segments to capture every profitable opportunity",
+            "dTax": 4,
+            "ok": false,
+            "ch": "Ch 3 (Strategy)",
+            "recI": "Serving everyone means designing for no one. Complexity creates follow-up."
+          },
+          {
+            "v": "three",
+            "t": "Keep three broad segments so one bad market cannot sink us",
+            "dTax": 1,
+            "ok": false,
+            "ch": "Ch 3 (Strategy)",
+            "recI": "The hedge keeps much of the complexity. Follow-up edges up."
+          },
+          {
+            "v": "choice",
+            "t": "Choose where to play and how to win, and drop the rest",
+            "dTax": -4,
+            "dBrand": 5,
+            "ok": true,
+            "ch": "Ch 3 (Strategy)",
+            "recI": "A clear choice tells teams what to refuse. Credibility rises and follow-up falls."
+          }
+        ]
+      },
+      {
+        "id": "filter",
+        "type": "opt",
+        "label": "5. Industry Awards & PR Campaign",
+        "desc": "Marketing wants 20% of leadership bandwidth to apply for prestigious industry awards and run a PR campaign.",
+        "opts": [
+          {
+            "v": "run",
+            "t": "Pursue the awards now to boost visibility while market momentum is high",
+            "dWs": -5,
+            "ok": false,
+            "ch": "Ch 2 (Purpose Filter)",
+            "recI": "Leadership time goes into award decks and PR instead of core execution. Reflection space shrinks."
+          },
+          {
+            "v": "ext",
+            "t": "Hire a PR agency to manage it and review drafts yourself weekly",
+            "dWs": -2,
+            "ok": false,
+            "ch": "Ch 2 (Purpose Filter)",
+            "recI": "Weekly PR reviews still pull leadership attention away from core priorities. Some reflection space is lost."
+          },
+          {
+            "v": "defer",
+            "t": "Decline for this cycle—let reliable delivery build our reputation first",
+            "dWs": 5,
+            "ok": true,
+            "ch": "Ch 2 (Purpose Filter)",
+            "recI": "Filtering out non-essential BUSYness protects delivery and strategy. Leadership gains reflection space."
+          }
+        ]
+      }
+    ],
+    "monkGood": "Strategy is not what you say yes to; it is what you have the courage to refuse. What do you still carry only because you once chose it?",
+    "monkBad": "Two hands cannot carry every stone. What feels generous today becomes weight tomorrow. Which one will you set down?"
+  },
+  {
+    "wk": 4,
+    "focus": "Ownership & Chain",
+    "kicker": "Week 4 of 10 • First Client Escalation",
+    "title": "Defects, Silos & Culture Before Structure",
+    "lead": "<p>A key client has escalated a defect in a recent shipment.</p><p>In your office, Sales blames rigid plant schedules and Production blames impossible delivery promises. A consultant recommends redrawing the org chart now.</p><p>The client expects your answer today.</p>",
+    "whispers": [
+      {
+        "who": "Sales Head",
+        "txt": "“Replace the shipment by Friday and the client calms down. We can hold the post-mortem when the account is safe.”"
+      },
+      {
+        "who": "Quality Head",
+        "txt": "“Tracing this to its source costs production time. Replacing the goods is quicker. Either way, my team has to sign off what ships next.”"
+      },
+      {
+        "who": "CFO",
+        "txt": "“Two major distributors just delayed ₹12 Cr by 45 days. Offer early-payment discounts or freeze training until cash stabilizes.”"
+      }
+    ],
+    "levers": [
+      {
+        "id": "orders",
+        "type": "slider",
+        "label": "1. Weekly Order Intake",
+        "desc": "Orders accepted this week.",
+        "min": 3,
+        "max": 10,
+        "val": 6,
+        "unit": " Orders"
+      },
+      {
+        "id": "rework",
+        "type": "opt",
+        "label": "2. Handling the Defect",
+        "desc": "How should Production respond to the defect?",
+        "opts": [
+          {
+            "v": "patch",
+            "t": "Ship a quick replacement and win back the client's goodwill",
+            "dQual": -5,
+            "dBrand": -5,
+            "chainIdx": 4,
+            "ok": false,
+            "ch": "Ch 4.e (Delivery)",
+            "recT": "Quick-Patched Delivery Defects",
+            "recI": "The client gets a replacement and the cause stays. Quality and credibility fall."
+          },
+          {
+            "v": "inspect",
+            "t": "Add a final inspection gate so defects cannot reach clients",
+            "dTax": 4,
+            "dQual": 1,
+            "chainIdx": 4,
+            "ok": false,
+            "ch": "Ch 4.e (Delivery)",
+            "recI": "Inspection catches more but fixes nothing, and the extra checking raises follow-up."
+          },
+          {
+            "v": "root",
+            "t": "Halt the line and trace the fault before shipping any more",
+            "invCost": 2.5,
+            "dQual": 7,
+            "dBrand": 5,
+            "chainIdx": 4,
+            "ok": true,
+            "ch": "Ch 4.e (Delivery)",
+            "recT": "Fixed Root Process Causes",
+            "recI": "Stopping costs money now. Removing the cause lifts quality and credibility."
+          }
+        ]
+      },
+      {
+        "id": "role",
+        "type": "opt",
+        "label": "3. Sales vs. Production Clash",
+        "desc": "How do you resolve the blame game in your office?",
+        "opts": [
+          {
+            "v": "arb",
+            "t": "Hear both sides, then settle today's priorities yourself, fairly",
+            "dTax": 6,
+            "ok": false,
+            "ch": "Ch 6 (Silos)",
+            "recT": "Arbitrated Silo Disputes Yourself",
+            "recI": "You settle today's dispute and invite the next one to your desk. Follow-up rises."
+          },
+          {
+            "v": "comm",
+            "t": "Form a weekly joint Sales–Production committee to align plans",
+            "dTax": 3,
+            "dWs": -3,
+            "ok": false,
+            "ch": "Ch 6 (Silos)",
+            "recI": "A committee gives the clash a weekly slot. Follow-up rises and leadership time shrinks."
+          },
+          {
+            "v": "rep",
+            "t": "Tie both Sales and Production scorecards to shared on-time delivery",
+            "dTax": -8,
+            "ok": true,
+            "ch": "Ch 4.h (CEO's Rep)",
+            "recT": "Aligned Managers as CEO's Representatives",
+            "recI": "People start deciding for the whole company. Escalations and follow-up fall sharply."
+          }
+        ]
+      },
+      {
+        "id": "cult",
+        "type": "opt",
+        "label": "4. Cash Flow & Receivable Crunch",
+        "desc": "Two major distributors delay ₹12 Cr in payments by 45 days, tightening working capital.",
+        "opts": [
+          {
+            "v": "reorg",
+            "t": "Offer steep early-payment discounts across all accounts to pull cash in fast",
+            "dTax": 4,
+            "ok": false,
+            "ch": "Ch 8 (Financial Discipline)",
+            "recI": "Panic discounting erodes margins and trains customers to delay payment for future discounts."
+          },
+          {
+            "v": "pilot",
+            "t": "Freeze training and process investments while personally chasing overdue accounts",
+            "dTax": 2,
+            "ok": false,
+            "ch": "Ch 8 (Financial Discipline)",
+            "recI": "Cutting capability investments to plug cash gaps creates rework and slows delivery weeks later."
+          },
+          {
+            "v": "cult",
+            "t": "Enforce clear credit terms, automate receivable ownership, and protect core delivery cash",
+            "dQual": 5,
+            "dTax": -4,
+            "ok": true,
+            "ch": "Ch 8 (Financial Discipline)",
+            "recI": "Disciplined receivable ownership restores cash rhythm without starving quality or operations."
+          }
+        ]
+      },
+      {
+        "id": "promise",
+        "type": "opt",
+        "label": "5. Client Replacement Date",
+        "desc": "What delivery date do you commit to the client?",
+        "opts": [
+          {
+            "v": "fast",
+            "t": "Promise an early date to win them back, renegotiating if needed",
+            "dBrand": -6,
+            "chainIdx": 5,
+            "ok": false,
+            "ch": "Ch 4.f (Brand)",
+            "recI": "A date you may miss buys calm today and costs you credibility."
+          },
+          {
+            "v": "vague",
+            "t": "Offer a date window that depends on how loaded the plant is",
+            "dBrand": -2,
+            "chainIdx": 5,
+            "ok": false,
+            "ch": "Ch 4.f (Brand)",
+            "recI": "A tentative window leaves the client to manage you."
+          },
+          {
+            "v": "honest",
+            "t": "Quote the later date that current plant load truly supports",
+            "dBrand": 6,
+            "chainIdx": 5,
+            "ok": true,
+            "ch": "Ch 4.f (Brand)",
+            "recI": "A kept date rebuilds trust, even when it is not the date the client wanted."
+          }
+        ]
+      }
+    ],
+    "monkGood": "Structure without ownership is furniture rearranged in a leaking house. When managers walk as the CEO's representatives, silos dissolve from within. Who in your company answers for the whole?",
+    "monkBad": "While each leader guards a room, the house leaks and the client must manage you. When did you last remove a cause instead of calming a complaint?"
+  },
+  {
+    "wk": 5,
+    "focus": "Reflection Space & Listening",
+    "kicker": "Week 5 of 10 • Reflection & The Three Silences",
+    "title": "Packed Calendars, Red Tape & Deep Listening",
+    "lead": "<p>You are working 65 hours a week, much of it in recurring reviews and approvals. A routine purchase needs six signatures.</p><p>In meetings, leaders listen mainly to confirm what they already believe. A middle manager tells you quietly that people have stopped bringing ideas.</p><p>What will you give up to hear them?</p>",
+    "whispers": [
+      {
+        "who": "CFO",
+        "txt": "“That new statutory mandate hits in 30 days with heavy penalties. Add a six-signature compliance checklist so nothing slips past legal.”"
+      },
+      {
+        "who": "R&D Head",
+        "txt": "“The ideas are there; people have stopped offering them. Hearing them takes the one thing you say you do not have: time.”"
+      },
+      {
+        "who": "HR Head",
+        "txt": "“People want to hear from you. A strong townhall and an anonymous channel can be running by Friday at very little cost.”"
+      }
+    ],
+    "levers": [
+      {
+        "id": "orders",
+        "type": "slider",
+        "label": "1. Weekly Order Intake",
+        "desc": "Orders accepted this week.",
+        "min": 3,
+        "max": 10,
+        "val": 6,
+        "unit": " Orders"
+      },
+      {
+        "id": "calCut",
+        "type": "opt",
+        "label": "2. Executive Calendar",
+        "desc": "Recurring reviews are driving your 65-hour week.",
+        "opts": [
+          {
+            "v": "keep",
+            "t": "Stay hands-on in every key review to keep execution tight and visible",
+            "dWs": -6,
+            "lagWk": 8,
+            "lagBrand": -8,
+            "ok": false,
+            "ch": "Ch 9 (Phase 3)",
+            "recT": "Kept Packed Calendar",
+            "recI": "You stay visible and miss the early signals. The cost arrives in Week 8."
+          },
+          {
+            "v": "cut20",
+            "t": "Trim the least useful fifth of meetings and keep the rest",
+            "dWs": 5,
+            "ok": false,
+            "ch": "Ch 9 (Phase 3)",
+            "recI": "Useful trimming. Some space opens, but less than deep thinking needs."
+          },
+          {
+            "v": "cut50",
+            "t": "Cancel half your reviews and keep that time for deep thinking",
+            "dWs": 20,
+            "lagWk": 8,
+            "lagBrand": 6,
+            "ok": true,
+            "ch": "Ch 9 (Reflection Space (Project Reflection Space))",
+            "recT": "Executed Reflection Space (Project Reflection Space) (-50%)",
+            "recI": "Large blocks of thinking time open up and you read the market earlier. A further payoff arrives in Week 8."
+          }
+        ]
+      },
+      {
+        "id": "listen",
+        "type": "opt",
+        "label": "3. Leadership Style",
+        "desc": "How do you conduct your next leadership dialogue?",
+        "opts": [
+          {
+            "v": "down",
+            "t": "Set out your views and give the team clear direction",
+            "dQual": -4,
+            "ok": false,
+            "ch": "Ch 5 (Listening)",
+            "recI": "The direction is clear, but what the front line knows stays unsaid. Quality suffers."
+          },
+          {
+            "v": "qa",
+            "t": "Present your plan, then open ten minutes for questions",
+            "dQual": -1,
+            "ok": false,
+            "ch": "Ch 5 (Listening)",
+            "recI": "Ten minutes of questions invites polite ones. Little new surfaces."
+          },
+          {
+            "v": "gen",
+            "t": "Ask questions and hold your own view back until the very end",
+            "dQual": 7,
+            "dBrand": 4,
+            "ok": true,
+            "ch": "Ch 5 (4 Levels of Listening)",
+            "recI": "Listening to understand brings real problems into the open. Quality and credibility rise."
+          }
+        ]
+      },
+      {
+        "id": "silences",
+        "type": "opt",
+        "label": "4. Quiet Middle Managers",
+        "desc": "Teams are polite in meetings but withholding ideas.",
+        "opts": [
+          {
+            "v": "top",
+            "t": "Hold an energising all-hands to rally people around goals",
+            "dQual": -4,
+            "ok": false,
+            "ch": "Intro (3 Silences)",
+            "recI": "Energy rises for a day. The silence returns and quality drifts."
+          },
+          {
+            "v": "box",
+            "t": "Open an anonymous channel so anyone can safely raise ideas",
+            "dQual": -1,
+            "ok": false,
+            "ch": "Intro (3 Silences)",
+            "recI": "Anonymity collects comments but leaves the fear untouched."
+          },
+          {
+            "v": "sense",
+            "t": "Send managers to the front line and back team experiments",
+            "dQual": 6,
+            "ok": true,
+            "ch": "Ch 9 (Sensing Journey)",
+            "recI": "Leaders see the work first hand and back experiments. Ideas return and quality rises."
+          }
+        ]
+      },
+      {
+        "id": "rules",
+        "type": "opt",
+        "label": "5. Regulatory & Compliance Shock",
+        "desc": "A new statutory safety and reporting mandate takes effect in 30 days with heavy penalties.",
+        "opts": [
+          {
+            "v": "keep",
+            "t": "Add a six-signature manual approval checklist so nothing slips past legal",
+            "dTax": 5,
+            "ok": false,
+            "ch": "Ch 8 (Standards & Compliance)",
+            "recI": "Heavy sign-off layers create bottlenecks, slow delivery, and breed compliance theatre."
+          },
+          {
+            "v": "three",
+            "t": "Hire external consultants to prepare audit paperwork while operations continue unchanged",
+            "dTax": -1,
+            "ok": false,
+            "ch": "Ch 8 (Standards & Compliance)",
+            "recI": "Paper-only compliance leaves underlying operational risks exposed and adds recurring overhead."
+          },
+          {
+            "v": "retire",
+            "t": "Build compliance directly into standard workflows with clear single-point ownership",
+            "dTax": -6,
+            "ok": true,
+            "ch": "Ch 8 (Standards & Compliance)",
+            "recI": "Embedding compliance into daily standards removes audit panic and strengthens institutional trust."
+          }
+        ]
+      }
+    ],
+    "monkGood": "The empty space is what makes a cup useful. When you stop downloading old answers and listen with an open mind, the future speaks through your people. What did you hear this week that surprised you?",
+    "monkBad": "A mind packed from dawn to midnight cannot hear what is emerging. Where have your people fallen politely silent?"
+  },
+  {
+    "wk": 6,
+    "focus": "Assumptions & Black Swan",
+    "kicker": "Week 6 of 10 • Mid-Point Audit + Unexpected Curveball",
+    "title": "Challenging Assumptions & A Sudden Supplier Shock",
+    "lead": "<p>Halfway. Orders are surging, and a Tier-1 supplier has suffered a sudden outage that puts 20% of your deliveries at risk.</p><p>Nobody has audited your core market assumptions in five years, and the Board is reviewing how your VPs are measured.</p><p>Set the direction for the second half while the shock is still unfolding.</p>",
+    "whispers": [
+      {
+        "who": "HR Head",
+        "txt": "“Three key leads are asking for a 30% raise and a veteran head just resigned. Settle the pay quietly before we lose more talent.”"
+      },
+      {
+        "who": "Supply Chain Head",
+        "txt": "“We are within our rights to invoke penalties. If we send our engineers in instead, we take on part of their problem.”"
+      },
+      {
+        "who": "CFO",
+        "txt": "“Every day away this month is a day not spent on the outage. Reflection can wait; delivery penalties will not.”"
+      }
+    ],
+    "levers": [
+      {
+        "id": "orders",
+        "type": "slider",
+        "label": "1. Weekly Order Intake",
+        "desc": "Orders accepted this week.",
+        "min": 3,
+        "max": 10,
+        "val": 6,
+        "unit": " Orders"
+      },
+      {
+        "id": "audit",
+        "type": "opt",
+        "label": "2. Key Team Compensation Demand",
+        "desc": "Three key team members who drive core delivery ask for a 30% pay raise, citing rising industry benchmarks—and you cannot afford to lose them.",
+        "opts": [
+          {
+            "v": "skip",
+            "t": "Grant the raise confidentially to just these three so other departments don't demand the same",
+            "dBrand": -4,
+            "ok": false,
+            "ch": "Ch 4 & 8 (Value-Linked Rewards)",
+            "recI": "Quiet side-deals always leak, eroding trust and triggering resentment across the rest of the team."
+          },
+          {
+            "v": "desk",
+            "t": "Negotiate them down to a 15% flat raise to settle the issue quickly and protect margins",
+            "dBrand": 1,
+            "ok": false,
+            "ch": "Ch 4 & 8 (Value-Linked Rewards)",
+            "recI": "Splitting the difference rewards bargaining instead of value creation and invites repeat negotiations."
+          },
+          {
+            "v": "audit",
+            "t": "Pair a measured base revision with expanded ownership, clear leadership growth, and performance-linked upside",
+            "dBrand": 6,
+            "dWs": 6,
+            "ok": true,
+            "ch": "Ch 4 & 8 (Value-Linked Rewards)",
+            "recI": "Combining fair market pay with expanded ownership and shared upside retains key talent while protecting margins."
+          }
+        ]
+      },
+      {
+        "id": "reflect",
+        "type": "opt",
+        "label": "3. Monthly Reflection Cadence",
+        "desc": "How much time will you set aside to think?",
+        "opts": [
+          {
+            "v": "zero",
+            "t": "Keep leadership calendars agile to tackle strategic issues in real time",
+            "dWs": -4,
+            "ok": false,
+            "ch": "Ch 5 (Mount Neverest)",
+            "recI": "Thinking waits for a quiet week that never comes."
+          },
+          {
+            "v": "half",
+            "t": "Block a two-hour slot whenever the calendar allows it",
+            "dWs": 3,
+            "ok": false,
+            "ch": "Ch 5 (Mount Neverest)",
+            "recI": "A little space helps, but it is easily cancelled."
+          },
+          {
+            "v": "two",
+            "t": "Protect dedicated monthly reflection days for strategy and root-cause review",
+            "dWs": 14,
+            "ok": true,
+            "ch": "Ch 5 (Mount Neverest)",
+            "recI": "Protected days give leaders room to see patterns. Thinking time rises sharply."
+          }
+        ]
+      },
+      {
+        "id": "kpi",
+        "type": "opt",
+        "label": "4. Sudden Key Manager Attrition",
+        "desc": "A veteran department head who holds critical operational know-how resigns with 2 weeks' notice.",
+        "opts": [
+          {
+            "v": "dept",
+            "t": "Step in to run the department yourself until an identical external veteran is found",
+            "dTax": 5,
+            "ok": false,
+            "ch": "Ch 7 & 10 (Bench Strength)",
+            "recI": "Stepping back into operations destroys executive reflection space and stalls strategic work."
+          },
+          {
+            "v": "mix",
+            "t": "Split their responsibilities informally across three existing managers to bridge the gap",
+            "dTax": 1,
+            "ok": false,
+            "ch": "Ch 7 & 10 (Bench Strength)",
+            "recI": "Fragmented ownership creates confusion, missed commitments, and rising follow-up load."
+          },
+          {
+            "v": "shared",
+            "t": "Document core processes, elevate a prepared next-tier leader, and remove single-person dependency",
+            "dTax": -7,
+            "ok": true,
+            "ch": "Ch 7 & 10 (Bench Strength)",
+            "recI": "Systemising know-how and trusting the next tier turns an exit into long-term organisational resilience."
+          }
+        ]
+      },
+      {
+        "id": "eco",
+        "type": "opt",
+        "label": "5. Supplier Outage Response",
+        "desc": "How do you handle the Tier-1 supplier shock?",
+        "opts": [
+          {
+            "v": "ego",
+            "t": "Invoke the penalty clauses and demand a formal recovery plan",
+            "dQual": -4,
+            "ok": false,
+            "ch": "Ch 8 (Ego vs Eco)",
+            "recI": "You may enforce the clause and lose the partner's best effort. Quality suffers."
+          },
+          {
+            "v": "swap",
+            "t": "Shift volume to a new backup vendor to protect due dates",
+            "dQual": -2,
+            "dTax": 3,
+            "ok": false,
+            "ch": "Ch 7 (Ecosystem)",
+            "recI": "An unproven vendor brings new defects and new chasing."
+          },
+          {
+            "v": "eco",
+            "t": "Send your people in to solve it jointly with the supplier",
+            "dQual": 5,
+            "dBrand": 4,
+            "ok": true,
+            "ch": "Ch 7 & 8 (Eco-Centric)",
+            "recI": "Joint problem-solving restores supply and deepens trust. Quality and credibility rise."
+          }
+        ]
+      }
+    ],
+    "monkGood": "Two days of stillness can save two hundred days of wandering. A partner helped in a storm remembers it in calm. Which belief about your market have you not tested this year?",
+    "monkBad": "If you are married to your department, you are divorced from the company. Which old assumption would hurt you most if it were wrong?"
+  },
+  {
+    "wk": 7,
+    "focus": "Leadership Creates",
+    "kicker": "Week 7 of 10 • Creating Version 2.0 Reality",
+    "title": "Scaling NFR & Disrupting Your Own Model",
+    "lead": "<p>Your senior team is better aligned, but consistency still breaks two levels down, with supervisors.</p><p>Your legacy service model still makes money, and you can redesign it before a competitor forces you to. Several functions run at industry-average standards.</p><p>Decide what you will change while the choice is still yours.</p>",
+    "whispers": [
+      {
+        "who": "CFO",
+        "txt": "“Our current workflow still pays the bills. Why spend money redesigning around AI before competitors prove the ROI?”"
+      },
+      {
+        "who": "R&D Head",
+        "txt": "“A pilot will cost money and borrow our best people. Waiting is cheaper, until the day a competitor decides the timing for us.”"
+      },
+      {
+        "who": "Sales Head",
+        "txt": "“Our clients renew at today's standards. Raise them everywhere at once and we may price ourselves out. Start where the revenue is.”"
+      }
+    ],
+    "levers": [
+      {
+        "id": "orders",
+        "type": "slider",
+        "label": "1. Weekly Order Intake",
+        "desc": "Orders accepted this week.",
+        "min": 3,
+        "max": 10,
+        "val": 7,
+        "unit": " Orders"
+      },
+      {
+        "id": "cert",
+        "type": "opt",
+        "label": "2. Scaling Reliability",
+        "desc": "How do you extend zero-follow-up two levels down?",
+        "opts": [
+          {
+            "v": "inf",
+            "t": "Personally audit execution standards in every weekly leadership review",
+            "dTax": 5,
+            "ok": false,
+            "ch": "Ch 6 & 8 (NFR)",
+            "recI": "Standards hold only where you are looking. Follow-up rises."
+          },
+          {
+            "v": "audit",
+            "t": "Have your office spot-check supervisors every quarter",
+            "dTax": 2,
+            "ok": false,
+            "ch": "Ch 6 & 8 (NFR)",
+            "recI": "Spot-checks teach people to prepare for inspection. Follow-up rises."
+          },
+          {
+            "v": "nfr",
+            "t": "Make keeping commitments without reminders a non-negotiable standard for leaders and teams at every level",
+            "dTax": -8,
+            "ok": true,
+            "ch": "Ch 6 & 8 (NFR Scaling)",
+            "recI": "Leaders at each level own the standard. Follow-up falls sharply."
+          }
+        ]
+      },
+      {
+        "id": "disrupt",
+        "type": "opt",
+        "label": "3. Technology & AI Disruption",
+        "desc": "A new AI-driven workflow cuts industry turnaround time by 40%, threatening your operating model.",
+        "opts": [
+          {
+            "v": "wait",
+            "t": "Wait until competitors prove the ROI before changing our established processes",
+            "dBrand": -4,
+            "lagWk": 9,
+            "lagBrand": -8,
+            "ok": false,
+            "ch": "Ch 7 (Paradigm Disruption)",
+            "recI": "Delaying adaptation lets faster rivals redefine client expectations and erode your market position."
+          },
+          {
+            "v": "study",
+            "t": "Roll out multiple AI tools across every department immediately to move fast",
+            "dBrand": -1,
+            "lagWk": 9,
+            "lagBrand": -3,
+            "ok": false,
+            "ch": "Ch 7 (Paradigm Disruption)",
+            "recI": "Unstructured tool sprawl creates chaos, training fatigue, and higher operational friction."
+          },
+          {
+            "v": "v2",
+            "t": "Run a focused pilot to redesign core workflows around the new technology before scaling",
+            "invCost": 3,
+            "dBrand": 7,
+            "dQual": 5,
+            "lagWk": 9,
+            "lagBrand": 10,
+            "ok": true,
+            "ch": "Ch 7 (Paradigm Disruption)",
+            "recT": "Preemptive Version 2.0 Creation",
+            "recI": "Disciplined workflow redesign captures the 40% speed advantage without disrupting live client delivery."
+          }
+        ]
+      },
+      {
+        "id": "dev",
+        "type": "opt",
+        "label": "4. Next-Tier Leadership",
+        "desc": "Building capability across every level.",
+        "opts": [
+          {
+            "v": "hero",
+            "t": "Back your proven senior people to carry the critical work",
+            "dQual": -4,
+            "ok": false,
+            "ch": "Ch 7 (Leaders)",
+            "recI": "Heroes deliver until they are stretched thin. Quality depends on a few."
+          },
+          {
+            "v": "ext",
+            "t": "Send every supervisor to an intensive leadership seminar",
+            "dQual": 1,
+            "ok": false,
+            "ch": "Ch 7 (KASH)",
+            "recI": "A seminar adds knowledge, but habits change at work. The gain is small."
+          },
+          {
+            "v": "kash",
+            "t": "Delegate real operating decisions to emerging managers with structured coaching",
+            "dQual": 6,
+            "ok": true,
+            "ch": "Ch 7 (KASH)",
+            "recI": "Capability spreads beyond a few people. Quality rises."
+          }
+        ]
+      },
+      {
+        "id": "std",
+        "type": "opt",
+        "label": "5. Functional Benchmarks",
+        "desc": "Your VPs debate how high to set operational standards as the company scales.",
+        "opts": [
+          {
+            "v": "ge",
+            "t": "Match proven industry benchmarks to protect margins while scaling",
+            "dBrand": -3,
+            "ok": false,
+            "ch": "Ch 8 (Non-Negotiables)",
+            "recI": "Average standards make you easy to replace. Credibility slips."
+          },
+          {
+            "v": "sales",
+            "t": "Raise Sales to world-class first to speed up near-term revenue",
+            "dBrand": 1,
+            "ok": false,
+            "ch": "Ch 8 (Non-Negotiables)",
+            "recI": "One function improves while its promises still depend on all the others."
+          },
+          {
+            "v": "wc",
+            "t": "Set clear excellence standards across every function",
+            "dBrand": 5,
+            "ok": true,
+            "ch": "Ch 8 (4 Non-Negotiables)",
+            "recI": "One high standard across every function lifts credibility."
+          }
+        ]
+      }
+    ],
+    "monkGood": "Managers administer yesterday; leaders invent tomorrow. To disrupt your own comfort before the market does is a rare courage. What would your boldest rival build to replace you?",
+    "monkBad": "Heroism at the top hides fragility below, and a sharper yesterday is still yesterday. Who could lead if your heroes rested?"
+  },
+  {
+    "wk": 8,
+    "focus": "Cultural Attrition",
+    "kicker": "Week 8 of 10 • Rival Signals & Cultural Test",
+    "title": "Market Rumours & A Brilliant Solo-Player",
+    "lead": "<p>Market intelligence says a lean, well-funded competitor will launch in your core segment next week.</p><p>The same morning, your highest-billing VP flatly refuses to work with peers, and two teams are paying for it. Several VPs want your reflection block turned into a war room and discounts out before the launch.</p>",
+    "whispers": [
+      {
+        "who": "Sales Head",
+        "txt": "“That VP brings in more than any two others, and a rival lands next week. Deal with the behaviour after the quarter.”"
+      },
+      {
+        "who": "Board Chair",
+        "txt": "“A well-funded rival lands next week. I expect every senior leader in a war room, not away thinking.”"
+      },
+      {
+        "who": "HR Head",
+        "txt": "“Two strong managers are close to resigning. Act now, though, and some key accounts may leave with that VP.”"
+      }
+    ],
+    "levers": [
+      {
+        "id": "orders",
+        "type": "slider",
+        "label": "1. Weekly Order Intake",
+        "desc": "Orders accepted this week.",
+        "min": 3,
+        "max": 10,
+        "val": 7,
+        "unit": " Orders"
+      },
+      {
+        "id": "attrit",
+        "type": "opt",
+        "label": "2. The Brilliant Solo-Player",
+        "desc": "Top biller refuses collaborative alignment.",
+        "opts": [
+          {
+            "v": "keep",
+            "t": "Retain your top biller through the launch to safeguard quarterly revenue",
+            "dTax": 6,
+            "dQual": -5,
+            "ok": false,
+            "ch": "Ch 10 (Cultural Attrition)",
+            "recT": "Tolerated Toxic Solo-Player",
+            "recI": "The revenue stays, and so does the lesson that standards bend. Follow-up rises and quality falls."
+          },
+          {
+            "v": "warn",
+            "t": "Give a private warning and review progress next quarter",
+            "dTax": 3,
+            "dQual": -2,
+            "ok": false,
+            "ch": "Ch 10 (Cultural Attrition)",
+            "recI": "A quiet warning leaves colleagues waiting another quarter. The damage continues."
+          },
+          {
+            "v": "letgo",
+            "t": "Move the VP out now and reassign the accounts with care",
+            "dTax": -5,
+            "dQual": 7,
+            "ok": true,
+            "ch": "Ch 10 (Cultural Attrition)",
+            "recT": "Managed Cultural Attrition Cleanly",
+            "recI": "It is a hard call. Others see that the standard is real: quality rises and follow-up falls."
+          }
+        ]
+      },
+      {
+        "id": "wsHold",
+        "type": "opt",
+        "label": "3. Your Reflection Block",
+        "desc": "VPs want to cancel reflection for a war room.",
+        "opts": [
+          {
+            "v": "drop",
+            "t": "Mobilize all senior leaders into a focused pre-launch war room",
+            "dWs": -10,
+            "ok": false,
+            "ch": "Ch 5 (Reflection)",
+            "recI": "The war room feels decisive. You lose room to think when you most need it."
+          },
+          {
+            "v": "trim",
+            "t": "Halve the reflection block so you can join war-room updates",
+            "dWs": -3,
+            "ok": false,
+            "ch": "Ch 5 (Reflection)",
+            "recI": "Half a reflection block, with updates pulling at it, loses much of its value."
+          },
+          {
+            "v": "keep",
+            "t": "Keep the full block and let your VPs prepare the response",
+            "dWs": 10,
+            "ok": true,
+            "ch": "Ch 5 (Reflection)",
+            "recI": "Calm thinking before the launch gives you better choices."
+          }
+        ]
+      },
+      {
+        "id": "push",
+        "type": "opt",
+        "label": "4. Competitor Launches a Better Product",
+        "desc": "A well-funded rival unveils a faster, next-generation product and pitches your top accounts.",
+        "opts": [
+          {
+            "v": "disc",
+            "t": "Cut prices 15% immediately and rush half-tested features to match their brochure",
+            "dBrand": -6,
+            "ok": false,
+            "ch": "Ch 4.g (Future & Innovation)",
+            "recI": "Reactive discounting and rushed features hurt both quality and brand credibility."
+          },
+          {
+            "v": "promo",
+            "t": "Launch an aggressive sales blitz to lock clients into multi-year contracts before they switch",
+            "dBrand": -2,
+            "ok": false,
+            "ch": "Ch 4.g (Future & Innovation)",
+            "recI": "Hard-selling without upgrading value creates short-term noise and weakens long-term trust."
+          },
+          {
+            "v": "val",
+            "t": "Double down on client outcomes, accelerate your own next-gen roadmap, and protect delivery trust",
+            "dBrand": 6,
+            "ok": true,
+            "ch": "Ch 4.g (Future & Innovation)",
+            "recI": "Combining rock-solid reliability with focused innovation keeps top accounts loyal and margins intact."
+          }
+        ]
+      },
+      {
+        "id": "comm",
+        "type": "opt",
+        "label": "5. Internal Rumours",
+        "desc": "Employees hear whispers that a well-funded rival is targeting your top accounts, and anxiety is spreading.",
+        "opts": [
+          {
+            "v": "hide",
+            "t": "Keep the intelligence at CXO level so the floor stays focused",
+            "dTax": 4,
+            "ok": false,
+            "ch": "Ch 6 (Ownership)",
+            "recI": "Silence leaves rumour to do the briefing. Follow-up rises."
+          },
+          {
+            "v": "email",
+            "t": "Send a reassuring note that the company is in a strong position",
+            "dTax": 1,
+            "ok": false,
+            "ch": "Ch 6 (Ownership)",
+            "recI": "Reassurance without facts invites more questions and checking."
+          },
+          {
+            "v": "open",
+            "t": "Share what you know and what you don't, and plan the response together",
+            "dTax": -4,
+            "ok": true,
+            "ch": "Ch 6 (Ownership)",
+            "recI": "Honesty turns rumour into joint action. Follow-up falls."
+          }
+        ]
+      }
+    ],
+    "monkGood": "Your culture is defined by the worst behaviour you tolerate, even in a star. Stillness and integrity before a storm keep you standing. What are you tolerating today?",
+    "monkBad": "When fear sets the agenda, the whole house learns that standards are negotiable. Panic is the twin of BUSYness. What would calm choose today?"
+  },
+  {
+    "wk": 9,
+    "focus": "Market Shock",
+    "kicker": "Week 9 of 10 • Market Disruption Hits",
+    "title": "The Rival Launches — Board Pressure Peaks",
+    "lead": "<p>The competitor has launched at 15% below your price and is calling your best accounts. Orders have softened.</p><p>Directors want daily check-ins, crisis decisions routed through your office, discounts to protect volume and a deck on all 40 active projects.</p><p>The pressure is on you, and everyone can see it.</p>",
+    "whispers": [
+      {
+        "who": "Board Chair",
+        "txt": "“Match their 15% discount, and until this settles show us a tracker on all 40 projects.”"
+      },
+      {
+        "who": "Sales Head",
+        "txt": "“A 7% discount for just two nervous accounts is cheap insurance. Lose either one and the quarter goes with it.”"
+      },
+      {
+        "who": "Production Head",
+        "txt": "“My floor needs a steady week. If volume falls, though, I will have idle capacity, and that costs us every day.”"
+      }
+    ],
+    "levers": [
+      {
+        "id": "orders",
+        "type": "slider",
+        "label": "1. Weekly Order Intake",
+        "desc": "Orders accepted this week.",
+        "min": 3,
+        "max": 10,
+        "val": 7,
+        "unit": " Orders"
+      },
+      {
+        "id": "nfrHold",
+        "type": "opt",
+        "label": "2. Standards Under Fire",
+        "desc": "How do you manage execution during the storm?",
+        "opts": [
+          {
+            "v": "relax",
+            "t": "Institute crisp 15-minute daily stand-ups until the market stabilizes",
+            "dTax": 8,
+            "ok": false,
+            "ch": "Ch 8 (Non-Negotiables)",
+            "recI": "Daily check-ins restart the Chase Machine at the worst moment."
+          },
+          {
+            "v": "twice",
+            "t": "Add a twice-weekly escalation tracker as a safety net",
+            "dTax": 3,
+            "ok": false,
+            "ch": "Ch 8 (Non-Negotiables)",
+            "recI": "A safety tracker signals doubt about owners. Follow-up rises."
+          },
+          {
+            "v": "hold",
+            "t": "Keep current routines, with each owner still fully in charge",
+            "dTax": -5,
+            "ok": true,
+            "ch": "Ch 8 (4 Non-Negotiables)",
+            "recI": "Trust under pressure keeps people delivering instead of reporting."
+          }
+        ]
+      },
+      {
+        "id": "stance",
+        "type": "opt",
+        "label": "3. Competitive Response",
+        "desc": "How do you respond to the 15% price undercut?",
+        "opts": [
+          {
+            "v": "old",
+            "t": "Match the 15% cut at once and defend your volume and market share",
+            "dBrand": -10,
+            "ok": false,
+            "ch": "Ch 3 (Incumbent Trap)",
+            "recI": "Matching the cut makes you look like the newcomer. Credibility falls sharply."
+          },
+          {
+            "v": "mid",
+            "t": "Offer a quiet 7% discount, but only to the accounts most at risk",
+            "dBrand": -4,
+            "ok": false,
+            "ch": "Ch 3 (Incumbent Trap)",
+            "recI": "Selective discounts spread by word of mouth. Credibility slips."
+          },
+          {
+            "v": "v2",
+            "t": "Hold pricing. Focus on deep business impact for your target audience",
+            "dBrand": 10,
+            "ok": true,
+            "ch": "Ch 3 (Version 2.0)",
+            "recI": "Holding price while deepening impact shows what you are worth. Credibility rises sharply."
+          }
+        ]
+      },
+      {
+        "id": "board",
+        "type": "opt",
+        "label": "4. Key Client Dependency Threat",
+        "desc": "One anchor client representing 35% of revenue demands a 15% retroactive discount or threatens to walk.",
+        "opts": [
+          {
+            "v": "busy",
+            "t": "Grant the 15% discount immediately to avoid a sudden revenue cliff this quarter",
+            "dWs": -5,
+            "ok": false,
+            "ch": "Ch 3 & 4.d (Client Concentration)",
+            "recI": "Caving to margin pressure permanently resets pricing power and invites repeated demands."
+          },
+          {
+            "v": "dept",
+            "t": "Offer extra custom services free of charge to appease them without lowering the headline rate",
+            "dWs": -2,
+            "ok": false,
+            "ch": "Ch 3 & 4.d (Client Concentration)",
+            "recI": "Unpriced custom work silently drains delivery capacity and inflates hidden rework."
+          },
+          {
+            "v": "clear",
+            "t": "Hold value-based pricing, present measurable ROI, and accelerate new-account diversification",
+            "dWs": 5,
+            "ok": true,
+            "ch": "Ch 3 & 4.d (Client Concentration)",
+            "recI": "Refusing margin erosion while diversifying revenue protects profitability and removes single-client hostage risk."
+          }
+        ]
+      },
+      {
+        "id": "auth",
+        "type": "opt",
+        "label": "5. Crisis Decision Authority",
+        "desc": "Clients are calling with urgent escalations during the market shock—who holds authority to act?",
+        "opts": [
+          {
+            "v": "ceo",
+            "t": "Route every client decision to your office for consistency",
+            "dTax": 5,
+            "ok": false,
+            "ch": "Ch 4.h (CEO's Rep)",
+            "recI": "Every answer waits for you. Follow-up rises."
+          },
+          {
+            "v": "vp",
+            "t": "Let teams respond once the relevant VP has signed off",
+            "dTax": 2,
+            "ok": false,
+            "ch": "Ch 4.h (CEO's Rep)",
+            "recI": "Sign-offs slow the response and add chasing."
+          },
+          {
+            "v": "rep",
+            "t": "Let front-line leaders decide and answer for the outcome",
+            "dTax": -4,
+            "dQual": 4,
+            "ok": true,
+            "ch": "Ch 10 (Decentralized)",
+            "recI": "Those closest to clients act for the whole company. Follow-up falls and quality rises."
+          }
+        ]
+      }
+    ],
+    "monkGood": "Gold is tested in fire. When fear urged you to discount and micromanage, you held your four non-negotiables. Which one will fear test next?",
+    "monkBad": "Under pressure, old habits knock loudly. Let them back in and a passing storm leaves lasting damage. Which habit returns first when you are afraid?"
+  },
+  {
+    "wk": 10,
+    "focus": "Sustaining Greatness",
+    "kicker": "Week 10 of 10 • The Long Game",
+    "title": "Ecosystem Co-Creation & Never Arriving",
+    "lead": "<p>Final week. Orders are strong again. Suppliers still work to uneven schedules, and new initiatives are filling the backlog.</p><p>Your Board asks one question: does this performance depend on you, or on a leadership bench that can sustain it without you?</p>",
+    "whispers": [
+      {
+        "who": "Production Head",
+        "txt": "“We finally have processes that work. Change them again and we invite the old chaos back. Lock them.”"
+      },
+      {
+        "who": "Board Chair",
+        "txt": "“If you were away for three months, what would break? We need an answer we can trust.”"
+      },
+      {
+        "who": "Supply Chain Head",
+        "txt": "“Our suppliers set our real speed. Building one standard with them means sharing information, and some control.”"
+      }
+    ],
+    "levers": [
+      {
+        "id": "orders",
+        "type": "slider",
+        "label": "1. Final Order Intake",
+        "desc": "Orders accepted this week.",
+        "min": 3,
+        "max": 10,
+        "val": 8,
+        "unit": " Orders"
+      },
+      {
+        "id": "eco",
+        "type": "opt",
+        "label": "2. Partner & Supplier Standards",
+        "desc": "Extend reliability standards outside?",
+        "opts": [
+          {
+            "v": "int",
+            "t": "Perfect NFR inside the company first, then bring in suppliers",
+            "dBrand": -3,
+            "chainIdx": 6,
+            "ok": false,
+            "ch": "Ch 7 & 8 (NFRE)",
+            "recI": "Your promises still depend on partners who work differently. Credibility slips."
+          },
+          {
+            "v": "sla",
+            "t": "Write tighter delivery penalties into every supplier contract",
+            "dBrand": 1,
+            "chainIdx": 6,
+            "ok": false,
+            "ch": "Ch 7 & 8 (NFRE)",
+            "recI": "Penalties encourage compliance, not co-creation. The gain is small."
+          },
+          {
+            "v": "nfre",
+            "t": "Build one reliability standard with suppliers and share data",
+            "dBrand": 8,
+            "chainIdx": 6,
+            "ok": true,
+            "ch": "Ch 7 & 8 (NFRE)",
+            "recI": "Partners help design the standard they must keep. Credibility rises sharply."
+          }
+        ]
+      },
+      {
+        "id": "proto",
+        "type": "opt",
+        "label": "3. Process Evolution",
+        "desc": "How will policies and processes stay sharp?",
+        "opts": [
+          {
+            "v": "stat",
+            "t": "Lock the proven processes so that delivery stays predictable",
+            "dQual": -4,
+            "ok": false,
+            "ch": "Ch 9 (Phase 12)",
+            "recI": "Frozen processes age while customers move on. Quality falls."
+          },
+          {
+            "v": "ann",
+            "t": "Review all processes thoroughly at the annual offsite",
+            "dQual": 1,
+            "ok": false,
+            "ch": "Ch 9 (Phase 12)",
+            "recI": "A yearly review catches some problems, late."
+          },
+          {
+            "v": "iter",
+            "t": "Let teams keep changing their processes as they learn",
+            "dQual": 6,
+            "ok": true,
+            "ch": "Ch 9 (Prototyping)",
+            "recI": "Teams keep improving the systems they use. Quality rises."
+          }
+        ]
+      },
+      {
+        "id": "sub",
+        "type": "opt",
+        "label": "4. Preventing Busywork Drift",
+        "desc": "New initiatives are crowding the backlog again.",
+        "opts": [
+          {
+            "v": "none",
+            "t": "Capitalize on momentum by greenlighting the highest-potential new projects",
+            "dTax": 4,
+            "ok": false,
+            "ch": "Ch 10 (Long Game)",
+            "recI": "Success refills the backlog. Follow-up returns."
+          },
+          {
+            "v": "cap",
+            "t": "Ask each department to police its own project workload",
+            "dTax": 1,
+            "ok": false,
+            "ch": "Ch 10 (Long Game)",
+            "recI": "Departments rarely stop their own favourites."
+          },
+          {
+            "v": "stop",
+            "t": "Decide every quarter what to stop before adding anything new",
+            "dTax": -5,
+            "ok": true,
+            "ch": "Ch 10 (Sustaining)",
+            "recI": "Stopping becomes a habit, and follow-up falls."
+          }
+        ]
+      },
+      {
+        "id": "succ",
+        "type": "opt",
+        "label": "5. Leadership Continuity",
+        "desc": "The Board asks how you will ensure this High-Performance culture outlasts any single leader.",
+        "opts": [
+          {
+            "v": "one",
+            "t": "Remain the final sign-off on key calls to safeguard hard-won standards",
+            "dWs": -5,
+            "ok": false,
+            "ch": "Ch 10 (Decentralized)",
+            "recI": "Standards depend on one calendar. Your space to think shrinks."
+          },
+          {
+            "v": "dep",
+            "t": "Groom a strong deputy to shadow you on critical decisions",
+            "dWs": 1,
+            "ok": false,
+            "ch": "Ch 10 (Decentralized)",
+            "recI": "A deputy shares the load, but dependence simply gains a second name."
+          },
+          {
+            "v": "pipe",
+            "t": "Build shared ownership and ready successors so greatness outlasts you",
+            "dWs": 6,
+            "ok": true,
+            "ch": "Ch 10 (Sustaining)",
+            "recI": "Leadership spreads across the organization, and your time opens up."
+          }
+        ]
+      }
+    ],
+    "monkGood": "Greatness is not a summit you conquer once; it is a garden you tend every season. What will you tend when no crisis forces you to?",
+    "monkBad": "Even a great temple gathers dust if no one tends it. Mistake achievement for arrival and today's triumph becomes tomorrow's BUSYness. What have you stopped questioning?"
+  }
+];
+const SEATS = [
+  { key: "ops",    name: "🏭 Operations Seat",       desc: "Owns Q2 (Operations, Delivery & Systems)", idx: 0 },
+  { key: "people", name: "🛡️ People & Quality Seat", desc: "Owns Q3 (Hiring, Training, Culture & Quality)", idx: 1 },
+  { key: "sales",  name: "🎙️ Sales & Market Seat",   desc: "Owns Q4 (Clients, Strategy & Market Shocks)", idx: 2 },
+  { key: "ceo",    name: "🧭 CEO Seat (Host)",       desc: "Owns Order Intake Slider + Q5 + Unclaimed Seats", idx: 3 }
+];
+
+let me = { name: "", seat: "", roomCode: "" };
+let room = null;
+let pollTimer = null;
+
+function esc(v) { return String(v ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function baseCapFor(wk) { return wk >= 9 ? 18 : wk >= 7 ? 15 : wk >= 4 ? 12 : 10; }
+
+async function sbGetRoom(code) {
+  const r = await fetch(`${SB_URL}/rest/v1/game_rooms?room_code=eq.${encodeURIComponent(code)}&select=*`, {
+    headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` }
+  });
+  const arr = await r.json();
+  return Array.isArray(arr) && arr.length ? arr[0] : null;
+}
+
+async function sbCreateRoom(code, hostName) {
+  const initState = { tax: 25, qual: 50, brand: 70, ws: 20, cash: 50, profit: 0, totRev: 0, totExp: 0, backlog: 0, history: [], lastReview: null };
+  const r = await fetch(`${SB_URL}/rest/v1/game_rooms`, {
+    method: "POST",
+    headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, "Content-Type": "application/json", Prefer: "return=representation" },
+    body: JSON.stringify({
+      room_code: code, host_name: hostName, edition: "ceolab", status: "waiting", current_week: 1,
+      seats_json: { ceo: hostName }, decisions_json: {}, state_json: initState
+    })
+  });
+  if (!r.ok) throw new Error("Could not create room. Please make sure the game_rooms SQL has been run in Supabase.");
+  const arr = await r.json();
+  return arr[0];
+}
+
+async function sbPatchRoom(code, patch) {
+  patch.updated_at = new Date().toISOString();
+  const r = await fetch(`${SB_URL}/rest/v1/game_rooms?room_code=eq.${encodeURIComponent(code)}`, {
+    method: "PATCH",
+    headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, "Content-Type": "application/json", Prefer: "return=representation" },
+    body: JSON.stringify(patch)
+  });
+  const arr = await r.json();
+  return Array.isArray(arr) && arr.length ? arr[0] : null;
+}
+
+function startPolling() {
+  if (pollTimer) clearInterval(pollTimer);
+  pollTimer = setInterval(async () => {
+    if (!me.roomCode) return;
+    try {
+      const latest = await sbGetRoom(me.roomCode);
+      if (latest && JSON.stringify(latest) !== JSON.stringify(room)) {
+        room = latest;
+        render();
+      }
+    } catch (e) {}
+  }, 2000);
+}
+
+async function createRoom() {
+  const name = (document.getElementById("in-name").value || "").trim() || "CEO";
+  const code = "KB-" + Math.floor(1000 + Math.random() * 9000);
+  try {
+    room = await sbCreateRoom(code, name);
+    me = { name, seat: "ceo", roomCode: code };
+    history.replaceState(null, "", `?room=${code}`);
+    startPolling();
+    render();
+  } catch (e) { alert(e.message); }
+}
+
+async function joinRoom() {
+  const name = (document.getElementById("in-name").value || "").trim();
+  const code = (document.getElementById("in-code").value || "").trim().toUpperCase();
+  if (!name || !code) { alert("Please enter both your Name and Room Code."); return; }
+  const found = await sbGetRoom(code);
+  if (!found) { alert("Room not found. Please check the Room Code."); return; }
+  room = found;
+  me = { name, seat: "", roomCode: code };
+  history.replaceState(null, "", `?room=${code}`);
+  startPolling();
+  render();
+}
+
+async function claimSeat(seatKey) {
+  const latest = await sbGetRoom(me.roomCode);
+  const seats = Object.assign({}, latest.seats_json || {});
+  // Remove me from any previous seat
+  Object.keys(seats).forEach(k => { if (seats[k] === me.name) delete seats[k]; });
+  seats[seatKey] = me.name;
+  me.seat = seatKey;
+  room = await sbPatchRoom(me.roomCode, { seats_json: seats });
+  render();
+}
+
+async function startBoardroom() {
+  room = await sbPatchRoom(me.roomCode, { status: "playing", current_week: 1, decisions_json: { orders: 7 } });
+  render();
+}
+
+async function lockDecision(leverId, val) {
+  const latest = await sbGetRoom(me.roomCode);
+  const dec = Object.assign({}, latest.decisions_json || {});
+  dec[leverId] = val;
+  room = await sbPatchRoom(me.roomCode, { decisions_json: dec });
+  render();
+}
+
+async function resolveWeek() {
+  const latest = await sbGetRoom(me.roomCode);
+  const s = Object.assign({}, latest.state_json);
+  const dec = latest.decisions_json || {};
+  const wk = latest.current_week;
+  const W = WEEKS[wk - 1];
+  const baseCap = baseCapFor(wk);
+  const SWINGS = [0, 0.10, 0.20, -0.10, 0, 0.20, 0.10, -0.10, -0.20, 0.20];
+  const swing = SWINGS[wk - 1] || 0;
+  const optLevers = W.levers.filter(l => l.type === "opt");
+  let invExp = 0, trapCost = 0, rights = 0;
+  const seatSummary = [];
+  optLevers.forEach((lv, i) => {
+    const chosen = lv.opts.find(o => o.v === dec[lv.id]) || lv.opts[0];
+    if (chosen.ok) rights++; else trapCost += 4.5;
+    if (chosen.invCost) invExp += chosen.invCost;
+    if (chosen.dTax) s.tax = Math.max(0, Math.min(75, s.tax + chosen.dTax));
+    if (chosen.dQual) s.qual = Math.max(30, Math.min(100, s.qual + chosen.dQual));
+    if (chosen.dBrand) s.brand = Math.max(15, Math.min(100, s.brand + chosen.dBrand));
+    if (chosen.dWs) s.ws = Math.max(5, Math.min(85, s.ws + chosen.dWs));
+    seatSummary.push({ seat: SEATS[i].name, lever: lv.label, choice: chosen.t, ok: !!chosen.ok, recI: chosen.recI || "" });
+  });
+  const orders = Number(dec.orders) || Math.min(baseCap, 7);
+  const effCap = Math.max(2, Math.floor(baseCap * (1 - s.tax / 100)));
+  const demand = orders + (s.backlog || 0);
+  const delivered = Math.min(demand, effCap);
+  const missed = Math.max(0, demand - delivered);
+  s.backlog = missed;
+  if (missed > 0) { s.tax = Math.min(75, s.tax + missed * 3); s.brand = Math.max(15, s.brand - missed * 4); }
+  const unitPrice = 5 * (1 + ((s.brand - 70) * 0.2) / 100);
+  const wkRev = Math.round(delivered * unitPrice);
+  const reworkCost = s.qual >= 85 ? 0 : Math.round(((85 - s.qual) * 0.25) * 10) / 10;
+  const chaseCost = Math.round((s.tax * 0.06) * 10) / 10;
+  const wkExp = Math.round(8 + delivered * 2 + reworkCost + chaseCost + invExp + trapCost + missed * 1.5);
+  const wkProfit = wkRev - wkExp;
+  s.profit += wkProfit; s.totRev += wkRev; s.totExp += wkExp; s.cash = Math.max(5, s.cash + wkProfit);
+  s.lastReview = { wk, delivered, demand, missed, wkRev, wkExp, wkProfit, rights, seatSummary };
+  s.history.push({ wk, delivered, missed, tax: s.tax, qual: s.qual, brand: s.brand, wkRev, wkExp, wkProfit });
+  room = await sbPatchRoom(me.roomCode, { status: "review", state_json: s });
+  render();
+}
+
+async function nextWeek() {
+  if (room.current_week < 10) {
+    room = await sbPatchRoom(me.roomCode, { status: "playing", current_week: room.current_week + 1, decisions_json: { orders: 7 } });
+  } else {
+    room = await sbPatchRoom(me.roomCode, { status: "finished" });
+  }
+  render();
+}
+
+function copyJoinLink() {
+  const url = `${window.location.origin}${window.location.pathname}?room=${me.roomCode}`;
+  navigator.clipboard.writeText(url).then(() => alert(`Live Boardroom Join Link Copied!
+
+${url}
+
+Share this with your leadership team so each leader can join on their own laptop/phone.`));
+}
+
+function render() {
+  const app = document.getElementById("app");
+  const badge = document.getElementById("room-badge");
+  if (!room) {
+    badge.textContent = "Create or Join a Live Boardroom";
+    const preCode = new URLSearchParams(window.location.search).get("room") || "";
+    app.innerHTML = `<div class="card" style="max-width:640px;margin:20px auto">
+      <div style="font-size:0.76rem;font-weight:800;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold);margin-bottom:4px">👥 Real-Time 4-Seat Executive Simulation</div>
+      <h1 style="font-family:var(--serif);color:var(--navy);font-size:1.85rem;margin-bottom:8px">Live Leadership Boardroom</h1>
+      <p style="color:var(--muted);margin-bottom:18px">Play together across 2–4 laptops or phones. Each executive controls their own seat (Operations, People &amp; Quality, Sales, CEO) — experiencing real-time silo tension and shared consequences.</p>
+      <div style="margin-bottom:12px"><label style="font-size:0.82rem;font-weight:700;color:var(--navy)">Your Name</label><input id="in-name" placeholder="e.g., Manoj" value="${esc(me.name)}"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px">
+        <button class="btn btn-p" onclick="createRoom()">🚀 Create New Boardroom (Host)</button>
+      </div>
+      <div style="border-top:1px solid var(--border);padding-top:16px">
+        <label style="font-size:0.82rem;font-weight:700;color:var(--navy)">Or Join an Existing Room Code</label>
+        <div style="display:flex;gap:10px;margin-top:6px">
+          <input id="in-code" placeholder="e.g., KB-4821" value="${esc(preCode)}" style="max-width:220px;text-transform:uppercase">
+          <button class="btn btn-s" onclick="joinRoom()">Join Boardroom →</button>
+        </div>
+      </div>
+    </div>`;
+    return;
+  }
+
+  badge.textContent = `Room: ${room.room_code} • Week ${room.current_week}/10`;
+  const seats = room.seats_json || {};
+  const s = room.state_json || {};
+
+  if (room.status === "waiting") {
+    app.innerHTML = `<div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px">
+        <div>
+          <div style="font-size:0.76rem;font-weight:800;text-transform:uppercase;color:var(--gold)">Boardroom Lobby • Room ${esc(room.room_code)}</div>
+          <h2 style="font-family:var(--serif);color:var(--navy)">Select Your Executive Seat</h2>
+        </div>
+        <button class="btn btn-s" onclick="copyJoinLink()">📋 Copy Join Link for Team</button>
+      </div>
+      <div class="grid-2" style="margin-bottom:18px">
+        ${SEATS.map(st => {
+          const who = seats[st.key];
+          const isMine = me.seat === st.key;
+          return `<div class="seat-card ${isMine ? 'mine' : who ? 'taken' : ''}">
+            <div style="display:flex;justify-content:space-between;align-items:center"><strong>${st.name}</strong><span class="pill ${who ? 'pill-ok' : 'pill-wait'}">${who ? '✓ ' + esc(who) : 'Open Seat'}</span></div>
+            <div style="font-size:0.84rem;color:var(--muted);margin:6px 0 10px">${st.desc}</div>
+            <button class="btn btn-s" style="padding:7px 12px;font-size:0.82rem" onclick="claimSeat('${st.key}')">${isMine ? '✓ Your Seat' : 'Claim This Seat'}</button>
+          </div>`;
+        }).join("")}
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+        <span style="font-size:0.84rem;color:var(--muted)">Any unclaimed seats are automatically covered by the CEO Seat, so 2, 3, or 4 leaders can start immediately.</span>
+        ${me.seat === "ceo" ? `<button class="btn btn-p" onclick="startBoardroom()">Start Week 1 for All Leaders →</button>` : `<span class="pill pill-wait">Waiting for CEO (${esc(room.host_name)}) to start...</span>`}
+      </div>
+    </div>`;
+    return;
+  }
+
+  const kpiBar = `<div class="kpis">
+    <div class="kpi"><div class="l">Follow-Up Load</div><div class="v">${s.tax}%</div></div>
+    <div class="kpi"><div class="l">Team Competency</div><div class="v">${s.qual}%</div></div>
+    <div class="kpi"><div class="l">Net Profit</div><div class="v">₹${s.profit} Cr</div></div>
+    <div class="kpi"><div class="l">Brand Credibility</div><div class="v">${s.brand}%</div></div>
+    <div class="kpi"><div class="l">Reflection Space</div><div class="v">${s.ws}%</div></div>
+    <div class="kpi"><div class="l">Backlog</div><div class="v">${s.backlog}</div></div>
+  </div>`;
+
+  if (room.status === "playing") {
+    const W = WEEKS[room.current_week - 1];
+    const dec = room.decisions_json || {};
+    const optLevers = W.levers.filter(l => l.type === "opt");
+    const allLocked = optLevers.every(lv => !!dec[lv.id]);
+    const baseCap = baseCapFor(room.current_week);
+    app.innerHTML = kpiBar + `<div class="card">
+      <div style="font-size:0.76rem;font-weight:800;text-transform:uppercase;color:var(--gold)">Week ${room.current_week} of 10 • ${esc(W.focus)}</div>
+      <h2 style="font-family:var(--serif);color:var(--navy);margin-bottom:8px">${esc(W.title)}</h2>
+      <div style="background:var(--subtle);border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:10px;padding:12px 14px;margin-bottom:16px;font-size:0.92rem">${W.lead}</div>
+      <div style="background:#fffdf9;border:1.5px solid var(--border);border-radius:12px;padding:12px 16px;margin-bottom:14px">
+        <strong>1. Weekly Order Intake (CEO Seat):</strong> <strong style="color:var(--sapphire)">${dec.orders || 7} Orders</strong> (Base Capacity: ${baseCap}/wk)
+        ${me.seat === "ceo" ? `<input type="range" min="2" max="${baseCap + 6}" value="${dec.orders || 7}" onchange="lockDecision('orders', +this.value)" style="margin-top:6px">` : `<div style="font-size:0.8rem;color:var(--muted)">Controlled by CEO Seat (${esc(seats.ceo || room.host_name)})</div>`}
+      </div>
+      <div class="grid-2">
+        ${optLevers.map((lv, i) => {
+          const seat = SEATS[i];
+          const ownerName = seats[seat.key];
+          const canControl = me.seat === seat.key || (!ownerName && me.seat === "ceo");
+          const picked = dec[lv.id];
+          return `<div class="seat-card ${canControl ? 'mine' : ''}">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+              <strong>${esc(lv.label)}</strong>
+              <span class="pill ${picked ? 'pill-ok' : 'pill-wait'}">${picked ? '✓ Locked' : '⏳ Pending'}</span>
+            </div>
+            <div style="font-size:0.78rem;font-weight:700;color:var(--sapphire);margin-bottom:6px">${seat.name} (${esc(ownerName || 'Covered by CEO')})</div>
+            <div style="font-size:0.86rem;color:var(--muted);margin-bottom:8px">${esc(lv.desc)}</div>
+            ${canControl ? lv.opts.map(o => `<button class="opt-btn ${picked === o.v ? 'active' : ''}" onclick="lockDecision('${lv.id}','${o.v}')">${esc(o.t)}</button>`).join("") : `<div style="font-size:0.84rem;padding:10px;background:#fff;border-radius:8px;border:1px dashed var(--border-strong);color:var(--muted)">${picked ? '✅ Decision locked by ' + esc(ownerName || 'CEO') + ' (hidden until week closes!)' : '⏳ Waiting for ' + esc(ownerName || 'CEO') + ' to decide...'}</div>`}
+          </div>`;
+        }).join("")}
+      </div>
+      <div style="margin-top:18px;display:flex;justify-content:flex-end">
+        ${me.seat === "ceo" ? `<button class="btn btn-p" ${allLocked ? '' : 'disabled'} onclick="resolveWeek()">${allLocked ? 'Reveal Week ' + room.current_week + ' Outcome for All Leaders →' : 'Waiting for all 4 Executive Seats to lock...'}</button>` : `<span class="pill pill-wait">${allLocked ? 'All seats locked — waiting for CEO to reveal outcome...' : 'Lock your seat decision above'}</span>`}
+      </div>
+    </div>`;
+    return;
+  }
+
+  if (room.status === "review") {
+    const r = s.lastReview;
+    app.innerHTML = kpiBar + `<div class="card">
+      <div style="font-size:0.76rem;font-weight:800;text-transform:uppercase;color:var(--gold)">Week ${r.wk} Shared Boardroom Outcome</div>
+      <h2 style="font-family:var(--serif);color:var(--navy);margin-bottom:10px">Net Profit: ₹${r.wkProfit} Cr (Delivered ${r.delivered} / ${r.demand})</h2>
+      <div class="flow-track">
+        <div class="flow-node ok"><div style="font-size:0.65rem;font-weight:800">DEMAND</div><strong>${r.demand}</strong></div><div style="text-align:center">→</div>
+        <div class="flow-node ${s.tax<=12?'ok':s.tax>=30?'bad':'warn'}"><div style="font-size:0.65rem;font-weight:800">FOLLOW-UP</div><strong>${s.tax}%</strong></div><div style="text-align:center">→</div>
+        <div class="flow-node ${s.qual>=80?'ok':s.qual<60?'bad':'warn'}"><div style="font-size:0.65rem;font-weight:800">COMPETENCY</div><strong>${s.qual}%</strong></div><div style="text-align:center">→</div>
+        <div class="flow-node ${s.backlog===0?'ok':'bad'}"><div style="font-size:0.65rem;font-weight:800">DELIVERY</div><strong>${r.delivered}/${r.demand}</strong></div><div style="text-align:center">→</div>
+        <div class="flow-node ${s.brand>=85?'ok':s.brand<65?'bad':'warn'}"><div style="font-size:0.65rem;font-weight:800">TRUST</div><strong>${s.brand}%</strong></div>
+      </div>
+      <div class="grid-2" style="margin:16px 0">
+        ${r.seatSummary.map(x => `<div class="seat-card ${x.ok ? 'taken' : ''}" style="border-left:4px solid ${x.ok ? '#059669' : '#dc2626'}">
+          <div style="font-size:0.76rem;font-weight:800;color:var(--navy)">${esc(x.seat)} — ${esc(x.lever)}</div>
+          <div style="font-weight:700;margin:4px 0">${esc(x.choice)}</div>
+          <div style="font-size:0.84rem;color:var(--muted)">${esc(x.recI)}</div>
+        </div>`).join("")}
+      </div>
+      <div style="display:flex;justify-content:flex-end">
+        ${me.seat === "ceo" ? `<button class="btn btn-p" onclick="nextWeek()">${room.current_week < 10 ? 'Proceed to Week ' + (room.current_week + 1) + ' →' : 'Open Final Boardroom Debrief →'}</button>` : `<span class="pill pill-wait">Waiting for CEO to advance...</span>`}
+      </div>
+    </div>`;
+    return;
+  }
+
+  if (room.status === "finished") {
+    app.innerHTML = kpiBar + `<div class="card">
+      <div style="font-size:0.76rem;font-weight:800;text-transform:uppercase;color:var(--gold)">10-Week Live Boardroom Debrief • Room ${esc(room.room_code)}</div>
+      <h2 style="font-family:var(--serif);color:var(--navy);margin-bottom:8px">Final Cumulative Net Profit: ₹${s.profit} Cr</h2>
+      <p style="color:var(--muted);margin-bottom:16px">Every executive seat's local decisions shaped the entire system. Use these 4 debrief questions with your leadership team right now:</p>
+      <div style="background:var(--subtle);border:1px solid var(--border);border-radius:12px;padding:16px;line-height:1.7;margin-bottom:16px">
+        1. Which seat's "sensible" local choice created the biggest downstream bottleneck?<br>
+        2. Where is that exact silo dynamic happening in our real company today?<br>
+        3. How did hidden decisions and time delays affect our trust as a leadership team?<br>
+        4. What one follow-up or silo habit will each seat stop starting this week?
+      </div>
+      <a href="index.html" class="btn btn-p" style="text-decoration:none;display:inline-block">← Return to Simulation Home</a>
+    </div>`;
+  }
+}
+
+render();
+</script>
+</body>
+</html>
