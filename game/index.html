@@ -2742,9 +2742,18 @@ function showGloss(k) {
 }
 
 async function saveFeedback() {
-  const note = document.getElementById("fb-note").value.trim();
+  const f1 = (document.getElementById("fb-exp")?.value || "").trim();
+  const f2 = (document.getElementById("fb-learn")?.value || "").trim();
+  const f3 = (document.getElementById("fb-benefit")?.value || "").trim();
+  const f4 = (document.getElementById("fb-encourage")?.value || "").trim();
+  const parts = [];
+  if (f1) parts.push(`Overall Experience: ${f1}`);
+  if (f2) parts.push(`Key Learnings: ${f2}`);
+  if (f3) parts.push(`Real-Life Benefit: ${f3}`);
+  if (f4) parts.push(`Encourage Others: ${f4}`);
+  const note = parts.join(" | ");
   const rate = document.getElementById("fb-rate").value;
-  if (!note) { alert("Please enter a brief note or 'aha!' moment first."); return; }
+  if (!note) { alert("Please share your thoughts in at least one feedback box before submitting."); return; }
   const ok = await pushRunToSupabase(note, +rate);
   document.getElementById("fb-status").textContent = ok ? `✓ Thank you! Your feedback (${rate}/5) has been recorded.` : "⚠️ Could not save feedback — please check your internet connection.";
 }
@@ -3052,14 +3061,33 @@ function render() {
           </div>
         </div>
       </div>
-      <div class="callout" style="background:var(--subtle);border-color:var(--border);border-left-color:var(--sapphire)">
-        <strong>Share Quick Feedback:</strong>
-        <div class="setup-row" style="margin-top:8px">
-          <div class="setup-field"><input id="fb-note" type="text" placeholder="What was your #1 'aha!' moment?"></div>
-          <div class="setup-field" style="max-width:150px"><select id="fb-rate"><option value="5">★★★★★ (5/5)</option><option value="4">★★★★ (4/5)</option><option value="3">★★★ (3/5)</option></select></div>
-          <button class="btn-sec" onclick="saveFeedback()">Submit Feedback</button>
+      <div class="callout" style="background:var(--subtle);border:1.5px solid var(--border-strong);border-left:5px solid var(--sapphire);padding:18px 20px">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
+          <strong style="font-size:0.95rem;color:var(--navy)">💬 Share Your Executive Feedback</strong>
+          <select id="fb-rate" style="padding:7px 12px;border:1.5px solid var(--border-strong);border-radius:8px;font-size:0.88rem;background:#fff;font-weight:700"><option value="5">★★★★★ (5/5 — Exceptional)</option><option value="4">★★★★ (4/5 — Very Valuable)</option><option value="3">★★★ (3/5 — Good)</option></select>
         </div>
-        <div id="fb-status" style="font-size:0.84rem;color:var(--emerald);font-weight:700"></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-bottom:12px">
+          <div>
+            <label style="display:block;font-size:0.78rem;font-weight:800;color:var(--navy);margin-bottom:4px">1. Overall Experience</label>
+            <textarea id="fb-exp" rows="3" style="width:100%;padding:9px 11px;border:1.5px solid var(--border-strong);border-radius:8px;font-family:inherit;font-size:0.88rem;background:#fff;resize:vertical" placeholder="How did you find the simulation experience?"></textarea>
+          </div>
+          <div>
+            <label style="display:block;font-size:0.78rem;font-weight:800;color:var(--navy);margin-bottom:4px">2. Key Learnings</label>
+            <textarea id="fb-learn" rows="3" style="width:100%;padding:9px 11px;border:1.5px solid var(--border-strong);border-radius:8px;font-family:inherit;font-size:0.88rem;background:#fff;resize:vertical" placeholder="What was your biggest leadership 'aha!' moment?"></textarea>
+          </div>
+          <div>
+            <label style="display:block;font-size:0.78rem;font-weight:800;color:var(--navy);margin-bottom:4px">3. Real-Life Benefit</label>
+            <textarea id="fb-benefit" rows="3" style="width:100%;padding:9px 11px;border:1.5px solid var(--border-strong);border-radius:8px;font-family:inherit;font-size:0.88rem;background:#fff;resize:vertical" placeholder="What will you apply in your company or team?"></textarea>
+          </div>
+          <div>
+            <label style="display:block;font-size:0.78rem;font-weight:800;color:var(--navy);margin-bottom:4px">4. Encourage Others to Try It</label>
+            <textarea id="fb-encourage" rows="3" style="width:100%;padding:9px 11px;border:1.5px solid var(--border-strong);border-radius:8px;font-family:inherit;font-size:0.88rem;background:#fff;resize:vertical" placeholder="What would you tell another CEO or leader considering this simulation?"></textarea>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <button class="btn-main" style="flex:0 0 auto;min-width:170px;padding:11px 20px;font-size:0.9rem" onclick="saveFeedback()">Submit Feedback</button>
+          <div id="fb-status" style="font-size:0.86rem;color:var(--emerald);font-weight:700"></div>
+        </div>
       </div>
       <div style="background:linear-gradient(135deg,#0b2545,#1e3a8a);color:#fff;border:2px solid #f59e0b;border-radius:14px;padding:22px 24px;margin:20px 0">
         <div style="font-size:0.76rem;font-weight:800;text-transform:uppercase;letter-spacing:0.1em;color:#fde68a;margin-bottom:6px">🎁 Executive Completion Award</div>
