@@ -1863,9 +1863,33 @@ function startPolling() {
   }, 2000);
 }
 
+async function nextDailyRoomCode() {
+  const d = new Date();
+  const dd = String(d.getDate()).padStart(2, "0");
+  const mm = String(d.getMonth() + 1).padStart(2, "0");
+  const yy = String(d.getFullYear()).slice(-2);
+  const prefix = `KB${dd}${mm}${yy}`;
+  try {
+    const r = await fetch(`${SB_URL}/rest/v1/game_rooms?room_code=like.${prefix}*&select=room_code`, {
+      headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` }
+    });
+    const rows = await r.json();
+    let maxNum = 0;
+    if (Array.isArray(rows)) {
+      rows.forEach(x => {
+        const tail = parseInt(String(x.room_code || "").slice(prefix.length), 10);
+        if (!isNaN(tail) && tail > maxNum) maxNum = tail;
+      });
+    }
+    return prefix + String(maxNum + 1).padStart(2, "0");
+  } catch (e) {
+    return prefix + "01";
+  }
+}
+
 async function createRoom() {
   const name = (document.getElementById("in-name").value || "").trim() || "CEO";
-  const code = "KB-" + Math.floor(1000 + Math.random() * 9000);
+  const code = await nextDailyRoomCode();
   try {
     room = await sbCreateRoom(code, name);
     me = { name, seat: "ceo", roomCode: code };
@@ -1989,7 +2013,7 @@ function render() {
       <div style="border-top:1px solid var(--border);padding-top:16px">
         <label style="font-size:0.82rem;font-weight:700;color:var(--navy)">Or Join an Existing Room Code</label>
         <div style="display:flex;gap:10px;margin-top:6px">
-          <input id="in-code" placeholder="e.g., KB-4821" value="${esc(preCode)}" style="max-width:220px;text-transform:uppercase">
+          <input id="in-code" placeholder="e.g., KB03122601" value="${esc(preCode)}" style="max-width:220px;text-transform:uppercase">
           <button class="btn btn-s" onclick="joinRoom()">Join Boardroom →</button>
         </div>
       </div>
