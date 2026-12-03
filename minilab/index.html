@@ -3204,38 +3204,39 @@ function render() {
         </div>
       </div>
       <div id="a5-cert-print">
-        <div class="a5-outer"><div class="a5-inner">
-          <div class="a5-corner a5-tl"></div><div class="a5-corner a5-tr"></div><div class="a5-corner a5-bl"></div><div class="a5-corner a5-br"></div>
-          <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e2e8f0;padding-bottom:3.5mm">
-            <div style="width:34mm;display:flex;align-items:center;flex-shrink:0"><img src="assets/emblem_circle.png" alt="KILL BUSYness Emblem" style="width:14.5mm;height:14.5mm;border-radius:50%;border:2px solid #d97706;object-fit:cover;background:#fff"></div>
+        <div class="a5-outer" style="border:3px solid #0b2545;padding:2.2mm;background:#fffdf6"><div class="a5-inner" style="border:1.5px solid #c89b3c;padding:0;background:radial-gradient(circle at 50% 42%,#ffffff 0%,#fffdf6 68%,#faefd4 100%);display:flex;flex-direction:column;justify-content:space-between">
+          <div class="a5-corner a5-tl" style="border-color:#b45309;width:16px;height:16px"></div><div class="a5-corner a5-tr" style="border-color:#b45309;width:16px;height:16px"></div><div class="a5-corner a5-bl" style="border-color:#b45309;width:16px;height:16px"></div><div class="a5-corner a5-br" style="border-color:#b45309;width:16px;height:16px"></div>
+          <div style="background:linear-gradient(135deg,#0b2545 0%,#163a6b 100%);padding:4mm 9mm;border-bottom:2.5px solid #d4af37;display:flex;align-items:center;justify-content:space-between">
+            <div style="width:36mm;display:flex;align-items:center;flex-shrink:0"><img src="assets/emblem_circle.png" alt="KILL BUSYness Emblem" style="width:14mm;height:14mm;border-radius:50%;border:2px solid #f59e0b;object-fit:cover;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,0.3)"></div>
             <div style="text-align:center;flex:1;padding:0 6px">
-              <div style="font-family:'Playfair Display',serif;font-size:16pt;font-weight:700;color:#0b2545;line-height:1.1">KILL <em style="font-style:normal;color:#dc2626">BUSY</em>ness</div>
-              <div style="font-size:7.8pt;font-weight:700;color:#475569;letter-spacing:0.08em;text-transform:uppercase;margin-top:2px">Build High Performance Organizations</div>
+              <div style="font-family:'Playfair Display',serif;font-size:17pt;font-weight:700;color:#ffffff;line-height:1.08;letter-spacing:0.03em">KILL <em style="font-style:normal;color:#f87171">BUSY</em>ness</div>
+              <div style="font-size:7.6pt;font-weight:700;color:#fde68a;letter-spacing:0.12em;text-transform:uppercase;margin-top:2px">Build High Performance Organizations</div>
             </div>
-            <div style="width:34mm;display:flex;align-items:center;justify-content:flex-end;flex-shrink:0"><img src="assets/mi-logo.jpeg" alt="Management Innovations" style="height:10.5mm;border-radius:4px;background:#fff;padding:1.5px 4px;border:none"></div>
+            <div style="width:36mm;display:flex;align-items:center;justify-content:flex-end;flex-shrink:0"><img src="assets/mi-logo.jpeg" alt="Management Innovations" style="height:10mm;border-radius:4px;background:#fff;padding:2px 5px;border:none"></div>
           </div>
-          <div style="text-align:center;padding:2mm 4mm">
-            <div style="font-size:8.5pt;font-weight:800;letter-spacing:0.22em;text-transform:uppercase;color:#b45309;margin-bottom:2.5mm">Certificate of Successful Participation</div>
-            <div style="font-size:9.5pt;color:#475569;font-style:italic;font-family:'Playfair Display',serif;margin-bottom:2mm">This is proudly presented to</div>
-            <div id="cert-recipient-name" style="font-family:'Playfair Display',serif;font-size:25pt;font-weight:700;color:#0b2545;line-height:1.15;display:inline-block;border-bottom:1.5px solid #d97706;padding:0 12mm 1.5mm;margin-bottom:3.5mm">${(s.ceoName || "Executive Leader").replace(/</g, "&lt;")}</div>
-            <p style="font-size:9.2pt;line-height:1.55;color:#1e293b;max-width:158mm;margin:0 auto">for successfully completing the <strong style="color:#0b2545">KILL BUSYness Executive Simulation</strong>, demonstrating leadership commitment to eliminating operational BUSYness, building No-Follow-Up accountability, and architecting a High-Performance Organization.</p>
+          <div style="text-align:center;padding:4mm 10mm 2mm;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center">
+            <div style="font-size:8.8pt;font-weight:800;letter-spacing:0.26em;text-transform:uppercase;color:#b45309;margin-bottom:2mm">Certificate of Successful Participation</div>
+            <div style="width:42mm;height:1.5px;background:linear-gradient(90deg,transparent,#d4af37,transparent);margin-bottom:3mm"></div>
+            <div style="font-size:9.8pt;color:#475569;font-style:italic;font-family:'Playfair Display',serif;margin-bottom:2mm">This executive credential is proudly presented to</div>
+            <div id="cert-recipient-name" style="font-family:'Playfair Display',serif;font-size:27pt;font-weight:700;color:#0b2545;line-height:1.12;display:inline-block;border-bottom:2px solid #c89b3c;padding:0 14mm 1.8mm;margin-bottom:3.5mm;letter-spacing:0.01em">${(s.ceoName || "Executive Leader").replace(/</g, "&lt;")}</div>
+            <p style="font-size:9.3pt;line-height:1.58;color:#1e293b;max-width:162mm;margin:0 auto">for successfully participating in the <strong style="color:#0b2545">KILL BUSYness Executive Simulation</strong> — demonstrating a bold leadership commitment to eliminating operational BUSYness, cultivating No-Follow-Up accountability, and architecting a High-Performance Organization.</p>
           </div>
-          <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:10mm;padding-top:3mm;border-top:1px solid #e2e8f0">
+          <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:10mm;padding:3mm 10mm 5.5mm;border-top:1px solid #eadfcd">
             <div style="flex:1;text-align:center">
               <div style="border-bottom:1px solid #0b2545;height:7mm;margin-bottom:1.5mm;display:flex;align-items:flex-end;justify-content:center;font-family:'Playfair Display',serif;font-style:italic;font-size:11pt;color:#0b2545;padding-bottom:1mm">${new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</div>
-              <div style="font-size:7.5pt;font-weight:700;color:#0b2545;text-transform:uppercase;letter-spacing:0.05em">Date of Completion</div>
+              <div style="font-size:7.5pt;font-weight:700;color:#0b2545;text-transform:uppercase;letter-spacing:0.06em">Date of Participation</div>
               <div style="font-size:6.8pt;color:#64748b">Executive Leadership Cohort</div>
             </div>
             <div style="flex:0 0 auto;display:flex;align-items:center;gap:3.5mm">
-              <img src="assets/book-cover.jpg" alt="KILL BUSYness Book Cover" style="height:19mm;border-radius:3px;border:1.5px solid #d97706;box-shadow:0 3px 8px rgba(11,37,69,0.2)">
+              <img src="assets/book-cover.jpg" alt="KILL BUSYness Book Cover" style="height:20mm;border-radius:3px;border:1.5px solid #c89b3c;box-shadow:0 4px 10px rgba(11,37,69,0.22)">
               <div style="text-align:left">
-                <div style="display:inline-block;background:linear-gradient(135deg,#0b2545,#1e3a8a);color:#fde68a;font-size:7pt;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;padding:2mm 4.5mm;border-radius:999px;border:1.5px solid #f59e0b">★ Verified Participation ★</div>
-                <div style="font-size:7.2pt;font-weight:700;color:#0b2545;margin-top:1.5mm">www.KILLBUSYness.com</div>
+                <div style="display:inline-block;background:linear-gradient(135deg,#0b2545,#1e3a8a);color:#fde68a;font-size:7pt;font-weight:800;letter-spacing:0.09em;text-transform:uppercase;padding:2.2mm 4.8mm;border-radius:999px;border:1.5px solid #d4af37;box-shadow:0 2px 6px rgba(11,37,69,0.2)">★ Verified Participation ★</div>
+                <div style="font-size:7.4pt;font-weight:700;color:#0b2545;margin-top:1.5mm">www.KILLBUSYness.com</div>
               </div>
             </div>
             <div style="flex:1;text-align:center">
-              <div style="border-bottom:1px solid #0b2545;height:7mm;margin-bottom:1.5mm;display:flex;align-items:flex-end;justify-content:center;font-family:'Playfair Display',serif;font-style:italic;font-size:11pt;color:#0b2545;padding-bottom:1mm">Manoj Onkar</div>
-              <div style="font-size:7.5pt;font-weight:700;color:#0b2545;text-transform:uppercase;letter-spacing:0.05em">Author &amp; Founder</div>
+              <div style="border-bottom:1px solid #0b2545;height:7mm;margin-bottom:1.5mm;display:flex;align-items:flex-end;justify-content:center;font-family:'Playfair Display',serif;font-style:italic;font-size:11.5pt;color:#0b2545;padding-bottom:1mm">Manoj Onkar</div>
+              <div style="font-size:7.5pt;font-weight:700;color:#0b2545;text-transform:uppercase;letter-spacing:0.06em">Author &amp; Founder</div>
               <div style="font-size:6.8pt;color:#64748b">Management Innovations</div>
             </div>
           </div>
