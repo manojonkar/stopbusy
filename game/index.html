@@ -621,7 +621,7 @@ function enrichCXOQuote(role, baseTxt) {
     else if (s.qual >= 90) lead = `At ${s.qual}% quality, our standards are finally holding firm. `;
   } else if (r.includes("hr")) {
     if (s.ws < 20 || s.tax >= 30) lead = `Leaders are running on fumes with ${s.ws}% reflection space and constant firefighting. `;
-    else if (strong) lead = `Morale is noticeably calmer now that ownership is taking root. `;
+    else if (strong) lead = `Even with stronger ownership across the team, we still have urgent people issues to handle. `;
   } else if (r.includes("r&d")) {
     if (s.ws < 20) lead = `With calendars packed at ${s.ws}% reflection space, innovation has barely any oxygen. `;
     else if (s.qual >= 85) lead = `Our strong ${s.qual}% capability gives us a real window to build ahead. `;
@@ -1595,7 +1595,7 @@ const WEEKS = [
     "whispers": [
       {
         "who": "HR Head",
-        "txt": "“Three key leads are asking for a 30% raise and a veteran head just resigned. Settle the pay quietly before we lose more talent.”"
+        "txt": "“Three key team leads are asking for a 30% raise, and one of our veteran department heads has just resigned. Let us settle the pay request quietly before we lose more key talent.”"
       },
       {
         "who": "Supply Chain Head",
@@ -3190,7 +3190,7 @@ function render() {
   const salesOpp = Math.max(3, Math.round(baseCap * (1 + swing) * brandSalesMult));
   currentSalesOpp = salesOpp;
   const swingLbl = swing > 0 ? `+${Math.round(swing*100)}% Market Surge` : swing < 0 ? `${Math.round(swing*100)}% Market Dip` : "Steady Market (0%)";
-  const brandSalesLbl = trustSalesPct > 0 ? `, +${trustSalesPct}% increase due to credibility increase` : trustSalesPct < 0 ? `, ${trustSalesPct}% drop due to credibility drop` : "";
+  const brandSalesLbl = trustSalesPct > 0 ? `, +${trustSalesPct}% lift from higher credibility` : trustSalesPct < 0 ? `, ${trustSalesPct}% drop from lower credibility` : "";
   const pendingRipples = s.delayed.filter(d => d.wk === s.wk).map(d => d.preview).filter(Boolean);
 
   pill.textContent = `Week ${s.wk} of 10`;
