@@ -395,6 +395,20 @@ body:not([data-theme="dark"]) .global-portal-bar {
   background: #fffdf9;
   border-top: 1px solid #eadfcd !important;
 }
+/* === LIVE VISUAL FLOW PIPELINE (MIT BEER GAME STYLE) === */
+.flow-pipe { background: #fffdf9; border: 1.5px solid #e5d1ab; border-radius: 14px; padding: 14px 16px; margin: 14px 0 18px; }
+.flow-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--navy); }
+.flow-track { display: grid; grid-template-columns: 1fr 22px 1fr 22px 1fr 22px 1fr 22px 1fr; align-items: center; gap: 4px; }
+.flow-node { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 9px 8px; text-align: center; transition: all 0.25s ease; }
+.flow-node.ok { border-color: #10b981; background: #ecfdf5; }
+.flow-node.warn { border-color: #f59e0b; background: #fffbeb; }
+.flow-node.bad { border-color: #ef4444; background: #fef2f2; animation: timerPulse 1.4s infinite; }
+.flow-node .fn-l { font-size: 0.65rem; font-weight: 800; text-transform: uppercase; color: var(--muted); }
+.flow-node .fn-v { font-family: var(--serif); font-size: 1.15rem; font-weight: 700; color: var(--navy); margin: 2px 0; }
+.flow-node .fn-s { font-size: 0.68rem; font-weight: 600; color: var(--muted); }
+.flow-arr { text-align: center; font-weight: 800; color: #c89b3c; font-size: 1.1rem; }
+@media (max-width: 820px) { .flow-track { grid-template-columns: 1fr; } .flow-arr { transform: rotate(90deg); } }
+.seat-pill { display: inline-block; font-size: 0.7rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; margin-left: 6px; vertical-align: middle; }
 </style>
 </head>
 <body>
@@ -2520,6 +2534,30 @@ function buildVisualBanner() {
     </div>`;
 }
 
+function buildFlowPipelineHTML() {
+  const r = s.lastReview;
+  if (!r) return "";
+  const capCls = s.tax <= 12 ? "ok" : s.tax >= 30 ? "bad" : "warn";
+  const qualCls = s.qual >= 80 ? "ok" : s.qual < 60 ? "bad" : "warn";
+  const delCls = s.backlog === 0 ? "ok" : s.backlog >= 3 ? "bad" : "warn";
+  const brandCls = s.brand >= 85 ? "ok" : s.brand < 65 ? "bad" : "warn";
+  const statusLbl = (capCls === "ok" && delCls === "ok") ? "🟢 Calm HPO Flow" : (delCls === "bad" || capCls === "bad") ? "🔴 Bottleneck & BUSYness Drag" : "🟡 Moderate Strain";
+  return `<div class="flow-pipe">
+    <div class="flow-head"><span>⚡ Live System Flow Pipeline (Week ${s.wk})</span><span>${statusLbl}</span></div>
+    <div class="flow-track">
+      <div class="flow-node ok"><div class="fn-l">1. Demand</div><div class="fn-v">${r.demand}</div><div class="fn-s">Orders Accepted</div></div>
+      <div class="flow-arr">→</div>
+      <div class="flow-node ${capCls}"><div class="fn-l">2. Follow-Up</div><div class="fn-v">${s.tax}%</div><div class="fn-s">${s.tax <= 12 ? 'Smooth Flow' : 'Chasing Drag'}</div></div>
+      <div class="flow-arr">→</div>
+      <div class="flow-node ${qualCls}"><div class="fn-l">3. Competency</div><div class="fn-v">${s.qual}%</div><div class="fn-s">${s.qual >= 80 ? 'Low Rework' : 'Rework Drag'}</div></div>
+      <div class="flow-arr">→</div>
+      <div class="flow-node ${delCls}"><div class="fn-l">4. Delivery</div><div class="fn-v">${r.delivered}/${r.demand}</div><div class="fn-s">${s.backlog > 0 ? s.backlog + ' Backlogged' : 'Zero Backlog'}</div></div>
+      <div class="flow-arr">→</div>
+      <div class="flow-node ${brandCls}"><div class="fn-l">5. Client Trust</div><div class="fn-v">${s.brand}%</div><div class="fn-s">Pricing Power</div></div>
+    </div>
+  </div>`;
+}
+
 function buildBalancedScorecardHTML() {
   const d = s.hpoDeltas || {};
   const dTag = (val, unit="%", invert=false) => {
@@ -2581,6 +2619,7 @@ function buildBalancedScorecardHTML() {
 function buildChartsHTML() {
   const h = s.history; if (!h.length) return "";
   const W = 400, H = 125, pad = 22;
+  const HPO_BENCH = [11, 15, 23, 29, 33, 33, 40, 43, 52, 52];
   const maxP = Math.max(55, ...h.map(x => Math.max(10, x.wkProfit)));
   const barW = Math.min(26, (W - pad * 2) / Math.max(1, h.length) - 6);
   const bars = h.map((x, i) => {
@@ -2590,12 +2629,18 @@ function buildChartsHTML() {
     const col = x.wkProfit >= 28 ? "#059669" : x.wkProfit >= 14 ? "#1d4ed8" : "#dc2626";
     return `<rect x="${xPos}" y="${yPos}" width="${barW}" height="${bh}" rx="3" fill="${col}"/><text x="${xPos + barW/2}" y="${H - 5}" font-size="9" fill="#64748b" text-anchor="middle">W${x.wk}</text><text x="${xPos + barW/2}" y="${yPos - 4}" font-size="8.5" font-weight="700" fill="currentColor" text-anchor="middle">₹${x.wkProfit}</text>`;
   }).join("");
+  const benchPts = h.map((x, i) => {
+    const xPos = pad + i * ((W - pad * 2) / Math.max(1, h.length)) + 4 + barW / 2;
+    const bVal = HPO_BENCH[(x.wk || 1) - 1] || 30;
+    const yPos = H - pad - (bVal / maxP) * (H - pad * 2);
+    return `${xPos},${yPos}`;
+  }).join(" ");
   const pts = k => h.map((x, i) => `${h.length === 1 ? W/2 : pad + (i / (h.length - 1)) * (W - pad * 2)},${H - pad - (x[k] / 100) * (H - pad * 2)}`).join(" ");
   const dots = (k, c) => h.map((x, i) => `<circle cx="${h.length === 1 ? W/2 : pad + (i / (h.length - 1)) * (W - pad * 2)}" cy="${H - pad - (x[k] / 100) * (H - pad * 2)}" r="3.5" fill="${c}"/>`).join("");
   return `
     <div class="charts-row">
-      <div class="chart-card"><div class="chart-title"><span>Weekly Profit Trend (₹ Cr)</span><span style="color:var(--emerald)">Total: ₹${s.profit} Cr</span></div><svg viewBox="0 0 ${W} ${H}" width="100%" height="125"><line x1="${pad}" y1="${H-pad}" x2="${W-pad}" y2="${H-pad}" stroke="#cbd5e1"/>${bars}</svg></div>
-      <div class="chart-card"><div class="chart-title"><span>Credibility vs. Follow-Up</span><span><span style="color:var(--emerald)">● Credibility</span> &nbsp; <span style="color:var(--crimson)">● Follow-Up</span></span></div><svg viewBox="0 0 ${W} ${H}" width="100%" height="125"><line x1="${pad}" y1="${H-pad}" x2="${W-pad}" y2="${H-pad}" stroke="#cbd5e1"/>${h.length > 1 ? `<polyline fill="none" stroke="#059669" stroke-width="2.5" points="${pts('brand')}"/><polyline fill="none" stroke="#dc2626" stroke-width="2.5" points="${pts('tax')}"/>` : ''}${dots('brand','#059669')}${dots('tax','#dc2626')}</svg></div>
+      <div class="chart-card"><div class="chart-title"><span>Your Profit vs. Calm HPO Curve</span><span style="color:var(--gold)">--- HPO Benchmark</span></div><svg viewBox="0 0 ${W} ${H}" width="100%" height="125"><line x1="${pad}" y1="${H-pad}" x2="${W-pad}" y2="${H-pad}" stroke="#cbd5e1"/>${bars}${h.length > 1 ? `<polyline fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="4 3" points="${benchPts}"/>` : ''}</svg></div>
+      <div class="chart-card"><div class="chart-title"><span>Credibility vs. Follow-Up (Chaos)</span><span><span style="color:var(--emerald)">● Credibility</span> &nbsp; <span style="color:var(--crimson)">● Follow-Up</span></span></div><svg viewBox="0 0 ${W} ${H}" width="100%" height="125"><line x1="${pad}" y1="${H-pad}" x2="${W-pad}" y2="${H-pad}" stroke="#cbd5e1"/>${h.length > 1 ? `<polyline fill="none" stroke="#059669" stroke-width="2.5" points="${pts('brand')}"/><polyline fill="none" stroke="#dc2626" stroke-width="2.5" points="${pts('tax')}"/>` : ''}${dots('brand','#059669')}${dots('tax','#dc2626')}</svg></div>
     </div>`;
 }
 
@@ -2905,8 +2950,17 @@ function render() {
           </div>
           <div class="setup-row">
             <div class="setup-field"><label>Your Name (Optional)</label><input type="text" placeholder="e.g., Manoj" value="${s.ceoName}" oninput="s.ceoName=this.value.trim()"></div>
+            <div class="setup-field"><label>Play Mode</label><select onchange="s.playMode=this.value;const tb=document.getElementById('team-setup-box');if(tb)tb.classList.toggle('hidden',this.value!=='team')"><option value="solo" ${s.playMode!=='team'?'selected':''}>👤 1-Player Mode (Solo CEO)</option><option value="team" ${s.playMode==='team'?'selected':''}>👥 Leadership Team Mode (2–4 Leaders)</option></select></div>
             <div class="setup-field"><label>Your Industry</label><select onchange="s.industry=this.value"><option>Manufacturing &amp; Industrial</option><option>IT &amp; Professional Services</option><option>Consumer &amp; Retail</option><option>Multi-Business Group</option></select></div>
             <div class="setup-field"><label>Difficulty Mode</label><select onchange="s.mode=this.value;applyMode();updateHUD()"><option value="standard">Standard CEO Mode</option><option value="hard">Boardroom Hard Mode (35% Follow-Up)</option></select></div>
+          </div>
+          <div id="team-setup-box" class="${s.playMode==='team'?'':'hidden'}" style="background:var(--subtle);border:1.5px solid #e5d1ab;border-left:4px solid #c89b3c;border-radius:10px;padding:12px 14px;margin-bottom:14px;font-size:0.86rem">
+            <strong style="color:var(--navy);display:block;margin-bottom:6px">👥 Leadership Team Mode — Play Together or Invite Your Team</strong>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+              <input type="text" placeholder="Team Code (e.g., ACME2026)" value="${s.teamCode || ''}" oninput="s.teamCode=this.value.trim().toUpperCase()" style="padding:7px 10px;border:1.5px solid var(--border-strong);border-radius:8px;font-size:0.86rem;min-width:190px;background:#fff">
+              <button type="button" class="btn-sec" style="padding:7px 12px;font-size:0.8rem" onclick="createTeamLink()">📋 Copy Team Invite Link</button>
+            </div>
+            <div style="color:var(--muted);font-size:0.78rem;margin-top:5px">In Team Mode, each week's 4 decisions are tagged by Executive Seat (CEO, Operations, People/Quality, Sales) for live boardroom debate — or share the invite link so each leader plays on their own device!</div>
           </div>
           <button class="btn-main" onclick="startWeek(1)">Enter Week 1 &rarr;</button>
         </div>
@@ -2941,6 +2995,7 @@ function render() {
         <div style="font-size:0.9rem;font-weight:800;color:${r.missedSalesOpp > 0 ? '#b91c1c' : '#047857'}">📉 Missed Sales Opportunity: ${r.missedSalesOpp} Orders <span style="font-weight:600">(~₹${Math.round(r.missedSalesOpp * 5)} Cr Potential Revenue Uncaptured)</span></div>
         <div style="font-size:0.82rem;font-weight:700;color:var(--navy)">Max Sales Opportunity: <strong>${r.maxSalesOpp}</strong> &bull; Delivered: <strong>${r.delivered}</strong></div>
       </div>
+      ${buildFlowPipelineHTML()}
       ${buildChainBar()}
       <div class="delta-grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
         <div class="delta-box pos"><div class="dl">Week ${s.wk} Revenue</div><div class="dv">₹${r.wkRev} Cr</div><span class="pill-neu">Exp: ₹${r.wkExp} Cr</span></div>
@@ -2990,6 +3045,7 @@ function render() {
         <div style="font-size:0.86rem">Follow-Up: <strong>${s.tax}%</strong> &bull; Quality: <strong>${s.qual}%</strong> &bull; Credibility: <strong>${s.brand}%</strong> &bull; Reflection Space: <strong>${s.ws}%</strong><br><span style="color:#fde68a">Max Sales Opp: <strong>${s.history.reduce((a,h)=>a+(h.maxSalesOpp||0),0)}</strong> &bull; Missed Sales Opp: <strong>${s.history.reduce((a,h)=>a+(h.missedSalesOpp||0),0)}</strong></span></div>
       </div>
       ${s.wrongs.length ? `<div style="background:var(--crimson-bg);border:1.5px solid var(--crimson-border);border-radius:12px;padding:16px 20px;margin-bottom:18px"><div style="font-size:0.76rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:var(--crimson);margin-bottom:8px">🔍 Top ${Math.min(3, s.wrongs.length)} Costliest Decisions</div>${[...s.wrongs].sort((a,b) => (b.costCr||0) - (a.costCr||0)).slice(0, 3).map((w, i) => `<div style="font-size:0.9rem;margin-bottom:5px"><strong>${i + 1}. Week ${w.wk} — ${w.title} <span style="color:var(--crimson)">(~₹${w.costCr || 3.5} Cr cost)</span>:</strong> ${w.impact}</div>`).join("")}</div>` : ""}
+      ${buildFlowPipelineHTML()}
       ${buildChainBar()}
       ${buildBalancedScorecardHTML()}
       ${buildChartsHTML()}
@@ -3182,7 +3238,10 @@ function render() {
       const targetSlot = (s.wk * 2 + W.levers.indexOf(lv)) % 3;
       const ordered = badOpts.slice();
       if (okOpt) ordered.splice(targetSlot, 0, okOpt);
-      return `<div class="lever"><div class="lever-top"><label>${lv.label}</label><span class="decided-tag">✓ Decided</span></div><span class="desc">${lv.desc}</span><div class="opt-stack">${ordered.map(o => {
+      const seatNames = ["🏭 Operations Seat", "🛡️ People & Quality Seat", "🎙️ Sales & Market Seat", "🧭 CEO Seat"];
+      const seatIdx = Math.max(0, W.levers.indexOf(lv) - 1) % 4;
+      const seatBadge = s.playMode === "team" ? `<span class="seat-pill">${seatNames[seatIdx]}</span>` : "";
+      return `<div class="lever"><div class="lever-top"><label>${lv.label}${seatBadge}</label><span class="decided-tag">✓ Decided</span></div><span class="desc">${lv.desc}</span><div class="opt-stack">${ordered.map(o => {
         const isDef = worstOpt && o.v === worstOpt.v;
         return `<button class="opt-btn${isDef ? ' active' : ''}" onclick="setOpt('${lv.id}','${o.v}',this)">${o.t}</button>`;
       }).join("")}</div></div>`;
