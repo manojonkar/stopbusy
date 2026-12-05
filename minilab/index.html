@@ -516,6 +516,7 @@ async function pushRunToSupabase(note = "", rating = null) {
         choices_json: {
           choices: s.choices || [],
           history: s.history || [],
+          companyName: String(s.companyName || "").replace(/[<>]/g, "").slice(0, 80),
           pausesUsed: Math.max(0, MAX_PAUSES - (typeof s.pausesLeft === "number" ? s.pausesLeft : MAX_PAUSES)),
           edition: window.location.pathname || "/"
         },
@@ -2996,7 +2997,8 @@ function render() {
             &bull; <strong>Weekly Timer &amp; Pause:</strong> <strong>4 minutes</strong> to decide each week (unanswered items use the pre-selected default). You may <strong>Pause up to 3 times</strong> during the simulation.
           </div>
           <div class="setup-row">
-            <div class="setup-field"><label>Your Name (Optional)</label><input type="text" placeholder="e.g., Manoj" value="${s.ceoName}" oninput="s.ceoName=this.value.trim()"></div>
+            <div class="setup-field"><label>Your Name (Optional)</label><input type="text" placeholder="e.g., Manoj" value="${s.ceoName || ''}" oninput="s.ceoName=this.value.trim()"></div>
+            <div class="setup-field"><label>Company Name (Optional)</label><input type="text" placeholder="e.g., Acme Industries" value="${s.companyName || ''}" oninput="s.companyName=this.value.trim()"></div>
             <div class="setup-field"><label>Play Mode</label><select onchange="s.playMode=this.value;const tb=document.getElementById('team-setup-box');if(tb)tb.classList.toggle('hidden',this.value!=='team')"><option value="solo" ${s.playMode!=='team'?'selected':''}>👤 1-Player Mode (Solo CEO)</option><option value="team" ${s.playMode==='team'?'selected':''}>👥 Leadership Team Mode (2–4 Leaders)</option></select></div>
             <div class="setup-field"><label>Your Industry</label><select onchange="s.industry=this.value"><option>Manufacturing &amp; Industrial</option><option>IT &amp; Professional Services</option><option>Consumer &amp; Retail</option><option>Multi-Business Group</option></select></div>
             <div class="setup-field"><label>Difficulty Mode</label><select onchange="s.mode=this.value;applyMode();updateHUD()"><option value="standard">Standard CEO Mode</option><option value="hard">Boardroom Hard Mode (35% Follow-Up)</option></select></div>
@@ -3260,7 +3262,8 @@ function render() {
             <div style="font-size:8.8pt;font-weight:800;letter-spacing:0.26em;text-transform:uppercase;color:#b45309;margin-bottom:2mm">Certificate of Successful Participation</div>
             <div style="width:42mm;height:1.5px;background:linear-gradient(90deg,transparent,#d4af37,transparent);margin-bottom:3mm"></div>
             <div style="font-size:9.8pt;color:#475569;font-style:italic;font-family:'Playfair Display',serif;margin-bottom:2mm">This executive credential is proudly presented to</div>
-            <div id="cert-recipient-name" style="font-family:'Playfair Display',serif;font-size:27pt;font-weight:700;color:#0b2545;line-height:1.12;display:inline-block;border-bottom:2px solid #c89b3c;padding:0 14mm 1.8mm;margin-bottom:3.5mm;letter-spacing:0.01em">${(s.ceoName || "Executive Leader").replace(/</g, "&lt;")}</div>
+            <div id="cert-recipient-name" style="font-family:'Playfair Display',serif;font-size:27pt;font-weight:700;color:#0b2545;line-height:1.12;display:inline-block;border-bottom:2px solid #c89b3c;padding:0 14mm 1.8mm;margin-bottom:${s.companyName ? '1.5mm' : '3.5mm'};letter-spacing:0.01em">${(s.ceoName || "Executive Leader").replace(/</g, "&lt;")}</div>
+            ${s.companyName ? `<div style="font-size:9.5pt;font-weight:700;color:#475569;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:2.5mm">${s.companyName.replace(/</g, "&lt;")}</div>` : ""}
             <p style="font-size:9.3pt;line-height:1.58;color:#1e293b;max-width:162mm;margin:0 auto">for successfully participating in the <strong style="color:#0b2545">KILL BUSYness Executive Simulation</strong> — demonstrating a bold leadership commitment to eliminating operational BUSYness, cultivating No-Follow-Up accountability, and architecting a High-Performance Organization.</p>
           </div>
           <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:10mm;padding:3mm 10mm 5.5mm;border-top:1px solid #eadfcd">
