@@ -2538,19 +2538,24 @@ function buildFlowPipelineHTML() {
   const qualCls = s.qual >= 80 ? "ok" : s.qual < 60 ? "bad" : "warn";
   const delCls = s.backlog === 0 ? "ok" : s.backlog >= 3 ? "bad" : "warn";
   const brandCls = s.brand >= 85 ? "ok" : s.brand < 65 ? "bad" : "warn";
+  const dFmt = (v, inv = false) => {
+    if (!v) return `<span style="color:var(--muted)">0%</span>`;
+    const good = inv ? v < 0 : v > 0;
+    return `<span style="color:${good ? '#059669' : '#dc2626'};font-weight:800">${v > 0 ? '▲ +' : '▼ '}${v}%</span>`;
+  };
   const statusLbl = (capCls === "ok" && delCls === "ok") ? "🟢 Calm HPO Flow" : (delCls === "bad" || capCls === "bad") ? "🔴 Bottleneck & BUSYness Drag" : "🟡 Moderate Strain";
-  return `<div class="flow-pipe">
+  return `<div class="flow-pipe" style="margin:10px 0 12px">
     <div class="flow-head"><span>⚡ Live System Flow Pipeline (Week ${s.wk})</span><span>${statusLbl}</span></div>
     <div class="flow-track">
       <div class="flow-node ok"><div class="fn-l">1. Demand</div><div class="fn-v">${r.demand}</div><div class="fn-s">Orders Accepted</div></div>
       <div class="flow-arr">→</div>
-      <div class="flow-node ${capCls}"><div class="fn-l">2. Follow-Up</div><div class="fn-v">${s.tax}%</div><div class="fn-s">${s.tax <= 12 ? 'Smooth Flow' : 'Chasing Drag'}</div></div>
+      <div class="flow-node ${capCls}"><div class="fn-l">2. Follow-Up</div><div class="fn-v">${s.tax}%</div><div class="fn-s">${dFmt(r.dTax, true)} &bull; ${s.tax <= 12 ? 'Smooth' : 'Chasing'}</div></div>
       <div class="flow-arr">→</div>
-      <div class="flow-node ${qualCls}"><div class="fn-l">3. Competency</div><div class="fn-v">${s.qual}%</div><div class="fn-s">${s.qual >= 80 ? 'Low Rework' : 'Rework Drag'}</div></div>
+      <div class="flow-node ${qualCls}"><div class="fn-l">3. Competency</div><div class="fn-v">${s.qual}%</div><div class="fn-s">${dFmt(r.dQual)} &bull; ${s.qual >= 80 ? 'Low Rework' : 'Rework'}</div></div>
       <div class="flow-arr">→</div>
       <div class="flow-node ${delCls}"><div class="fn-l">4. Delivery</div><div class="fn-v">${r.delivered}/${r.demand}</div><div class="fn-s">${s.backlog > 0 ? s.backlog + ' Backlogged' : 'Zero Backlog'}</div></div>
       <div class="flow-arr">→</div>
-      <div class="flow-node ${brandCls}"><div class="fn-l">5. Client Trust</div><div class="fn-v">${s.brand}%</div><div class="fn-s">Pricing Power</div></div>
+      <div class="flow-node ${brandCls}"><div class="fn-l">5. Client Trust</div><div class="fn-v">${s.brand}%</div><div class="fn-s">${dFmt(r.dBrand)} &bull; Pricing</div></div>
     </div>
   </div>`;
 }
@@ -2985,14 +2990,6 @@ function render() {
       </div>
       ${buildFlowPipelineHTML()}
       ${buildChainBar()}
-      <div class="delta-grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
-        <div class="delta-box pos"><div class="dl">Week ${s.wk} Revenue</div><div class="dv">₹${r.wkRev} Cr</div><span class="pill-neu">Exp: ₹${r.wkExp} Cr</span></div>
-        <div class="delta-box ${r.wkProfit >= 20 ? 'pos' : 'neg'}"><div class="dl">Week ${s.wk} Profit</div><div class="dv">₹${r.wkProfit} Cr</div><span class="${r.wkProfit >= 20 ? 'pill-pos' : 'pill-neg'}">${r.pctMax}% of Max</span></div>
-        <div class="delta-box ${r.dTax === 0 ? '' : (taxPos ? 'pos' : 'neg')}"><div class="dl">Follow-Up Load</div><div class="dv">${s.tax}%</div><span class="${r.dTax === 0 ? 'pill-neu' : (taxPos ? 'pill-pos' : 'pill-neg')}">${r.dTax > 0 ? '▲ +' : (r.dTax < 0 ? '▼ ' : '')}${r.dTax}%</span></div>
-        <div class="delta-box ${r.dQual === 0 ? '' : (qualPos ? 'pos' : 'neg')}"><div class="dl">Team Competency</div><div class="dv">${s.qual}%</div><span class="${r.dQual === 0 ? 'pill-neu' : (qualPos ? 'pill-pos' : 'pill-neg')}">${r.dQual > 0 ? '▲ +' : (r.dQual < 0 ? '▼ ' : '')}${r.dQual}%</span></div>
-        <div class="delta-box ${r.dBrand === 0 ? '' : (brandPos ? 'pos' : 'neg')}"><div class="dl">Brand Credibility</div><div class="dv">${s.brand}%</div><span class="${r.dBrand === 0 ? 'pill-neu' : (brandPos ? 'pill-pos' : 'pill-neg')}">${r.dBrand > 0 ? '▲ +' : (r.dBrand < 0 ? '▼ ' : '')}${r.dBrand}%</span></div>
-        <div class="delta-box ${s.ws >= 50 ? 'pos' : (s.ws < 20 ? 'neg' : '')}"><div class="dl">Reflection Space</div><div class="dv">${s.ws}%</div><span class="${s.ws >= 50 ? 'pill-pos' : (s.ws < 20 ? 'pill-neg' : 'pill-neu')}">${s.ws >= 50 ? 'Clarity Dividend' : (s.ws < 20 ? 'Firefighting' : 'Target: 50%+')}</span></div>
-      </div>
       ${buildChartsHTML()}
       ${r.dashReport ? `<div style="background:var(--subtle);border:1.5px solid var(--border-strong);border-left:5px solid var(--navy);border-radius:14px;padding:16px 20px;margin:18px 0">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
