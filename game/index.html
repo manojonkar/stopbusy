@@ -2799,7 +2799,7 @@ async function saveFeedback() {
 
 // 4-Min Decision / 1-Min Report Timer + Worst-Option Default + 3-Pause System
 const DECISION_SECS = 240;
-const REPORT_SECS = 60;
+const REPORT_SECS = 90;
 const MAX_PAUSES = 3;
 let timerInt = null;
 let timerRem = 0;
@@ -2932,7 +2932,7 @@ function render() {
             &bull; <strong>Capacity &amp; Growth:</strong> Follow-Up Load eats capacity (at 25% load, 10 base delivers 7). Base capacity grows: <strong>10 → 12 (W4) → 15 (W7) → 18 (W9)</strong>.<br>
             &bull; <strong>Overload &amp; Trust:</strong> Missed orders carry forward, raise Follow-Up Load, and hurt Credibility. Credibility moves both your price and incoming demand.<br>
             &bull; <strong>Delayed Time:</strong> Some choices cost money now and pay later. Others feel good now and hurt weeks afterwards.<br>
-            &bull; <strong>Weekly Timer &amp; Pause:</strong> <strong>4 minutes</strong> to decide each week (unanswered items use the pre-selected default). You may <strong>Pause up to 3 times</strong> during the simulation.
+            &bull; <strong>Weekly Timer &amp; Pause:</strong> <strong>4 minutes</strong> to decide each week + <strong>90 seconds</strong> to review your Weekly Report (unanswered items use the pre-selected default). You may <strong>Pause up to 3 times</strong> during the simulation.
           </div>
           <div class="setup-row">
             <div class="setup-field"><label>Your Name (Optional)</label><input type="text" placeholder="e.g., Manoj" value="${s.ceoName || ''}" oninput="s.ceoName=this.value.trim()"></div>
@@ -3012,7 +3012,7 @@ function render() {
       <div class="logic-list">${r.logic.filter(l => !l.isDelay).map(l => `<div class="logic-item ${l.cls}"><span class="imp-badge">${l.cls === 'good' ? '▲ STRENGTH' : '▼ FRICTION / COST'}</span><div><strong>${l.title}</strong><p>${l.text}</p>${chLinkHTML(l.ch)}</div></div>`).join("")}</div>
       <button class="btn-main" onclick="nextAfterReview()">${s.wk < 10 ? `Proceed to Week ${s.wk + 1} →` : "Open Final 10-Week Executive Debrief →"}</button>`;
     speakMonk(r.monk);
-    stopPhaseTimer();
+    startPhaseTimer("review");
     return;
   }
 
