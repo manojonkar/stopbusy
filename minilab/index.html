@@ -2782,23 +2782,65 @@ function executePendingShare(ev) {
   else if (pendingShareChannel === "email") shareEmail(ev);
   else copyShare(ev);
 }
-function shareWhatsApp(ev) {
+async function maybeAttachCertForShare(msg) {
+  const chk = document.getElementById("share-attach-cert");
+  if (!chk || !chk.checked) return false;
+  const certEl = document.getElementById("a5-cert-print");
+  if (!certEl || typeof html2pdf === "undefined") return false;
+  const safeName = (s.ceoName || "Executive_Leader").replace(/[^A-Za-z0-9_-]+/g, "_");
+  const filename = `KILL_BUSYness_Certificate_${safeName}.pdf`;
+  try {
+    certEl.style.display = "block";
+    certEl.style.position = "fixed";
+    certEl.style.left = "-9999px";
+    certEl.style.top = "0";
+    certEl.style.width = "210mm";
+    certEl.style.height = "148mm";
+    certEl.style.padding = "7mm";
+    certEl.style.background = "radial-gradient(circle at 50% 35%, #ffffff 0%, #fffdf7 70%, #fef9e7 100%)";
+    const blob = await html2pdf().set({
+      margin: 0, filename, image: { type: "jpeg", quality: 0.96 },
+      html2canvas: { scale: 2, useCORS: true, logging: false },
+      jsPDF: { unit: "mm", format: "a5", orientation: "landscape" }
+    }).from(certEl).outputPdf("blob");
+    certEl.style.display = "none";
+    const file = new File([blob], filename, { type: "application/pdf" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({ title: "KILL BUSYness Certificate", text: msg, files: [file] });
+      return true;
+    }
+    // Desktop fallback: auto-download PDF right as share opens so it's 1-click ready to attach
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    a.click();
+    return false;
+  } catch (e) {
+    certEl.style.display = "none";
+    return false;
+  }
+}
+
+async function shareWhatsApp(ev) {
   if (!isHumanShareAllowed(ev)) return;
   const msg = getEditedShareMsg("A");
+  if (await maybeAttachCertForShare(msg)) return;
   window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
 }
-function shareLinkedIn(ev) {
+async function shareLinkedIn(ev) {
   if (!isHumanShareAllowed(ev)) return;
   const url = getShareUrl();
   const post = getEditedShareMsg("B");
   try { navigator.clipboard.writeText(post); } catch (e) {}
+  if (await maybeAttachCertForShare(post)) return;
   window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`, "_blank", "noopener");
-  alert("Your edited LinkedIn post has been copied! Paste it into LinkedIn (and attach your Certificate if you like).");
+  alert("Your LinkedIn post is copied (and your Certificate PDF downloaded if ticked). Paste into LinkedIn and drop in your Certificate!");
 }
-function shareEmail(ev) {
+async function shareEmail(ev) {
   if (!isHumanShareAllowed(ev)) return;
   const subj = "I just tried the KILL BUSYness Executive Simulation — worth 15 minutes!";
   const body = getEditedShareMsg("B");
+  if (await maybeAttachCertForShare(body)) return;
   window.location.href = `mailto:?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
 }
 function copyShare(ev) {
@@ -3265,6 +3307,10 @@ function render() {
           </div>
         </div>
         <textarea id="share-msg-box" rows="5" style="width:100%;padding:10px 12px;border:1.5px solid var(--border-strong);border-radius:8px;font-family:inherit;font-size:0.88rem;line-height:1.45;background:var(--bg);color:var(--text);resize:vertical">${getDraftA()}</textarea>
+        <label style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:0.84rem;font-weight:700;color:var(--navy);cursor:pointer">
+          <input id="share-attach-cert" type="checkbox" checked style="width:16px;height:16px;accent-color:#1d4ed8">
+          <span>Attach my Certificate PDF automatically when sharing</span>
+        </label>
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:10px">
           <span style="font-size:0.78rem;color:var(--muted)">Edit your message above, then confirm to share (attach your Certificate if you like).</span>
           <button type="button" id="share-confirm-btn" class="btn-main" style="padding:9px 18px;font-size:0.86rem;width:auto" onclick="executePendingShare(event)">Send Share →</button>
