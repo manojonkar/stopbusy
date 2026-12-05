@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>The KILL BUSYness CEO Lab — HPO Scorecard Simulation</title>
+<title>The KILL BUSYness CEO Lab — High-Performance Scorecard Simulation</title>
 <base href="/game/">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
 <style>
@@ -468,7 +468,7 @@ body:not([data-theme="dark"]) .global-portal-bar {
     <div class="kpi"><div class="lbl">Net Profit</div><div class="val" id="k-prof">₹0 Cr</div><div class="sub" id="k-cash">Cash: ₹50 Cr</div></div>
     <div class="kpi"><div class="lbl">Brand Credibility</div><div class="val" id="k-brand">70%</div><div class="sub" id="k-brand-sub">Stable</div></div>
     <div class="kpi"><div class="lbl">Reflection Space</div><div class="val" id="k-ws">20%</div><div class="sub" id="k-ws-sub">Calendar Crowded</div></div>
-    <div class="kpi" style="border-top:3px solid #f59e0b;background:rgba(245,158,11,0.12)"><div class="lbl" style="color:#b45309">HPO Score</div><div class="val" id="k-hpo" style="color:#b45309">62/100</div><div class="sub">4-Pillar Scorecard</div></div>
+    <div class="kpi" style="border-top:3px solid #f59e0b;background:rgba(245,158,11,0.12)"><div class="lbl" style="color:#b45309">High-Performance Score</div><div class="val" id="k-hpo" style="color:#b45309">62/100</div><div class="sub">4-Pillar Scorecard</div></div>
   </div>
   <a href="https://www.KILLBUSYness.com" target="_blank" rel="noopener" title="Visit www.KILLBUSYness.com" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;background:var(--bg);border:1.5px solid #f59e0b;border-radius:12px;padding:6px 10px;box-shadow:0 4px 14px rgba(11,37,69,0.08);flex-shrink:0">
     <img src="assets/book-cover.jpg" alt="Kill BUSYness Book Cover" style="height:86px;border-radius:5px;box-shadow:0 3px 10px rgba(0,0,0,0.25);pointer-events:auto">
@@ -2579,8 +2579,8 @@ function buildBalancedScorecardHTML() {
   return `
     <div style="background:var(--subtle);border:1.5px solid var(--border-strong);border-top:4px solid var(--gold);border-radius:14px;padding:18px 20px;margin:18px 0">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px">
-        <div style="font-size:0.8rem;font-weight:800;text-transform:uppercase;letter-spacing:0.09em;color:var(--navy)">🏛️ Boardroom HPO Scorecard (4 Pillars — Week ${s.wk} Changes)</div>
-        <div style="background:var(--navy);color:#fde68a;padding:4px 12px;border-radius:999px;font-weight:800;font-size:0.84rem">Overall HPO Index: ${s.hpoScore}/100 ${typeof d.hpo === "number" ? `(${d.hpo > 0 ? "+" : ""}${d.hpo} this wk)` : ""}</div>
+        <div style="font-size:0.8rem;font-weight:800;text-transform:uppercase;letter-spacing:0.09em;color:var(--navy)">🏛️ Boardroom High-Performance Scorecard (4 Pillars — Week ${s.wk} Changes)</div>
+        <div style="background:var(--navy);color:#fde68a;padding:4px 12px;border-radius:999px;font-weight:800;font-size:0.84rem">Overall High-Performance Index: ${s.hpoScore}/100 ${typeof d.hpo === "number" ? `(${d.hpo > 0 ? "+" : ""}${d.hpo} this wk)` : ""}</div>
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px">
         <div style="border-left:3px solid var(--emerald);padding-left:10px">
@@ -2595,7 +2595,7 @@ function buildBalancedScorecardHTML() {
         <div style="border-left:3px solid var(--sapphire);padding-left:10px">
           <div style="font-size:0.72rem;font-weight:800;color:var(--sapphire);text-transform:uppercase;margin-bottom:6px">2. Customer &amp; Market</div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
-            ${pill("CSAT Rating", s.csat + "%", dTag(d.csat))}
+            ${pill("Customer Satisfaction", s.csat + "%", dTag(d.csat))}
             ${pill("Credibility", s.brand + "%", dTag(d.brand))}
             ${pill("New Markets", s.newMkt + "%", dTag(d.newMkt))}
             ${pill("Quality", s.qual + "%", dTag(d.qual))}
@@ -2612,10 +2612,10 @@ function buildBalancedScorecardHTML() {
         <div style="border-left:3px solid var(--gold);padding-left:10px">
           <div style="font-size:0.72rem;font-weight:800;color:var(--gold);text-transform:uppercase;margin-bottom:6px">4. Future &amp; Ecosystem</div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
-            ${pill("NPD Index", s.npd + "%", dTag(d.npd))}
-            ${pill("VSAT Rating", s.vsat + "%", dTag(d.vsat))}
-            ${pill("ESG Rating", s.esg + "/100", dTag(d.esg, ""))}
-            ${pill("HPO Index", s.hpoScore + "/100", dTag(d.hpo, ""))}
+            ${pill("Product Innovation", s.npd + "%", dTag(d.npd))}
+            ${pill("Vendor Satisfaction", s.vsat + "%", dTag(d.vsat))}
+            ${pill("Sustainability & Governance", s.esg + "/100", dTag(d.esg, ""))}
+            ${pill("High-Performance Index", s.hpoScore + "/100", dTag(d.hpo, ""))}
           </div>
         </div>
       </div>
@@ -2668,14 +2668,14 @@ function buildChartsHTML(showAll = false) {
     const expDots = h.map((x, i) => `<circle cx="${xAt(i)}" cy="${H - pad - ((x.wkExp || 0) / maxRev) * (H - pad * 2)}" r="3.2" fill="#dc2626"/>`).join("");
 
     extraCharts = `
-      <div class="chart-card"><div class="chart-title"><span>Market Capture (Orders)</span><span><span style="color:#d97706">■ Max Opp</span> &nbsp; <span style="color:#059669">■ Delivered</span></span></div><svg viewBox="0 0 ${W} ${H}" width="100%" height="132"><line x1="${pad}" y1="${H-pad}" x2="${W-pad}" y2="${H-pad}" stroke="#cbd5e1"/>${capBars}</svg></div>
+      <div class="chart-card"><div class="chart-title"><span>Market Capture (Orders)</span><span><span style="color:#d97706">■ Max Opportunity</span> &nbsp; <span style="color:#059669">■ Delivered</span></span></div><svg viewBox="0 0 ${W} ${H}" width="100%" height="132"><line x1="${pad}" y1="${H-pad}" x2="${W-pad}" y2="${H-pad}" stroke="#cbd5e1"/>${capBars}</svg></div>
       <div class="chart-card"><div class="chart-title"><span>Margin Expansion (₹ Cr)</span><span><span style="color:#059669">● Revenue</span> &nbsp; <span style="color:#dc2626">● Expenses</span></span></div><svg viewBox="0 0 ${W} ${H}" width="100%" height="132"><line x1="${pad}" y1="${H-pad}" x2="${W-pad}" y2="${H-pad}" stroke="#cbd5e1"/>${h.length > 1 ? `<polyline fill="none" stroke="#059669" stroke-width="2.5" points="${revPts}"/><polyline fill="none" stroke="#dc2626" stroke-width="2.5" points="${expPts}"/>` : ''}${revDots}${expDots}${xLabels}</svg></div>`;
   }
 
   return `
     <div class="charts-row">
       <div class="chart-card"><div class="chart-title"><span>Profit Compounding (₹ Cr)</span><span style="color:var(--gold)">--- HPO Benchmark</span></div><svg viewBox="0 0 ${W} ${H}" width="100%" height="132"><line x1="${pad}" y1="${H-pad}" x2="${W-pad}" y2="${H-pad}" stroke="#cbd5e1"/>${bars}${h.length > 1 ? `<polyline fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="4 3" points="${benchPts}"/>` : ''}</svg></div>
-      <div class="chart-card"><div class="chart-title"><span>The BUSYness Scissors (%)</span><span><span style="color:#059669">● Cred</span> <span style="color:#1d4ed8">● Comp</span> <span style="color:#dc2626">● FU</span></span></div><svg viewBox="0 0 ${W} ${H}" width="100%" height="132"><line x1="${pad}" y1="${H-pad}" x2="${W-pad}" y2="${H-pad}" stroke="#cbd5e1"/>${h.length > 1 ? `<polyline fill="none" stroke="#059669" stroke-width="2.3" points="${pts100('brand')}"/><polyline fill="none" stroke="#1d4ed8" stroke-width="2.3" points="${pts100('qual')}"/><polyline fill="none" stroke="#dc2626" stroke-width="2.3" points="${pts100('tax')}"/>` : ''}${dots100('brand','#059669')}${dots100('qual','#1d4ed8')}${dots100('tax','#dc2626')}${xLabels}</svg></div>
+      <div class="chart-card"><div class="chart-title"><span>The BUSYness Scissors (%)</span><span><span style="color:#059669">● Credibility</span> <span style="color:#1d4ed8">● Competency</span> <span style="color:#dc2626">● Follow-Up</span></span></div><svg viewBox="0 0 ${W} ${H}" width="100%" height="132"><line x1="${pad}" y1="${H-pad}" x2="${W-pad}" y2="${H-pad}" stroke="#cbd5e1"/>${h.length > 1 ? `<polyline fill="none" stroke="#059669" stroke-width="2.3" points="${pts100('brand')}"/><polyline fill="none" stroke="#1d4ed8" stroke-width="2.3" points="${pts100('qual')}"/><polyline fill="none" stroke="#dc2626" stroke-width="2.3" points="${pts100('tax')}"/>` : ''}${dots100('brand','#059669')}${dots100('qual','#1d4ed8')}${dots100('tax','#dc2626')}${xLabels}</svg></div>
       ${extraCharts}
     </div>`;
 }
@@ -2696,7 +2696,7 @@ function showTrophyModal() {
     <div style="margin:0 auto 12px"><svg viewBox="0 0 64 64" width="120" height="120"><path d="M18 10h28v16c0 9-6 16-14 16s-14-7-14-16V10z" fill="${fill}" stroke="#0b2545" stroke-width="2.5"/><path d="M18 14H10c0 9 4 14 8 14M46 14h8c0 9-4 14-8 14" fill="none" stroke="#0b2545" stroke-width="2.5" stroke-linecap="round"/><rect x="28" y="42" width="8" height="10" fill="#0b2545"/><rect x="20" y="52" width="24" height="5" rx="2" fill="#0b2545"/><polygon points="32,16 34.5,21 40,21.5 36,25 37,30.5 32,27.8 27,30.5 28,25 24,21.5 29.5,21" fill="#fff"/></svg></div>
     <div style="font-size:0.9rem;font-weight:800;text-transform:uppercase;letter-spacing:0.12em;color:var(--gold)">${tier}</div>
     <h2>${headline}</h2>
-    <div class="modal-score">HPO Score: ${s.hpoScore}/100 &bull; ₹${s.profit} Cr / ₹111 Cr Max (${pct}%)</div>
+    <div class="modal-score">High-Performance Score: ${s.hpoScore}/100 &bull; ₹${s.profit} Cr / ₹111 Cr Max (${pct}%)</div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0 24px;text-align:left">
       <div style="background:var(--emerald-bg);border:1.5px solid var(--emerald-border);border-radius:12px;padding:12px 16px"><div style="font-size:0.76rem;text-transform:uppercase;color:var(--muted);font-weight:700">Follow-Up Load</div><strong style="font-size:1.3rem">${s.tax}%</strong> <span style="font-size:0.84rem;color:var(--emerald);font-weight:600">(Best: 0%)</span></div>
       <div style="background:var(--sapphire-bg);border:1.5px solid #bfdbfe;border-radius:12px;padding:12px 16px"><div style="font-size:0.76rem;text-transform:uppercase;color:var(--muted);font-weight:700">Team Competency</div><strong style="font-size:1.3rem">${s.qual}%</strong> <span style="font-size:0.84rem;color:var(--sapphire);font-weight:600">(Best: 100%)</span></div>
@@ -2998,7 +2998,7 @@ function render() {
             &bull; <strong>Weekly Loop:</strong> Choose how many orders to accept and make 4 leadership decisions.<br>
             &bull; <strong>Capacity &amp; Growth:</strong> Follow-Up Load eats capacity (at 25% load, 10 base delivers 7). Base capacity grows: <strong>10 (W1–W3) → 12 (W4–W5)</strong>.<br>
             &bull; <strong>Overload &amp; Trust:</strong> Missed orders carry forward, raise Follow-Up Load, and hurt Credibility. Credibility moves both your price and incoming demand.<br>
-            &bull; <strong>Delayed Time:</strong> Some choices cost money now and pay later. Others feel good now and hurt weeks afterwards.<br>&bull; <strong>HPO Score:</strong> Financial Health 30%, Customer &amp; Market 25%, People &amp; Culture 25%, Future &amp; Ecosystem 20%.<br>
+            &bull; <strong>Delayed Time:</strong> Some choices cost money now and pay later. Others feel good now and hurt weeks afterwards.<br>&bull; <strong>High-Performance Score:</strong> Financial Health 30%, Customer &amp; Market 25%, People &amp; Culture 25%, Future &amp; Ecosystem 20%.<br>
             &bull; <strong>Weekly Timer &amp; Pause:</strong> <strong>4 minutes</strong> to decide each week + <strong>90 seconds</strong> to review your Weekly Report (unanswered items use the pre-selected default). You may <strong>Pause up to 3 times</strong> during the simulation.
           </div>
           <div class="setup-row">
@@ -3485,7 +3485,7 @@ function submitWeek(salesOpp = 10, isAutoTimeout = false) {
   s.totExp += wkExp;
   s.profit += wkProfit;
   s.cash = Math.max(5, s.cash + wkProfit);
-  // V6.2 HPO Scorecard Engine — EE (±5%) -> Quality (±5%) -> Credibility -> Sales & Revenue
+  // V6.2 High-Performance Scorecard Engine — EE (±5%) -> Quality (±5%) -> Credibility -> Sales & Revenue
   const clamp = (v, lo=20, hi=100) => Math.max(lo, Math.min(hi, Math.round(v)));
   let dEe = 0, dVsat = 0, dNpd = 0, dEsg = 0;
   W.levers.filter(l => l.type === "opt").forEach(l => {
