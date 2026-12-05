@@ -2822,6 +2822,31 @@ function downloadCert() {
       if (el) el.textContent = s.ceoName;
     }
   }
+  const certEl = document.getElementById("a5-cert-print");
+  if (certEl && typeof html2pdf !== "undefined") {
+    const safeName = (s.ceoName || "Executive_Leader").replace(/[^A-Za-z0-9_-]+/g, "_");
+    certEl.style.display = "block";
+    certEl.style.position = "fixed";
+    certEl.style.left = "-9999px";
+    certEl.style.top = "0";
+    certEl.style.width = "210mm";
+    certEl.style.height = "148mm";
+    certEl.style.padding = "7mm";
+    certEl.style.background = "radial-gradient(circle at 50% 35%, #ffffff 0%, #fffdf7 70%, #fef9e7 100%)";
+    html2pdf().set({
+      margin: 0,
+      filename: `KILL_BUSYness_Certificate_${safeName}.pdf`,
+      image: { type: "jpeg", quality: 0.98 },
+      html2canvas: { scale: 2, useCORS: true, logging: false },
+      jsPDF: { unit: "mm", format: "a5", orientation: "landscape" }
+    }).from(certEl).save().then(() => {
+      certEl.style.display = "none";
+    }).catch(() => {
+      certEl.style.display = "none";
+      window.print();
+    });
+    return;
+  }
   window.print();
 }
 
@@ -3222,7 +3247,7 @@ function render() {
       </div>
       <div class="btn-row">
         <button class="btn-main" onclick="init(true)">${s.profit >= 331 ? "Play Again (Maximum Achieved!)" : `Play Again &amp; Beat ₹${Math.max(331, s.profit)} Cr`}</button>
-        <button class="btn-sec" onclick="downloadCert()">🖨 Download Certificate</button>
+        <button class="btn-sec" onclick="downloadCert()">📄 Download Certificate (PDF)</button>
         <button class="btn-sec" onclick="openSharePanel('whatsapp')">💬 Share on WhatsApp</button>
         <button class="btn-sec" onclick="openSharePanel('linkedin')">💼 Share on LinkedIn</button>
         <button class="btn-sec" onclick="openSharePanel('email')">✉️ Share via Email</button>
