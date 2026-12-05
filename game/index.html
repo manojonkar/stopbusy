@@ -3228,7 +3228,32 @@ function render() {
   inp = {};
   const positions = [true, true, false, false].sort(() => Math.random() - 0.5);
   let posIdx = 0;
-  const leversHTML = W.levers.map(lv => {
+  const CXO_MAP = {
+    1: [1, 0, 2], 2: [2, 0, 1], 3: [4, 2, 1], 4: [4, 1, 3], 5: [4, 1, 3],
+    6: [1, 4, 2], 7: [2, 3, 4], 8: [1, 2, 4], 9: [1, 2, 0], 10: [2, 4, 1]
+  };
+  const wkMap = CXO_MAP[s.wk] || [1, 2, 3];
+  const whisperForLever = idx => {
+    const wi = wkMap.indexOf(idx);
+    if (wi === -1 || !W.whispers[wi]) return "";
+    const w = W.whispers[wi];
+    const c = getCXO(w.who);
+    const dynTxt = enrichCXOQuote(w.who, w.txt);
+    const safeTxt = dynTxt.replace(/'/g, "\\'");
+    const safeWho = w.who.replace(/'/g, "\\'");
+    return `<div style="display:flex;gap:10px;align-items:flex-start;background:var(--subtle);border:1px solid var(--border-strong);border-left:4px solid ${c.col};border-radius:10px;padding:9px 11px;margin:6px 0 10px">
+      <img src="${c.img}" alt="${w.who}" style="width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid ${c.col};flex-shrink:0">
+      <div style="flex:1;min-width:0">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:2px">
+          <strong style="font-size:0.74rem;text-transform:uppercase;letter-spacing:0.05em;color:${c.col}">${w.who}</strong>
+          <button type="button" class="cxo-spk" style="padding:2px 7px;font-size:0.7rem" onclick="speakCXO('${safeWho}','${safeTxt}')">🔊 Listen</button>
+        </div>
+        <div style="font-size:0.84rem;font-style:italic;color:var(--text);line-height:1.42">${dynTxt}</div>
+      </div>
+    </div>`;
+  };
+  const leversHTML = W.levers.map((lv, lvIdx) => {
+    const cxoInline = whisperForLever(lvIdx);
     if (lv.type === "slider") {
       const defVal = Math.min(salesOpp, 7);
       inp[lv.id] = defVal;
@@ -3236,6 +3261,7 @@ function render() {
       const lastWkHist = s.history.length ? s.history[s.history.length - 1] : null;
       const prevMissedOpp = lastWkHist ? (lastWkHist.missedSalesOpp || 0) : 0;
       return `<div class="lever"><div class="lever-top"><label>${lv.label}</label></div>
+        ${cxoInline}
         <div style="background:linear-gradient(135deg,#fffbeb,#fef2f2);border:1px solid #fca5a5;border-left:4px solid #dc2626;border-radius:8px;padding:8px 12px;margin:6px 0 8px;font-size:0.84rem;color:#991b1b;font-weight:700">
           🔥 Peak Market Potential: <strong>${peakOpp} Orders (~₹${Math.round(peakOpp * 5)} Cr)</strong>${prevMissedOpp > 0 ? ` &nbsp;|&nbsp; ⚠️ Last week you left <strong>${prevMissedOpp} orders (~₹${Math.round(prevMissedOpp * 5)} Cr)</strong> on the table!` : ''}
         </div>
@@ -3251,7 +3277,7 @@ function render() {
       const seatNames = ["🏭 Operations Seat", "🛡️ People & Quality Seat", "🎙️ Sales & Market Seat", "🧭 CEO Seat"];
       const seatIdx = Math.max(0, W.levers.indexOf(lv) - 1) % 4;
       const seatBadge = s.playMode === "team" ? `<span class="seat-pill">${seatNames[seatIdx]}</span>` : "";
-      return `<div class="lever"><div class="lever-top"><label>${lv.label}${seatBadge}</label><span class="decided-tag">✓ Decided</span></div><span class="desc">${lv.desc}</span><div class="opt-stack">${ordered.map(o => {
+      return `<div class="lever"><div class="lever-top"><label>${lv.label}${seatBadge}</label><span class="decided-tag">✓ Decided</span></div><span class="desc">${lv.desc}</span>${cxoInline}<div class="opt-stack">${ordered.map(o => {
         const isDef = worstOpt && o.v === worstOpt.v;
         return `<button class="opt-btn${isDef ? ' active' : ''}" onclick="setOpt('${lv.id}','${o.v}',this)">${o.t}</button>`;
       }).join("")}</div></div>`;
@@ -3262,34 +3288,16 @@ function render() {
     <span class="kicker">${W.kicker}</span>
     <h2>${W.title}</h2>
     <div class="brief-box">
-      <span class="brief-lbl">Executive Briefing</span>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px">
+        <span class="brief-lbl" style="margin-bottom:0">Executive Briefing</span>
+        <button class="cxo-play-all" onclick="speakAllCXOs()">🔊 Play All CXO Inputs</button>
+      </div>
       <div class="brief-txt">${W.lead}</div>
       ${pendingRipples.length ? `<div class="brief-ripple">🔔 From Your Earlier Decisions: ${pendingRipples.join(" • ")}</div>` : ""}
       <div class="brief-meta">
         <span class="brief-pill">📈 Sales Opportunity: ${salesOpp} Orders (${swingLbl}${brandSalesLbl})</span>
         <span class="brief-pill">🏭 Base Capacity: ${baseCap} Orders/Wk</span>
         <span class="brief-pill">📦 Pending Backlog: ${s.backlog} Orders</span>
-      </div>
-    </div>
-    <div class="cxo-section">
-      <div class="cxo-bar">
-        <span class="cxo-title">🎙️ Leadership Team Inputs</span>
-        <button class="cxo-play-all" onclick="speakAllCXOs()">🔊 Play All CXO Inputs</button>
-      </div>
-      <div class="whisper-grid">
-        ${W.whispers.map((w, wi) => {
-          const c = getCXO(w.who);
-          const dynTxt = enrichCXOQuote(w.who, w.txt);
-          const safeTxt = dynTxt.replace(/'/g, "\\'");
-          const safeWho = w.who.replace(/'/g, "\\'");
-          return `<div class="cxo-card" style="border-top-color:${c.col}">
-            <div class="cxo-av" style="border-color:${c.col};background:${c.col}"><img src="${c.img}" alt="${w.who}"></div>
-            <div class="cxo-info">
-              <div class="cxo-head"><strong>${w.who}</strong><button class="cxo-spk" onclick="speakCXO('${safeWho}','${safeTxt}')">🔊 Listen</button></div>
-              <div class="cxo-txt">${dynTxt}</div>
-            </div>
-          </div>`;
-        }).join("")}
       </div>
     </div>
     <div class="lever-grid">${leversHTML}</div>
