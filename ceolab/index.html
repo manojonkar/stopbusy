@@ -2558,6 +2558,64 @@ function buildFlowPipelineHTML() {
   </div>`;
 }
 
+function buildBalancedScorecardHTML() {
+  const d = s.hpoDeltas || {};
+  const dTag = (val, unit="%", invert=false) => {
+    if (typeof val !== "number") return "";
+    const good = invert ? val < 0 : val > 0;
+    const bad = invert ? val > 0 : val < 0;
+    const col = good ? "var(--emerald)" : bad ? "var(--crimson)" : "var(--text)";
+    const bg = good ? "var(--emerald-bg)" : bad ? "var(--crimson-bg)" : "var(--subtle)";
+    const arrow = val > 0 ? "▲ +" : val < 0 ? "▼ " : "";
+    return `<span style="display:inline-block;margin-top:3px;padding:1px 6px;border-radius:999px;font-size:0.7rem;font-weight:700;color:${col};background:${bg}">${arrow}${val}${unit}</span>`;
+  };
+  const pill = (lbl, val, deltaHtml="") => `<div style="background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:9px 11px"><div style="font-size:0.7rem;text-transform:uppercase;color:var(--muted);font-weight:700">${lbl}</div><div style="font-size:1.15rem;font-weight:800;color:var(--navy)">${val}</div>${deltaHtml}</div>`;
+  return `
+    <div style="background:var(--subtle);border:1.5px solid var(--border-strong);border-top:4px solid var(--gold);border-radius:14px;padding:18px 20px;margin:18px 0">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+        <div style="font-size:0.8rem;font-weight:800;text-transform:uppercase;letter-spacing:0.09em;color:var(--navy)">🏛️ Boardroom HPO Scorecard (4 Pillars — Week ${s.wk} Changes)</div>
+        <div style="background:var(--navy);color:#fde68a;padding:4px 12px;border-radius:999px;font-weight:800;font-size:0.84rem">Overall HPO Index: ${s.hpoScore}/100 ${typeof d.hpo === "number" ? `(${d.hpo > 0 ? "+" : ""}${d.hpo} this wk)` : ""}</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px">
+        <div style="border-left:3px solid var(--emerald);padding-left:10px">
+          <div style="font-size:0.72rem;font-weight:800;color:var(--emerald);text-transform:uppercase;margin-bottom:6px">1. Financial Health</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+            ${pill("Revenue", "₹" + s.totRev + " Cr", dTag(d.rev, " Cr"))}
+            ${pill("Net Profit", "₹" + s.profit + " Cr", dTag(d.prof, " Cr"))}
+            ${pill("Cash Flow", "₹" + s.cash + " Cr", dTag(d.prof, " Cr"))}
+            ${pill("Orders in Hand", s.ordersInHand + " /wk", `<span style="font-size:0.7rem;color:var(--muted)">Pipeline</span>`)}
+          </div>
+        </div>
+        <div style="border-left:3px solid var(--sapphire);padding-left:10px">
+          <div style="font-size:0.72rem;font-weight:800;color:var(--sapphire);text-transform:uppercase;margin-bottom:6px">2. Customer &amp; Market</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+            ${pill("CSAT Rating", s.csat + "%", dTag(d.csat))}
+            ${pill("Credibility", s.brand + "%", dTag(d.brand))}
+            ${pill("New Markets", s.newMkt + "%", dTag(d.newMkt))}
+            ${pill("Quality", s.qual + "%", dTag(d.qual))}
+          </div>
+        </div>
+        <div style="border-left:3px solid #7c3aed;padding-left:10px">
+          <div style="font-size:0.72rem;font-weight:800;color:#7c3aed;text-transform:uppercase;margin-bottom:6px">3. People &amp; Culture</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+            ${pill("Engagement", s.ee + "%", dTag(d.ee))}
+            ${pill("Follow-Up", s.tax + "%", dTag(d.tax, "%", true))}
+            ${pill("Reflection Space", s.ws + "%", dTag(d.ws))}
+          </div>
+        </div>
+        <div style="border-left:3px solid var(--gold);padding-left:10px">
+          <div style="font-size:0.72rem;font-weight:800;color:var(--gold);text-transform:uppercase;margin-bottom:6px">4. Future &amp; Ecosystem</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+            ${pill("NPD Index", s.npd + "%", dTag(d.npd))}
+            ${pill("VSAT Rating", s.vsat + "%", dTag(d.vsat))}
+            ${pill("ESG Rating", s.esg + "/100", dTag(d.esg, ""))}
+            ${pill("HPO Index", s.hpoScore + "/100", dTag(d.hpo, ""))}
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
 function buildChartsHTML(showAll = false) {
   const h = s.history; if (!h.length) return "";
   const W = 400, H = 132, pad = 24;
@@ -3029,6 +3087,7 @@ function render() {
       ${s.wrongs.length ? `<div style="background:var(--crimson-bg);border:1.5px solid var(--crimson-border);border-radius:12px;padding:16px 20px;margin-bottom:18px"><div style="font-size:0.76rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:var(--crimson);margin-bottom:8px">🔍 Top ${Math.min(3, s.wrongs.length)} Costliest Decisions</div>${[...s.wrongs].sort((a,b) => (b.costCr||0) - (a.costCr||0)).slice(0, 3).map((w, i) => `<div style="font-size:0.9rem;margin-bottom:5px"><strong>${i + 1}. Week ${w.wk} — ${w.title} <span style="color:var(--crimson)">(~₹${w.costCr || 3.5} Cr cost)</span>:</strong> ${w.impact}</div>`).join("")}</div>` : ""}
       ${buildFlowPipelineHTML()}
       ${buildChainBar()}
+      ${buildBalancedScorecardHTML()}
       ${buildChartsHTML(true)}
       <div class="debrief-cols" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
         <div class="debrief-col right-col">
