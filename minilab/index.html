@@ -530,7 +530,7 @@ async function pushRunToSupabase(note = "", rating = null) {
 }
 const RUNS_KEY = "kbe_v6_minilab_runs";
 const GLOSSARY = {
-  "NFR (No Follow-Up Required)": { txt: "The ultimate operational standard (Ch 8): a commitment made is a commitment honoured, so nobody has to chase it. It scales from Leader (NFRL) to Team (NFRT), Department (NFRD), Company (NFRC) and Ecosystem (NFRE), and puts the Chase Machine out of work.", ch: "Chapter 8", url: "https://www.KILLBUSYness.com/read/8" },
+  "NFR (No Follow-Up Required)": { txt: "The ultimate operational standard (Ch 8): a commitment made is a commitment honoured, so nobody has to chase it. It scales from Leader (NFRL) to Team (NFRT), Department (NFRD), Company (NFRC) and Ecosystem (Zero-Follow-Up Excellence), and puts the Chase Machine out of work.", ch: "Chapter 8", url: "https://www.KILLBUSYness.com/read/8" },
   "The Team Competency": { txt: "Seven links, one causal chain (Ch 4): Recruitment → Training → Promotion → Sales → Delivery → Brand → Future. A weak link damages everything downstream of it.", ch: "Chapter 4", url: "https://www.KILLBUSYness.com/read/4" },
   "CEO's Representative": { txt: "Closing the Team Competency (Ch 4.h): every manager and supervisor acts on the CEO's behalf and decides for the whole company, not for one department's convenience.", ch: "Chapter 4", url: "https://www.KILLBUSYness.com/read/4" },
   "Reflection Space": { txt: "Phase 3 of the First 90 Days (Ch 9): taking back 50% of the leadership calendar from habitual busyness and protecting it for deep strategic thinking.", ch: "Chapter 9", url: "https://www.KILLBUSYness.com/read/9" },
@@ -736,9 +736,9 @@ const WEEKS = [
             "t": "Decline coordinators and institute direct owner accountability for every commitment",
             "dTax": -7,
             "ok": true,
-            "ch": "Ch 1 & 8 (NFR)",
+            "ch": "Ch 1 & 8 (Zero-Follow-Up Culture)",
             "recT": "Eliminated Accountability Tax",
-            "recI": "This is the first step to No Follow-Up Required (NFR): owners keep their own promises, and capacity returns to delivery."
+            "recI": "This is the first step to No Follow-Up Required (Zero-Follow-Up Culture): owners keep their own promises, and capacity returns to delivery."
           },
           {
             "v": "one",
@@ -1838,7 +1838,7 @@ const WEEKS = [
             "t": "Keep leadership calendars agile to tackle strategic issues in real time",
             "dWs": -4,
             "ok": false,
-            "ch": "Ch 5 (Mount Neverest)",
+            "ch": "Ch 5 (Strategic Reflection)",
             "recI": "Thinking waits for a quiet week that never comes."
           },
           {
@@ -1846,7 +1846,7 @@ const WEEKS = [
             "t": "Block a two-hour slot whenever the calendar allows it",
             "dWs": 3,
             "ok": false,
-            "ch": "Ch 5 (Mount Neverest)",
+            "ch": "Ch 5 (Strategic Reflection)",
             "recI": "A little space helps, but it is easily cancelled."
           },
           {
@@ -1854,7 +1854,7 @@ const WEEKS = [
             "t": "Protect dedicated monthly reflection days for strategy and root-cause review",
             "dWs": 14,
             "ok": true,
-            "ch": "Ch 5 (Mount Neverest)",
+            "ch": "Ch 5 (Strategic Reflection)",
             "recI": "Protected days give leaders room to see patterns. Thinking time rises sharply."
           }
         ]
@@ -1920,7 +1920,7 @@ const WEEKS = [
             "dQual": 5,
             "dBrand": 4,
             "ok": true,
-            "ch": "Ch 7 & 8 (Eco-Centric)",
+            "ch": "Ch 7 & 8 (Ecosystem Leadership)",
             "recI": "Joint problem-solving restores supply and deepens trust. Quality and credibility rise."
           }
         ]
@@ -2004,7 +2004,7 @@ const WEEKS = [
             "t": "Personally audit execution standards in every weekly leadership review",
             "dTax": 5,
             "ok": false,
-            "ch": "Ch 6 & 8 (NFR)",
+            "ch": "Ch 6 & 8 (Zero-Follow-Up Culture)",
             "recI": "Standards hold only where you are looking. Follow-up rises."
           },
           {
@@ -2012,7 +2012,7 @@ const WEEKS = [
             "t": "Have your office spot-check supervisors every quarter",
             "dTax": 2,
             "ok": false,
-            "ch": "Ch 6 & 8 (NFR)",
+            "ch": "Ch 6 & 8 (Zero-Follow-Up Culture)",
             "recI": "Spot-checks teach people to prepare for inspection. Follow-up rises."
           },
           {
@@ -2020,7 +2020,7 @@ const WEEKS = [
             "t": "Make keeping commitments without reminders a non-negotiable standard for leaders and teams at every level",
             "dTax": -8,
             "ok": true,
-            "ch": "Ch 6 & 8 (NFR Scaling)",
+            "ch": "Ch 6 & 8 (Scaling Zero-Follow-Up)",
             "recI": "Leaders at each level own the standard. Follow-up falls sharply."
           }
         ]
@@ -2458,7 +2458,7 @@ const WEEKS = [
             "t": "Maintain disciplined pricing, demonstrate measurable client ROI, and reinforce defect-free delivery",
             "dBrand": 10,
             "ok": true,
-            "ch": "Ch 3 (Version 2.0)",
+            "ch": "Ch 3 (Strategic Renewal)",
             "recI": "Holding price while deepening impact shows what you are worth. Credibility rises sharply."
           }
         ]
@@ -2610,7 +2610,7 @@ const WEEKS = [
             "dBrand": -3,
             "chainIdx": 6,
             "ok": false,
-            "ch": "Ch 7 & 8 (NFRE)",
+            "ch": "Ch 7 & 8 (Zero-Follow-Up Excellence)",
             "recI": "Your promises still depend on partners who work differently. Credibility slips."
           },
           {
@@ -2619,7 +2619,7 @@ const WEEKS = [
             "dBrand": 1,
             "chainIdx": 6,
             "ok": false,
-            "ch": "Ch 7 & 8 (NFRE)",
+            "ch": "Ch 7 & 8 (Zero-Follow-Up Excellence)",
             "recI": "Penalties encourage compliance, not co-creation. The gain is small."
           },
           {
@@ -2628,7 +2628,7 @@ const WEEKS = [
             "dBrand": 8,
             "chainIdx": 6,
             "ok": true,
-            "ch": "Ch 7 & 8 (NFRE)",
+            "ch": "Ch 7 & 8 (Zero-Follow-Up Excellence)",
             "recI": "Partners help design the standard they must keep. Credibility rises sharply."
           }
         ]
@@ -2740,7 +2740,7 @@ const WEEKS = [
             "t": "Guard your operating system as a strict trade secret to protect your edge",
             "dBrand": -2,
             "ok": false,
-            "ch": "Ch 8 & 10 (Eco-Centric Legacy)",
+            "ch": "Ch 8 & 10 (Ecosystem Legacy)",
             "recI": "Guarding best practices too narrowly limits partner reliability and ecosystem growth."
           },
           {
@@ -2748,7 +2748,7 @@ const WEEKS = [
             "t": "License it only to non-competing firms for a high consulting fee",
             "dBrand": 0,
             "ok": false,
-            "ch": "Ch 8 & 10 (Eco-Centric Legacy)",
+            "ch": "Ch 8 & 10 (Ecosystem Legacy)",
             "recI": "Transactional sharing misses the deeper goodwill and ecosystem alignment."
           },
           {
@@ -2757,7 +2757,7 @@ const WEEKS = [
             "dBrand": 5,
             "dQual": 4,
             "ok": true,
-            "ch": "Ch 8 & 10 (Eco-Centric Legacy)",
+            "ch": "Ch 8 & 10 (Ecosystem Legacy)",
             "recI": "Mentoring partners and peers builds unmatched brand stature and a resilient ecosystem."
           }
         ]
@@ -2817,8 +2817,8 @@ function updateHUD() {
   document.getElementById("k-brand-sub").textContent = bLbl;
   const tSub = document.getElementById("k-tax-sub");
   if (tSub) tSub.textContent = s.tax === 0 ? "Zero-Follow-Up Culture" : s.tax <= 10 ? "High Ownership" : s.tax <= 25 ? "Moderate Chasing" : s.tax <= 45 ? "Chase Machine Active" : "Firefighting Crisis";
-  const qSub = s.qual >= 90 ? "World-Class Execution" : s.qual >= 75 ? "Strong Capability" : s.qual >= 55 ? "Developing — Some Rework" : "Foundational — High Rework";
-  if (qSub) qSub.textContent = s.qual >= 90 ? "World-Class Execution" : s.qual >= 80 ? "Strong & Consistent" : s.qual >= 70 ? "Workable, Some Rework" : s.qual >= 55 ? "Fragile — High Rework" : "Broken Chain";
+  const qSub = document.getElementById("k-qual-sub");
+  if (qSub) qSub.textContent = s.qual >= 90 ? "World-Class — Zero Rework" : s.qual >= 75 ? "Strong — Low Rework" : s.qual >= 60 ? "Developing — Moderate Rework" : "Foundational — High Rework";
   const wSub = document.getElementById("k-ws-sub");
   if (wSub) wSub.textContent = s.ws >= 60 ? "Strategic Architect" : s.ws >= 50 ? "Clarity Dividend Active" : s.ws >= 30 ? "Building Space" : s.ws >= 20 ? "Calendar Crowded" : "11 PM Boardroom Trap";
   document.getElementById("k-ws").textContent = `${s.ws}%`;
@@ -2860,7 +2860,7 @@ function buildVisualBanner() {
   const tCls = s.tax <= 12 ? "ok" : s.tax >= 35 ? "bad" : "warn";
   const bCls = s.brand >= 85 ? "ok" : s.brand < 58 ? "bad" : "warn";
   const wCls = s.ws >= 45 ? "ok" : s.ws < 20 ? "bad" : "warn";
-  const mood = s.tax <= 12 && s.brand >= 80 ? "High-Flow Version 2.0" : s.tax >= 35 ? "Chase Machine Bottleneck" : "Operational Stretch";
+  const mood = s.tax <= 12 && s.brand >= 80 ? "High-Flow Excellence" : s.tax >= 35 ? "Chase Machine Bottleneck" : "Operational Stretch";
   return `
     <div class="visual-banner">
       <div class="vb-head"><span>Live Organizational Pulse — End of Week ${s.wk}</span><span style="color:${s.tax >= 35 ? 'var(--crimson)' : 'var(--emerald)'}">${mood}</span></div>
@@ -3447,7 +3447,7 @@ function render() {
               <button type="button" class="btn-sec" style="padding:7px 12px;font-size:0.8rem" onclick="createTeamLink()">📋 Copy Team Invite Link</button>
               <a href="room.html" class="btn-sec" style="padding:7px 12px;font-size:0.8rem;text-decoration:none;background:linear-gradient(135deg,#0b2545,#1d4ed8);color:#fff;border-color:#1e40af">🚀 Launch Live 4-Seat Boardroom &rarr;</a>
             </div>
-            <div style="color:var(--muted);font-size:0.78rem;margin-top:5px">In Team Mode, each week's 4 decisions are tagged by Executive Seat (CEO, Operations, People/Quality, Sales) for live boardroom debate — or share the invite link so each leader plays on their own device!</div>
+            <div style="color:var(--muted);font-size:0.78rem;margin-top:5px">In Team Mode, each week's 5 decisions are tagged by Executive Seat (CEO, Operations, People/Quality, Sales) for live boardroom debate — or share the invite link so each leader plays on their own device!</div>
           </div>
           <button class="btn-main" onclick="startWeek(1)">Enter Week 1 &rarr;</button>
         </div>
@@ -3816,7 +3816,7 @@ function render() {
       </div>
     </div>
     <div class="lever-grid">${leversHTML}</div>
-    <button class="btn-main" id="run-wk-btn" onclick="submitWeek(${salesOpp})">Run Week ${s.wk} → (0/4 reviewed — Defaults Selected)</button>`;
+    <button class="btn-main" id="run-wk-btn" onclick="submitWeek(${salesOpp})">Run Week ${s.wk} → (0/5 reviewed — Defaults Selected)</button>`;
   startPhaseTimer("week");
 }
 
@@ -3830,10 +3830,17 @@ function submitWeek(salesOpp = 10, isAutoTimeout = false) {
 
   // Apply delayed consequences arriving this week (Levels 2, 3, & 4 Cascades)
   const waveBuckets = {};
+  let overflowPts = 0;
   s.delayed.filter(d => d.wk === s.wk).forEach(d => {
     if (d.deltaQual) s.qual = Math.max(30, Math.min(100, s.qual + d.deltaQual));
-    if (d.deltaBrand) s.brand = Math.max(15, Math.min(100, s.brand + d.deltaBrand));
-    if (d.deltaTax) s.tax = Math.max(0, Math.min(75, s.tax + d.deltaTax));
+    if (d.deltaBrand) {
+      if (d.deltaBrand > 0 && s.brand + d.deltaBrand > 100) overflowPts += (s.brand + d.deltaBrand - 100);
+      s.brand = Math.max(15, Math.min(100, s.brand + d.deltaBrand));
+    }
+    if (d.deltaTax) {
+      if (d.deltaTax < 0 && s.tax + d.deltaTax < 0) overflowPts += Math.abs(s.tax + d.deltaTax);
+      s.tax = Math.max(0, Math.min(75, s.tax + d.deltaTax));
+    }
     if (d.deltaWs) s.ws = Math.max(5, Math.min(85, s.ws + d.deltaWs));
     if (d.wave) {
       const k = `${d.wave}_${d.fromWk}`;
@@ -3847,6 +3854,10 @@ function submitWeek(salesOpp = 10, isAutoTimeout = false) {
       logic.push({ isDelay: true, cls: ((d.deltaQual || 0) < 0 || (d.deltaBrand || 0) < 0 || (d.deltaTax || 0) > 0) ? "bad" : "good", title: d.title, text: d.text, ch: d.ch || "" });
     }
   });
+  const marginBonusCr = Math.min(8, overflowPts);
+  if (marginBonusCr > 0) {
+    logic.push({ isDelay: true, cls: "good", title: `Compounding Margin Bonus (+₹${marginBonusCr} Cr Efficiency)`, text: `Sustaining peak Brand Credibility (100%) and Zero Follow-Up (0%) converted ${overflowPts} overflow cascade points into ₹${marginBonusCr} Cr of direct profit efficiency.`, ch: "Ch 8 & 10 (Compounding Excellence)" });
+  }
   Object.values(waveBuckets).sort((a, b) => a.wave - b.wave).forEach(wb => {
     const waveNames = { 2: "Level 2 Operational Wave", 3: "Level 3 Client & Capability Wave", 4: "Level 4 Market & Culture Wave" };
     const parts = [];
@@ -3864,46 +3875,40 @@ function submitWeek(salesOpp = 10, isAutoTimeout = false) {
     });
   });
 
-  // Theoretical Max Possible Profit for this week
-  let optTax = prevTax, optBrand = prevBrand;
+  // Theoretical Max Possible Profit for this week (starting from post-cascade state)
+  let optTax = s.tax, optQual = s.qual, optBrand = s.brand, optWs = s.ws, optInv = 0;
   W.levers.filter(l => l.type === "opt").forEach(l => {
     const best = l.opts.find(o => o.ok) || l.opts[0];
     if (best.dTax) optTax = Math.max(0, Math.min(75, optTax + best.dTax));
+    if (best.dQual) optQual = Math.max(30, Math.min(100, optQual + best.dQual));
     if (best.dBrand) optBrand = Math.max(15, Math.min(100, optBrand + best.dBrand));
+    if (best.dWs) optWs = Math.max(5, Math.min(85, optWs + best.dWs));
+    if (best.invCost) optInv += best.invCost;
   });
   const baseCap = baseCapFor(s.wk);
   const SWINGS_WK = [0, 0.10, 0.20, -0.10, 0, 0.20, 0.10, -0.10, -0.20, 0.20];
   const maxSalesOpp = Math.max(3, Math.round(baseCap * (1 + (SWINGS_WK[s.wk - 1] || 0)) * 1.60));
   const optCap = Math.max(2, Math.floor(baseCap * (1 - optTax / 100)));
-  const optMult = (optBrand + 3) >= 85 ? 2.4 : (optBrand + 3) >= 68 ? 1.5 : 0.7;
-  // maxPossible computed below using full P&L
+  // maxPossible computed below using exact P&L formula
 
-  // Apply Player's 4 Toggle Levers (including short-term investment costs on positive moves)
+  // Apply Player's 5 Toggle Levers (including short-term investment costs on positive moves)
   let invExpense = 0, trapCost = 0;
   W.levers.filter(l => l.type === "opt").forEach(l => {
     const chosen = l.opts.find(o => o.v === inp[l.id]);
     if (!chosen) return;
     if (chosen.ok) goodChoices++;
-    else trapCost += 4.5;
+    else trapCost += 2.0;
     if (chosen.invCost) invExpense += chosen.invCost;
     if (chosen.dTax) s.tax = Math.max(0, Math.min(75, s.tax + chosen.dTax));
     if (chosen.dQual) s.qual = Math.max(30, Math.min(100, s.qual + chosen.dQual));
     if (chosen.dBrand) s.brand = Math.max(15, Math.min(100, s.brand + chosen.dBrand));
     if (chosen.dWs) s.ws = Math.max(5, Math.min(85, s.ws + chosen.dWs));
     if (typeof chosen.chainIdx === "number") s.chain[chosen.chainIdx] = chosen.ok ? 2 : 0;
-    // Schedule 4-Level Weekly Cascade (Level 2: W+1 Operational, Level 3: W+2 Client, Level 4: W+3 Market & Culture)
+    // Schedule Unified 4-Level Weekly Cascade (Level 2: W+1 Operational, Level 3: W+2 Client, Level 4: W+3 Market & Culture)
     if (s.wk + 1 <= 10) s.delayed.push({ wk: s.wk + 1, wave: 2, fromWk: s.wk, ok: !!chosen.ok, deltaQual: chosen.ok ? 1 : -1, deltaTax: chosen.ok ? -1 : 1 });
     if (s.wk + 2 <= 10) s.delayed.push({ wk: s.wk + 2, wave: 3, fromWk: s.wk, ok: !!chosen.ok, deltaBrand: chosen.ok ? 1 : -1, deltaQual: chosen.ok ? 1 : -1 });
     if (s.wk + 3 <= 10) s.delayed.push({ wk: s.wk + 3, wave: 4, fromWk: s.wk, ok: !!chosen.ok, deltaBrand: chosen.ok ? 1 : -1, deltaTax: chosen.ok ? 0 : 1, deltaWs: chosen.ok ? 1 : -1 });
-    if (chosen.lagWk) {
-      s.delayed.push({
-        wk: chosen.lagWk, deltaQual: chosen.lagQual || 0, deltaBrand: chosen.lagBrand || 0, deltaTax: chosen.lagTax || 0, ch: chosen.ch || "",
-        preview: chosen.ok ? `Your disciplined W${s.wk} decision is now strengthening operations.` : `Your W${s.wk} shortcut is now surfacing as operational friction.`,
-        title: chosen.ok ? `Delayed Compounding Benefit (from W${s.wk})` : `Delayed Downstream Impact (from W${s.wk})`,
-        text: chosen.recI || (chosen.ok ? "Earlier discipline is compounding positively now." : "Earlier compromise has cascaded downstream.")
-      });
-    }
-    const estCostCr = chosen.ok ? 0 : Math.round((3.5 + Math.max(0, chosen.dTax || 0) * 0.4 + Math.max(0, -(chosen.dQual || 0)) * 0.25 + Math.max(0, -(chosen.dBrand || 0)) * 0.3) * 10) / 10;
+    const estCostCr = chosen.ok ? 0 : Math.round((2.0 + Math.max(0, chosen.dTax || 0) * 0.4 + Math.max(0, -(chosen.dQual || 0)) * 0.25 + Math.max(0, -(chosen.dBrand || 0)) * 0.3) * 10) / 10;
     const entryTitle = chosen.recT || `${l.label.replace(/^\d+\.\s*/, '')}: ${chosen.t}`;
     const entryImp = chosen.recI || (chosen.ok ? "Strengthened your High-Performance operating system." : `Added hidden operational friction & rework drag (~₹${estCostCr} Cr impact).`);
     (chosen.ok ? s.rights : s.wrongs).push({ wk: s.wk, title: entryTitle, impact: entryImp, ch: chosen.ch, costCr: estCostCr });
@@ -3911,11 +3916,11 @@ function submitWeek(salesOpp = 10, isAutoTimeout = false) {
     s.choices.push({ wk: s.wk, lever: l.label.replace(/^\d+\.\s*/, ''), choice: chosen.t, ok: !!chosen.ok });
     const impParts = [];
     if (chosen.dTax) impParts.push(`Follow-Up ${chosen.dTax > 0 ? '+' : ''}${chosen.dTax}%`);
-    if (chosen.dQual) impParts.push(`Quality ${chosen.dQual > 0 ? '+' : ''}${chosen.dQual}%`);
+    if (chosen.dQual) impParts.push(`Team Competency ${chosen.dQual > 0 ? '+' : ''}${chosen.dQual}%`);
     if (chosen.dBrand) impParts.push(`Credibility ${chosen.dBrand > 0 ? '+' : ''}${chosen.dBrand}%`);
     if (chosen.dWs) impParts.push(`Reflection Space ${chosen.dWs > 0 ? '+' : ''}${chosen.dWs}%`);
     if (chosen.invCost) impParts.push(`Short-term investment ₹${chosen.invCost} Cr`);
-    const lagNote = chosen.lagWk ? ` ⏳ Future Impact (Week ${chosen.lagWk}): ${chosen.ok ? 'Compounds positively downstream.' : 'Creates delayed operational friction/rework downstream.'}` : "";
+    const lagNote = s.wk < 5 ? ` 🌊 4-Level Cascade: Ripples forward across Weeks ${s.wk + 1}${s.wk + 3 <= 10 ? '–' + (s.wk + 3) : (s.wk + 2 <= 10 ? '–' + (s.wk + 2) : '')}.` : "";
     logic.push({
       cls: chosen.ok ? "good" : "bad",
       title: `${l.label.replace(/^\d+\.\s*/, '')}: ${chosen.t}`,
@@ -3938,19 +3943,19 @@ function submitWeek(salesOpp = 10, isAutoTimeout = false) {
     logic.push({ cls: "bad", title: `Delivery Bottleneck (${missed} Orders Missed)`, text: `Committed Orders (${demand}) exceeded effective capacity (${netCap}). Backlog raised Follow-Up Load and reduced Brand Credibility.`, ch: "Ch 4.e (Delivery)" });
   } else {
     s.brand = Math.min(100, s.brand + 3);
-    logic.push({ cls: "good", title: "100% On-Time Delivery", text: `Effective capacity (${netCap}) cleanly fulfilled all ${demand} orders with zero backlog.`, ch: "Ch 4.e & 8 (NFR)" });
+    logic.push({ cls: "good", title: "100% On-Time Delivery", text: `Effective capacity (${netCap}) cleanly fulfilled all ${demand} orders with zero backlog.`, ch: "Ch 4.e & 8 (Zero-Follow-Up Culture)" });
   }
 
   // Price Rise: +2% for every +10% Credibility above 70% (and -2% per -10% below)
   const unitPrice = 5.0 * (1 + ((s.brand - 70) / 10) * 0.02);
   const wkRev = Math.round(delivered * unitPrice);
-  // Expenses: Fixed (8) + Variable (2/order) + Quality Rework + Chase Overhead + Backlog Penalty + Investments
+  // Expenses: Fixed (8) + Variable (2/order) + Quality Rework + Chase Overhead + Backlog Penalty + Investments - Margin Bonus
   const reworkCost = delivered * ((100 - s.qual) / 100) * 1.2;
   const chaseCost = (s.tax / 100) * 6.0;
   const wsCost = s.ws < 20 ? 2.0 : (s.ws >= 50 ? -1.5 : 0);
-  if (s.ws < 20) logic.push({ cls: "bad", title: "Low Reflection Space Bottleneck (+₹2 Cr Cost)", text: "Reflection Space below 20% forced reactive firefighting across leadership.", ch: "Ch 5 & 9 (Reflection Space (Project Reflection Space))" });
-  else if (s.ws >= 50) logic.push({ cls: "good", title: "Strategic Clarity Dividend (-₹1.5 Cr Overhead)", text: "50%+ Reflection Space eliminated reactive waste and sharpened execution.", ch: "Ch 5 (Mount Neverest)" });
-  const wkExp = Math.max(4, Math.round(8.0 + (delivered * 2.0) + reworkCost + chaseCost + (s.backlog * 1.5) + invExpense + wsCost + trapCost));
+  if (s.ws < 20) logic.push({ cls: "bad", title: "Low Reflection Space Bottleneck (+₹2 Cr Cost)", text: "Reflection Space below 20% forced reactive firefighting across leadership.", ch: "Ch 5 & 9 (Reflection Space)" });
+  else if (s.ws >= 50) logic.push({ cls: "good", title: "Strategic Clarity Dividend (-₹1.5 Cr Overhead)", text: "50%+ Reflection Space eliminated reactive waste and sharpened execution.", ch: "Ch 5 (Strategic Reflection)" });
+  const wkExp = Math.max(4, Math.round(8.0 + (delivered * 2.0) + reworkCost + chaseCost + (s.backlog * 1.5) + invExpense + wsCost + trapCost - marginBonusCr));
   const wkProfit = wkRev - wkExp;
   s.totRev += wkRev;
   s.totExp += wkExp;
@@ -3998,11 +4003,14 @@ function submitWeek(salesOpp = 10, isAutoTimeout = false) {
   };
 
 
-  // Recalculate dynamic maxPossible using exact P&L formula
+  // Recalculate dynamic maxPossible using exact P&L formula (including rework, chase, ws, and investment costs)
   const optPrice = 5.0 * (1 + ((Math.min(100, optBrand + 3) - 70) / 10) * 0.02);
   const optDeliv = Math.min(salesOpp, optCap);
   const optRev = Math.round(optDeliv * optPrice);
-  const optExp = Math.round(8.0 + (optDeliv * 2.0) + (optCap < 10 ? 1 : 0));
+  const optRework = optDeliv * ((100 - optQual) / 100) * 1.2;
+  const optChase = (optTax / 100) * 6.0;
+  const optWsCost = optWs < 20 ? 2.0 : (optWs >= 50 ? -1.5 : 0);
+  const optExp = Math.max(4, Math.round(8.0 + (optDeliv * 2.0) + optRework + optChase + optInv + optWsCost - marginBonusCr));
   const maxPossible = Math.max(10, optRev - optExp);
   const pctMax = Math.min(100, Math.max(0, Math.round((wkProfit / maxPossible) * 100)));
 
