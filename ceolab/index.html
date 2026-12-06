@@ -3275,6 +3275,7 @@ async function saveFeedback() {
 
 // 4-Min Decision / 1-Min Report Timer + Worst-Option Default + 3-Pause System
 const DECISION_SECS = 300;
+function decisionSecsFor(wk) { return wk <= 2 ? 300 : wk <= 5 ? 270 : 240; }
 const REPORT_SECS = 90;
 const MAX_PAUSES = 3;
 let timerInt = null;
@@ -3333,7 +3334,7 @@ function startPhaseTimer(phase) {
   if (phase !== "week" && phase !== "review") return;
   if (typeof s.pausesLeft !== "number") s.pausesLeft = MAX_PAUSES;
   timerPhase = phase;
-  timerRem = phase === "week" ? DECISION_SECS : REPORT_SECS;
+  timerRem = phase === "week" ? decisionSecsFor(s.wk || 1) : REPORT_SECS;
   timerPaused = false;
   const wrap = document.getElementById("timer-wrap");
   if (wrap) wrap.classList.remove("hidden");
@@ -3408,7 +3409,7 @@ function render() {
             &bull; <strong>Capacity &amp; Growth:</strong> Follow-Up Load eats capacity (at 25% load, 10 base delivers 7). Base capacity grows: <strong>10 → 12 (W4) → 15 (W7) → 18 (W9)</strong>.<br>
             &bull; <strong>Overload &amp; Trust:</strong> Missed orders carry forward, raise Follow-Up Load, and hurt Credibility. Credibility moves both your price and incoming demand.<br>
             &bull; <strong>Delayed Time:</strong> Some choices cost money now and pay later. Others feel good now and hurt weeks afterwards.<br>&bull; <strong>High-Performance Score:</strong> Financial Health 30%, Customer &amp; Market 25%, People &amp; Culture 25%, Future &amp; Ecosystem 20%.<br>
-            &bull; <strong>Weekly Timer &amp; Pause:</strong> <strong>5 minutes</strong> to decide each week + <strong>90 seconds</strong> to review your Weekly Report (unanswered items use the pre-selected default). You may <strong>Pause up to 3 times</strong> during the simulation.
+            &bull; <strong>Weekly Timer &amp; Pause:</strong> <strong>5 min (W1–2) → 4.5 min (W3–5) → 4 min (W6–10)</strong> to decide each week + <strong>90 seconds</strong> to review your Weekly Report (unanswered items use the pre-selected default). You may <strong>Pause up to 3 times</strong> during the simulation.
           </div>
           <div class="setup-row">
             <div class="setup-field"><label>Your Name (Optional)</label><input type="text" placeholder="e.g., Manoj" value="${s.ceoName || ''}" oninput="s.ceoName=this.value.trim()"></div>
