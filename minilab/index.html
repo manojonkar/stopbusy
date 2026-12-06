@@ -3828,12 +3828,40 @@ function submitWeek(salesOpp = 10, isAutoTimeout = false) {
   const logic = [];
   let goodChoices = 0;
 
-  // Apply delayed consequences arriving this week (Quality, Credibility, & Follow-Up)
+  // Apply delayed consequences arriving this week (Levels 2, 3, & 4 Cascades)
+  const waveBuckets = {};
   s.delayed.filter(d => d.wk === s.wk).forEach(d => {
     if (d.deltaQual) s.qual = Math.max(30, Math.min(100, s.qual + d.deltaQual));
     if (d.deltaBrand) s.brand = Math.max(15, Math.min(100, s.brand + d.deltaBrand));
     if (d.deltaTax) s.tax = Math.max(0, Math.min(75, s.tax + d.deltaTax));
-    logic.push({ isDelay: true, cls: ((d.deltaQual || 0) < 0 || (d.deltaBrand || 0) < 0 || (d.deltaTax || 0) > 0) ? "bad" : "good", title: d.title, text: d.text, ch: d.ch || "" });
+    if (d.deltaWs) s.ws = Math.max(5, Math.min(85, s.ws + d.deltaWs));
+    if (d.wave) {
+      const k = `${d.wave}_${d.fromWk}`;
+      if (!waveBuckets[k]) waveBuckets[k] = { wave: d.wave, fromWk: d.fromWk, q: 0, b: 0, t: 0, w: 0, good: 0, bad: 0 };
+      waveBuckets[k].q += (d.deltaQual || 0);
+      waveBuckets[k].b += (d.deltaBrand || 0);
+      waveBuckets[k].t += (d.deltaTax || 0);
+      waveBuckets[k].w += (d.deltaWs || 0);
+      if (d.ok) waveBuckets[k].good++; else waveBuckets[k].bad++;
+    } else {
+      logic.push({ isDelay: true, cls: ((d.deltaQual || 0) < 0 || (d.deltaBrand || 0) < 0 || (d.deltaTax || 0) > 0) ? "bad" : "good", title: d.title, text: d.text, ch: d.ch || "" });
+    }
+  });
+  Object.values(waveBuckets).sort((a, b) => a.wave - b.wave).forEach(wb => {
+    const waveNames = { 2: "Level 2 Operational Wave", 3: "Level 3 Client & Capability Wave", 4: "Level 4 Market & Culture Wave" };
+    const parts = [];
+    if (wb.t) parts.push(`Follow-Up ${wb.t > 0 ? '+' : ''}${wb.t}%`);
+    if (wb.q) parts.push(`Competency ${wb.q > 0 ? '+' : ''}${wb.q}%`);
+    if (wb.b) parts.push(`Credibility ${wb.b > 0 ? '+' : ''}${wb.b}%`);
+    if (wb.w) parts.push(`Reflection ${wb.w > 0 ? '+' : ''}${wb.w}%`);
+    const isPos = wb.good >= wb.bad;
+    logic.push({
+      isDelay: true,
+      cls: isPos ? "good" : "bad",
+      title: `${waveNames[wb.wave] || ('Level ' + wb.wave + ' Wave')} (from Week ${wb.fromWk})`,
+      text: `${isPos ? 'Disciplined Week ' + wb.fromWk + ' calls compounded positively' : 'Week ' + wb.fromWk + ' shortcuts cascaded downstream'}${parts.length ? ' — ' + parts.join(', ') : ''}.`,
+      ch: ""
+    });
   });
 
   // Theoretical Max Possible Profit for this week
@@ -3863,6 +3891,10 @@ function submitWeek(salesOpp = 10, isAutoTimeout = false) {
     if (chosen.dBrand) s.brand = Math.max(15, Math.min(100, s.brand + chosen.dBrand));
     if (chosen.dWs) s.ws = Math.max(5, Math.min(85, s.ws + chosen.dWs));
     if (typeof chosen.chainIdx === "number") s.chain[chosen.chainIdx] = chosen.ok ? 2 : 0;
+    // Schedule 4-Level Weekly Cascade (Level 2: W+1 Operational, Level 3: W+2 Client, Level 4: W+3 Market & Culture)
+    if (s.wk + 1 <= 10) s.delayed.push({ wk: s.wk + 1, wave: 2, fromWk: s.wk, ok: !!chosen.ok, deltaQual: chosen.ok ? 1 : -1, deltaTax: chosen.ok ? -1 : 1 });
+    if (s.wk + 2 <= 10) s.delayed.push({ wk: s.wk + 2, wave: 3, fromWk: s.wk, ok: !!chosen.ok, deltaBrand: chosen.ok ? 1 : -1, deltaQual: chosen.ok ? 1 : -1 });
+    if (s.wk + 3 <= 10) s.delayed.push({ wk: s.wk + 3, wave: 4, fromWk: s.wk, ok: !!chosen.ok, deltaBrand: chosen.ok ? 1 : -1, deltaTax: chosen.ok ? 0 : 1, deltaWs: chosen.ok ? 1 : -1 });
     if (chosen.lagWk) {
       s.delayed.push({
         wk: chosen.lagWk, deltaQual: chosen.lagQual || 0, deltaBrand: chosen.lagBrand || 0, deltaTax: chosen.lagTax || 0, ch: chosen.ch || "",
