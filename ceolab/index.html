@@ -1966,7 +1966,7 @@ const WEEKS = [
     "wk": 7,
     "focus": "Leadership Creates",
     "kicker": "Act III: Scale & Disrupt • Week 7 of 10 • AI Disruption & Leaders at Every Level",
-    "title": "Scaling NFR & Disrupting Your Own Model",
+    "title": "Scaling Reliability & Adapting to Market Shifts",
     "lead": "<p>Week 7. Your company is scaling, and the external market is shifting fast.</p><p>A new AI-driven workflow is cutting industry turnaround time by 40%. Meanwhile, you must extend zero-follow-up standards two levels down, build next-tier leaders, and align VPs on excellence standards across every function.</p><p>Yesterday's habits will not carry tomorrow's scale.</p>",
     "whispers": [
       {
@@ -2371,7 +2371,7 @@ const WEEKS = [
   {
     "wk": 9,
     "focus": "Market Shock",
-    "kicker": "Act IV: Mount Neverest • Week 9 of 10 • Standards Under Fire & Key Client Risk",
+    "kicker": "Act IV: Sustaining Excellence • Week 9 of 10 • Standards Under Fire & Key Client Risk",
     "title": "The Rival Launches — Board Pressure Peaks",
     "lead": "<p>Week 9. The market shock is at full intensity.</p><p>A rival has undercut prices by 15%, an anchor client representing 35% of your revenue is demanding a 15% retroactive discount, urgent escalations are pouring in, and the Board wants tighter tracking until the storm passes.</p><p>In a storm, every shortcut looks tempting—and every standard is tested.</p>",
     "whispers": [
@@ -2570,7 +2570,7 @@ const WEEKS = [
   {
     "wk": 10,
     "focus": "Sustaining Greatness",
-    "kicker": "Act IV: Mount Neverest • Week 10 of 10 • Ecosystem NFR & Lasting Continuity",
+    "kicker": "Act IV: Sustaining Excellence • Week 10 of 10 • Partner Reliability & Lasting Continuity",
     "title": "Ecosystem Co-Creation & Never Arriving",
     "lead": "<p>Final week. Orders are strong again. Suppliers still work to uneven schedules, and new initiatives are filling the backlog.</p><p>Your Board asks one question: does this performance depend on you, or on a leadership bench that can sustain it without you?</p>",
     "whispers": [
@@ -2606,7 +2606,7 @@ const WEEKS = [
         "opts": [
           {
             "v": "int",
-            "t": "Perfect NFR inside the company first, then bring in suppliers",
+            "t": "Perfect internal reliability first, then extend standards to suppliers",
             "dBrand": -3,
             "chainIdx": 6,
             "ok": false,
@@ -2732,7 +2732,7 @@ const WEEKS = [
       {
         "id": "ecoLegacy",
         "type": "opt",
-        "label": "6. Eco-Centric Industry Leadership",
+        "label": "6. Elevating Your Industry Ecosystem",
         "desc": "Smaller suppliers and industry peers ask to learn your No-Follow-Up operating system.",
         "opts": [
           {
@@ -2741,7 +2741,7 @@ const WEEKS = [
             "dBrand": -2,
             "ok": false,
             "ch": "Ch 8 & 10 (Eco-Centric Legacy)",
-            "recI": "Ego-centric hoarding limits ecosystem reliability and slows partner growth."
+            "recI": "Guarding best practices too narrowly limits partner reliability and ecosystem growth."
           },
           {
             "v": "charge",
@@ -2758,7 +2758,7 @@ const WEEKS = [
             "dQual": 4,
             "ok": true,
             "ch": "Ch 8 & 10 (Eco-Centric Legacy)",
-            "recI": "Eco-centric leadership builds unmatched brand stature and a resilient partner ecosystem."
+            "recI": "Mentoring partners and peers builds unmatched brand stature and a resilient ecosystem."
           }
         ]
       }
@@ -2816,7 +2816,7 @@ function updateHUD() {
   const bLbl = s.brand >= 90 ? "Trusted Market Leader" : s.brand >= 80 ? "Reliable Partner" : s.brand >= 70 ? "Acceptable Vendor" : s.brand >= 60 ? "“Have to manage them”" : s.brand >= 50 ? "Unreliable Supplier" : "Not Worth Doing Business With";
   document.getElementById("k-brand-sub").textContent = bLbl;
   const tSub = document.getElementById("k-tax-sub");
-  if (tSub) tSub.textContent = s.tax === 0 ? "True NFR Culture" : s.tax <= 10 ? "High Ownership" : s.tax <= 25 ? "Moderate Chasing" : s.tax <= 45 ? "Chase Machine Active" : "Firefighting Crisis";
+  if (tSub) tSub.textContent = s.tax === 0 ? "Zero-Follow-Up Culture" : s.tax <= 10 ? "High Ownership" : s.tax <= 25 ? "Moderate Chasing" : s.tax <= 45 ? "Chase Machine Active" : "Firefighting Crisis";
   const qSub = s.qual >= 90 ? "World-Class Execution" : s.qual >= 75 ? "Strong Capability" : s.qual >= 55 ? "Developing — Some Rework" : "Foundational — High Rework";
   if (qSub) qSub.textContent = s.qual >= 90 ? "World-Class Execution" : s.qual >= 80 ? "Strong & Consistent" : s.qual >= 70 ? "Workable, Some Rework" : s.qual >= 55 ? "Fragile — High Rework" : "Broken Chain";
   const wSub = document.getElementById("k-ws-sub");
@@ -3540,7 +3540,7 @@ function render() {
             <div class="rights-grid">${s.rights.slice(0, 2).map(x => `<div class="d-entry"><strong>W${x.wk}: ${x.title}</strong><span>${x.impact}</span>${x.ch ? `<br><span class="ch-tag">${x.ch}</span>` : ''}</div>`).join("")}</div>
             ${s.rights.length > 2 ? `<div id="more-rights" class="hidden" style="margin-top:8px"><div class="rights-grid">${s.rights.slice(2).map(x => `<div class="d-entry"><strong>W${x.wk}: ${x.title}</strong><span>${x.impact}</span>${x.ch ? `<br><span class="ch-tag">${x.ch}</span>` : ''}</div>`).join("")}</div></div>
             <button class="btn-sec" style="margin-top:10px;padding:7px 14px;font-size:0.82rem" onclick="const el=document.getElementById('more-rights');const open=!el.classList.toggle('hidden');this.textContent=open?'Show Less ▴':'Know More — View All ${s.rights.length} Decisions ▾'">Know More — View All ${s.rights.length} Decisions ▾</button>` : ''}
-          ` : '<p style="color:var(--muted)">Try replaying with stricter Version 2.0 standards.</p>'}
+          ` : '<p style="color:var(--muted)">Try replaying with stricter High-Performance standards.</p>'}
         </div>
         <div class="debrief-col fix-col">
           <h3>▼ What Could Be Done Differently &amp; Chapter Guide</h3>
@@ -3873,7 +3873,7 @@ function submitWeek(salesOpp = 10, isAutoTimeout = false) {
     }
     const estCostCr = chosen.ok ? 0 : Math.round((3.5 + Math.max(0, chosen.dTax || 0) * 0.4 + Math.max(0, -(chosen.dQual || 0)) * 0.25 + Math.max(0, -(chosen.dBrand || 0)) * 0.3) * 10) / 10;
     const entryTitle = chosen.recT || `${l.label.replace(/^\d+\.\s*/, '')}: ${chosen.t}`;
-    const entryImp = chosen.recI || (chosen.ok ? "Strengthened your Version 2.0 operating system." : `Added hidden operational friction & rework drag (~₹${estCostCr} Cr impact).`);
+    const entryImp = chosen.recI || (chosen.ok ? "Strengthened your High-Performance operating system." : `Added hidden operational friction & rework drag (~₹${estCostCr} Cr impact).`);
     (chosen.ok ? s.rights : s.wrongs).push({ wk: s.wk, title: entryTitle, impact: entryImp, ch: chosen.ch, costCr: estCostCr });
     if (!s.choices) s.choices = [];
     s.choices.push({ wk: s.wk, lever: l.label.replace(/^\d+\.\s*/, ''), choice: chosen.t, ok: !!chosen.ok });
@@ -3887,7 +3887,7 @@ function submitWeek(salesOpp = 10, isAutoTimeout = false) {
     logic.push({
       cls: chosen.ok ? "good" : "bad",
       title: `${l.label.replace(/^\d+\.\s*/, '')}: ${chosen.t}`,
-      text: (chosen.recI || (chosen.ok ? "Strengthened your Version 2.0 operating system and built durable organizational capability." : "Added operational friction, reactive follow-up, or eroded long-term capability.")) + (impParts.length ? ` [Dashboard Impact: ${impParts.join(" • ")}]` : "") + lagNote,
+      text: (chosen.recI || (chosen.ok ? "Strengthened your High-Performance operating system and built durable organizational capability." : "Added operational friction, reactive follow-up, or eroded long-term capability.")) + (impParts.length ? ` [Dashboard Impact: ${impParts.join(" • ")}]` : "") + lagNote,
       ch: chosen.ch || ""
     });
   });
