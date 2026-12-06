@@ -3202,21 +3202,35 @@ function showGloss(k) {
   box.classList.remove("hidden");
 }
 
-async function saveFeedback() {
-  const f1 = (document.getElementById("fb-exp")?.value || "").trim();
-  const f2 = (document.getElementById("fb-learn")?.value || "").trim();
-  const f3 = (document.getElementById("fb-benefit")?.value || "").trim();
-  const f4 = (document.getElementById("fb-encourage")?.value || "").trim();
+function gatherAllParticipantInputs() {
+  const g = id => (document.getElementById(id)?.value || "").trim();
   const parts = [];
+  const f1 = g("fb-exp"), f2 = g("fb-learn"), f3 = g("fb-benefit"), f4 = g("fb-encourage");
   if (f1) parts.push(`Overall Experience: ${f1}`);
   if (f2) parts.push(`Key Learnings: ${f2}`);
   if (f3) parts.push(`Real-Life Benefit: ${f3}`);
   if (f4) parts.push(`Encourage Others: ${f4}`);
-  const note = parts.join(" | ");
+  const p1 = g("pact-1"), p2 = g("pact-2"), p3 = g("pact-3"), p4 = g("pact-4");
+  if (p1 || p2 || p3 || p4) parts.push(`ACTION PACT [1:${p1||'-'} | 2:${p2||'-'} | 3:${p3||'-'} | 4:${p4||'-'}]`);
+  const d1 = g("debrief-1"), d2 = g("debrief-2"), d3 = g("debrief-3"), d4 = g("debrief-4");
+  if (d1 || d2 || d3 || d4) parts.push(`TEAM DEBRIEF [1:${d1||'-'} | 2:${d2||'-'} | 3:${d3||'-'} | 4:${d4||'-'}]`);
+  return parts.join(" || ");
+}
+
+async function savePactAndDebrief() {
+  const note = gatherAllParticipantInputs();
+  if (!note) { alert("Please fill in at least one commitment or debrief reflection first."); return; }
+  const rate = +(document.getElementById("fb-rate")?.value || 5);
+  const ok = await pushRunToSupabase(note, rate);
+  alert(ok ? "✓ Your Leadership Action Pact & Debrief reflections have been saved!" : "⚠️ Could not save right now — please check your internet connection.");
+}
+
+async function saveFeedback() {
+  const note = gatherAllParticipantInputs();
   const rate = document.getElementById("fb-rate").value;
-  if (!note) { alert("Please share your thoughts in at least one feedback box before submitting."); return; }
+  if (!note) { alert("Please share your thoughts in at least one box before submitting."); return; }
   const ok = await pushRunToSupabase(note, +rate);
-  document.getElementById("fb-status").textContent = ok ? `✓ Thank you! Your feedback (${rate}/5) has been recorded.` : "⚠️ Could not save feedback — please check your internet connection.";
+  document.getElementById("fb-status").textContent = ok ? `✓ Thank you! All your inputs & feedback (${rate}/5) have been recorded.` : "⚠️ Could not save feedback — please check your internet connection.";
 }
 
 // 4-Min Decision / 1-Min Report Timer + Worst-Option Default + 3-Pause System
@@ -3490,7 +3504,10 @@ function render() {
             <h3 style="font-family:var(--serif);font-size:1.35rem;color:#fff;margin:0">Your Leadership Action Pact</h3>
             <p style="font-size:0.88rem;color:#dbeafe;margin:4px 0 0">Insight without action is just another form of BUSYness. Lock in 4 concrete shifts starting tomorrow.</p>
           </div>
-          <button type="button" class="btn-sec" style="background:#fde68a;color:#0b2545;border-color:#f59e0b;padding:8px 14px;font-size:0.82rem" onclick="copyPact()">📋 Copy My Pact</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn-sec" style="background:#fde68a;color:#0b2545;border-color:#f59e0b;padding:8px 14px;font-size:0.82rem" onclick="copyPact()">📋 Copy My Pact</button>
+            <button type="button" class="btn-sec" style="background:#10b981;color:#fff;border-color:#059669;padding:8px 14px;font-size:0.82rem" onclick="savePactAndDebrief()">💾 Save Pact &amp; Debrief</button>
+          </div>
         </div>
         <div style="padding:18px 22px">
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;margin-bottom:16px">
