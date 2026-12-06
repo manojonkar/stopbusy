@@ -296,6 +296,7 @@ body:not([data-theme="dark"]) .brief-box { background: linear-gradient(135deg, #
 .lever:nth-child(3) { border-top-color: #6366f1; }
 .lever:nth-child(4) { border-top-color: #d97706; }
 .lever:nth-child(5) { border-top-color: #059669; }
+.lever:nth-child(6) { border-top-color: #0891b2; }
 .timer-pill { display: inline-flex; align-items: center; gap: 5px; background: rgba(255,255,255,0.14); border: 1.5px solid rgba(253,230,138,0.55); color: #fde68a; font-weight: 800; font-size: 0.84rem; padding: 5px 11px; border-radius: 999px; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
 .timer-pill.timer-warn { background: #d97706; border-color: #fef3c7; color: #fff; }
 .timer-pill.timer-danger { background: #dc2626; border-color: #fecaca; color: #fff; animation: timerPulse 0.9s infinite; }
@@ -869,6 +870,41 @@ const WEEKS = [
             "recI": "People copy the leader who keeps their word first. Credibility rises."
           }
         ]
+      },
+      {
+        "id": "ceoAudit",
+        "type": "opt",
+        "label": "6. Personal CEO Busyness Audit",
+        "desc": "Your calendar shows 70% urgent operational approvals and barely 10% strategic work.",
+        "opts": [
+          {
+            "v": "stay",
+            "t": "Stay hands-on in daily approvals so nothing slips during peak demand",
+            "dTax": 4,
+            "dWs": -5,
+            "ok": false,
+            "ch": "Ch 1 (The BUSYness Mirror)",
+            "recI": "When the CEO approves every detail, the organization stops owning decisions and follow-up climbs."
+          },
+          {
+            "v": "ea",
+            "t": "Hire an executive assistant to filter emails and track approvals faster",
+            "dTax": 2,
+            "dWs": -2,
+            "ok": false,
+            "ch": "Ch 1 (The BUSYness Mirror)",
+            "recI": "Filtering busywork faster still leaves the underlying approval bottleneck intact."
+          },
+          {
+            "v": "delegate",
+            "t": "Delegate routine approvals with clear guardrails and reclaim strategic hours",
+            "dTax": -3,
+            "dWs": 6,
+            "ok": true,
+            "ch": "Ch 1 (The BUSYness Mirror)",
+            "recI": "Stepping out of routine approvals breaks the CEO bottleneck and expands reflection space."
+          }
+        ]
       }
     ],
     "monkGood": "When a leader keeps a promise before writing a memo, people learn from the conduct, not the command. Which promise of yours is your team watching today?",
@@ -1055,6 +1091,40 @@ const WEEKS = [
             "recI": "People stay for meaningful ownership and growth, not just counter-offers. Culture and stability strengthen."
           }
         ]
+      },
+      {
+        "id": "purpHire",
+        "type": "opt",
+        "label": "6. Hiring for Purpose Fit",
+        "desc": "A technically brilliant candidate aces the skills test but dismisses your company's purpose and team values.",
+        "opts": [
+          {
+            "v": "hire",
+            "t": "Hire them for their rare technical skills and coach culture fit later",
+            "dQual": -4,
+            "dTax": 3,
+            "ok": false,
+            "ch": "Ch 2 (Purpose)",
+            "recI": "Skills without shared values create friction and quiet silos across the team."
+          },
+          {
+            "v": "prob",
+            "t": "Bring them on a 90-day probation to see if they adapt to the culture",
+            "dTax": 2,
+            "ok": false,
+            "ch": "Ch 2 (Purpose)",
+            "recI": "Short-term probation rarely changes core attitudes and consumes manager bandwidth."
+          },
+          {
+            "v": "pass",
+            "t": "Decline the hire and wait for someone aligned with both skill and purpose",
+            "dQual": 4,
+            "dBrand": 3,
+            "ok": true,
+            "ch": "Ch 2 (Purpose)",
+            "recI": "Protecting purpose at the hiring gate strengthens team trust and long-term capability."
+          }
+        ]
       }
     ],
     "monkGood": "Not every order is business; some are BUSYness wearing the mask of revenue. When managers carry purpose into daily work, a brickyard becomes a temple. What did you last say no to?",
@@ -1236,6 +1306,41 @@ const WEEKS = [
             "recI": "Filtering out non-essential BUSYness protects delivery and strategy. Leadership gains reflection space."
           }
         ]
+      },
+      {
+        "id": "stopList",
+        "type": "opt",
+        "label": "6. The Formal Stop-Doing List",
+        "desc": "Every department is juggling 10 active priorities, and critical commitments are slipping.",
+        "opts": [
+          {
+            "v": "push",
+            "t": "Keep all 10 priorities active and ask teams to stretch for the quarter",
+            "dTax": 4,
+            "dWs": -4,
+            "ok": false,
+            "ch": "Ch 3 (Strategy)",
+            "recI": "When everything is a priority, nothing finishes cleanly and BUSYness multiplies."
+          },
+          {
+            "v": "rank",
+            "t": "Rank all 10 projects in priority order while keeping every team busy",
+            "dTax": 2,
+            "dWs": -2,
+            "ok": false,
+            "ch": "Ch 3 (Strategy)",
+            "recI": "Ranking without stopping still fragments leadership attention and capacity."
+          },
+          {
+            "v": "cut",
+            "t": "Mandate a formal Stop-Doing list—drop the bottom half to finish what matters",
+            "dTax": -3,
+            "dWs": 5,
+            "ok": true,
+            "ch": "Ch 3 (Strategy)",
+            "recI": "Strategy is what you choose not to do. Stopping low-value work unlocks immediate flow."
+          }
+        ]
       }
     ],
     "monkGood": "Strategy is not what you say yes to; it is what you have the courage to refuse. What do you still carry only because you once chose it?",
@@ -1415,6 +1520,40 @@ const WEEKS = [
             "recI": "A kept date rebuilds trust, even when it is not the date the client wanted."
           }
         ]
+      },
+      {
+        "id": "cultFirst",
+        "type": "opt",
+        "label": "6. Culture Before Org-Chart Restructuring",
+        "desc": "Department heads propose redrawing the org chart to stop cross-team finger-pointing.",
+        "opts": [
+          {
+            "v": "redraw",
+            "t": "Restructure reporting lines immediately so one VP owns both teams",
+            "dTax": 3,
+            "dQual": -3,
+            "ok": false,
+            "ch": "Ch 6 (Ownership)",
+            "recI": "Redrawing boxes without fixing ownership habits simply moves old silos into new ones."
+          },
+          {
+            "v": "matrix",
+            "t": "Add dotted-line matrix reporting so both VPs review shared projects",
+            "dTax": 4,
+            "ok": false,
+            "ch": "Ch 6 (Ownership)",
+            "recI": "Dotted lines blur single-point accountability and increase follow-up overhead."
+          },
+          {
+            "v": "habits",
+            "t": "Fix shared ownership habits and consequences first before touching the org chart",
+            "dTax": -3,
+            "dQual": 4,
+            "ok": true,
+            "ch": "Ch 6 (Ownership)",
+            "recI": "Culture drives structure—building genuine ownership resolves friction without disruption."
+          }
+        ]
       }
     ],
     "monkGood": "Structure without ownership is furniture rearranged in a leaking house. When managers walk as the CEO's representatives, silos dissolve from within. Who in your company answers for the whole?",
@@ -1585,6 +1724,41 @@ const WEEKS = [
             "recI": "Embedding compliance into daily standards removes audit panic and strengthens institutional trust."
           }
         ]
+      },
+      {
+        "id": "regen",
+        "type": "opt",
+        "label": "6. Extractive vs. Regenerative Leadership",
+        "desc": "Under margin pressure, Finance proposes treating frontline staff as variable headcount to cut 10% cost.",
+        "opts": [
+          {
+            "v": "cut10",
+            "t": "Trim 10% of frontline headcount now to protect quarterly EBITDA",
+            "dQual": -6,
+            "dBrand": -4,
+            "ok": false,
+            "ch": "Intro (Reinventing Management)",
+            "recI": "Treating people as disposable resources triggers fear, silence, and steep quality drops."
+          },
+          {
+            "v": "freeze",
+            "t": "Freeze all pay and training across the floor until margins rebound",
+            "dQual": -3,
+            "dTax": 2,
+            "ok": false,
+            "ch": "Intro (Reinventing Management)",
+            "recI": "Freezing capability investment quietly erodes engagement and operational standards."
+          },
+          {
+            "v": "source",
+            "t": "Engage frontline teams as a source of waste-reduction ideas to protect margins",
+            "dQual": 5,
+            "dBrand": 3,
+            "ok": true,
+            "ch": "Intro (Reinventing Management)",
+            "recI": "Regenerative leadership treats people as a source—unlocking ownership, pride, and lasting efficiency."
+          }
+        ]
       }
     ],
     "monkGood": "The empty space is what makes a cup useful. When you stop downloading old answers and listen with an open mind, the future speaks through your people. What did you hear this week that surprised you?",
@@ -1749,6 +1923,39 @@ const WEEKS = [
             "ok": true,
             "ch": "Ch 7 & 8 (Eco-Centric)",
             "recI": "Joint problem-solving restores supply and deepens trust. Quality and credibility rise."
+          }
+        ]
+      },
+      {
+        "id": "assump",
+        "type": "opt",
+        "label": "6. Challenging Sacred Market Assumptions",
+        "desc": "Your core pricing and distribution model hasn't been questioned in 7 years, even as buyer habits shift.",
+        "opts": [
+          {
+            "v": "keep",
+            "t": "Stick with the proven model—it built our brand and still pays the bills",
+            "dBrand": -4,
+            "ok": false,
+            "ch": "Ch 5 (Reflection)",
+            "recI": "Unexamined past success quietly becomes tomorrow's blind spot."
+          },
+          {
+            "v": "survey",
+            "t": "Commission an external market report to review at the annual offsite",
+            "dWs": -2,
+            "ok": false,
+            "ch": "Ch 5 (Reflection)",
+            "recI": "Outsourcing reflection delays real leadership learning while markets move on."
+          },
+          {
+            "v": "challenge",
+            "t": "Convene your core team to challenge every legacy assumption with live buyer feedback",
+            "dBrand": 4,
+            "dWs": 4,
+            "ok": true,
+            "ch": "Ch 5 (Reflection)",
+            "recI": "Structured reflection surfaces blind spots early and keeps strategy ahead of the market."
           }
         ]
       }
@@ -1923,6 +2130,39 @@ const WEEKS = [
             "recI": "One high standard across every function lifts credibility."
           }
         ]
+      },
+      {
+        "id": "cannibal",
+        "type": "opt",
+        "label": "6. Self-Cannibalizing Your Legacy Cash Cow",
+        "desc": "A faster, lower-margin digital offering could eat into your profitable legacy line before rivals do.",
+        "opts": [
+          {
+            "v": "protect",
+            "t": "Protect the legacy cash cow and delay the new offering until margins peak",
+            "dBrand": -5,
+            "ok": false,
+            "ch": "Ch 7 (Leadership Creates)",
+            "recI": "Defending yesterday's cash cow invites agile competitors to disrupt you first."
+          },
+          {
+            "v": "niche",
+            "t": "Offer the new model only to small accounts so core revenue stays untouched",
+            "dBrand": -2,
+            "ok": false,
+            "ch": "Ch 7 (Leadership Creates)",
+            "recI": "Half-measures signal hesitation and leave your top clients open to rival pitches."
+          },
+          {
+            "v": "disrupt",
+            "t": "Lead the transition proactively—disrupt your own legacy before competitors do",
+            "dBrand": 5,
+            "dQual": 4,
+            "ok": true,
+            "ch": "Ch 7 (Leadership Creates)",
+            "recI": "Leadership creates the future rather than defending the past. Market trust surges."
+          }
+        ]
       }
     ],
     "monkGood": "Managers administer yesterday; leaders invent tomorrow. To disrupt your own comfort before the market does is a rare courage. What would your boldest rival build to replace you?",
@@ -2091,6 +2331,39 @@ const WEEKS = [
             "recI": "Honesty turns rumour into joint action. Follow-up falls."
           }
         ]
+      },
+      {
+        "id": "rotate",
+        "type": "opt",
+        "label": "6. Cross-Functional Leadership Rotation",
+        "desc": "Your strongest functional managers excel in their own domain but rarely understand downstream impact.",
+        "opts": [
+          {
+            "v": "deep",
+            "t": "Keep specialists in their own functions to maximize short-term efficiency",
+            "dTax": 3,
+            "ok": false,
+            "ch": "Ch 4 (The Competency Chain)",
+            "recI": "Narrow specialization deepens silos and slows cross-functional problem solving."
+          },
+          {
+            "v": "shadow",
+            "t": "Schedule quarterly inter-departmental presentations so teams share updates",
+            "dTax": 1,
+            "ok": false,
+            "ch": "Ch 4 (The Competency Chain)",
+            "recI": "Slide presentations rarely build real empathy for downstream operational realities."
+          },
+          {
+            "v": "cross",
+            "t": "Rotate high-potential managers across functions to build enterprise-wide leaders",
+            "dTax": -3,
+            "dQual": 5,
+            "ok": true,
+            "ch": "Ch 4 (The Competency Chain)",
+            "recI": "Cross-functional exposure turns functional managers into true CEO's Representatives."
+          }
+        ]
       }
     ],
     "monkGood": "Your culture is defined by the worst behaviour you tolerate, even in a star. Stillness and integrity before a storm keep you standing. What are you tolerating today?",
@@ -2253,6 +2526,41 @@ const WEEKS = [
             "ok": true,
             "ch": "Ch 10 (Decentralized)",
             "recI": "Those closest to clients act for the whole company. Follow-up falls and quality rises."
+          }
+        ]
+      },
+      {
+        "id": "phase90",
+        "type": "opt",
+        "label": "6. First 90 Days Phased Rollout",
+        "desc": "Energized by progress, the Board urges you to launch all 5 remaining transformation pillars in 30 days.",
+        "opts": [
+          {
+            "v": "all5",
+            "t": "Launch all 5 pillars at once while boardroom momentum is high",
+            "dTax": 5,
+            "dWs": -5,
+            "ok": false,
+            "ch": "Ch 9 (Build)",
+            "recI": "Launching everything simultaneously overwhelms teams and revives the Chase Machine."
+          },
+          {
+            "v": "consult",
+            "t": "Bring in external change consultants to run all 5 workstreams in parallel",
+            "dTax": 3,
+            "dWs": -2,
+            "ok": false,
+            "ch": "Ch 9 (Build)",
+            "recI": "Outsourced parallel workstreams create compliance theatre without internal ownership."
+          },
+          {
+            "v": "sequence",
+            "t": "Sequence the rollout in disciplined 90-day phases so each habit sticks",
+            "dTax": -3,
+            "dWs": 5,
+            "ok": true,
+            "ch": "Ch 9 (Build)",
+            "recI": "Disciplined phased execution embeds each new standard permanently without burnout."
           }
         ]
       }
@@ -2419,6 +2727,39 @@ const WEEKS = [
             "ok": true,
             "ch": "Ch 10 (Sustaining)",
             "recI": "Leadership spreads across the organization, and your time opens up."
+          }
+        ]
+      },
+      {
+        "id": "ecoLegacy",
+        "type": "opt",
+        "label": "6. Eco-Centric Industry Leadership",
+        "desc": "Smaller suppliers and industry peers ask to learn your No-Follow-Up operating system.",
+        "opts": [
+          {
+            "v": "guard",
+            "t": "Guard your operating system as a strict trade secret to protect your edge",
+            "dBrand": -2,
+            "ok": false,
+            "ch": "Ch 8 & 10 (Eco-Centric Legacy)",
+            "recI": "Ego-centric hoarding limits ecosystem reliability and slows partner growth."
+          },
+          {
+            "v": "charge",
+            "t": "License it only to non-competing firms for a high consulting fee",
+            "dBrand": 0,
+            "ok": false,
+            "ch": "Ch 8 & 10 (Eco-Centric Legacy)",
+            "recI": "Transactional sharing misses the deeper goodwill and ecosystem alignment."
+          },
+          {
+            "v": "share",
+            "t": "Openly mentor suppliers and peers—elevating the entire ecosystem lifts everyone",
+            "dBrand": 5,
+            "dQual": 4,
+            "ok": true,
+            "ch": "Ch 8 & 10 (Eco-Centric Legacy)",
+            "recI": "Eco-centric leadership builds unmatched brand stature and a resilient partner ecosystem."
           }
         ]
       }
@@ -2933,7 +3274,7 @@ async function saveFeedback() {
 }
 
 // 4-Min Decision / 1-Min Report Timer + Worst-Option Default + 3-Pause System
-const DECISION_SECS = 240;
+const DECISION_SECS = 300;
 const REPORT_SECS = 90;
 const MAX_PAUSES = 3;
 let timerInt = null;
@@ -3063,11 +3404,11 @@ function render() {
           <p class="lead">You are the CEO of a growing company. Demand is strong. So is the BUSYness. You have ten weeks to decide which one wins.</p>
           <div class="callout" style="font-size:0.9rem;line-height:1.55">
             <strong>How the Game Works (⏱ 12–15 Minutes • 10 Weeks):</strong><br>
-            &bull; <strong>Weekly Loop:</strong> Choose how many orders to accept and make 4 leadership decisions.<br>
+            &bull; <strong>Weekly Loop:</strong> Choose how many orders to accept and make 5 leadership decisions.<br>
             &bull; <strong>Capacity &amp; Growth:</strong> Follow-Up Load eats capacity (at 25% load, 10 base delivers 7). Base capacity grows: <strong>10 → 12 (W4) → 15 (W7) → 18 (W9)</strong>.<br>
             &bull; <strong>Overload &amp; Trust:</strong> Missed orders carry forward, raise Follow-Up Load, and hurt Credibility. Credibility moves both your price and incoming demand.<br>
             &bull; <strong>Delayed Time:</strong> Some choices cost money now and pay later. Others feel good now and hurt weeks afterwards.<br>&bull; <strong>High-Performance Score:</strong> Financial Health 30%, Customer &amp; Market 25%, People &amp; Culture 25%, Future &amp; Ecosystem 20%.<br>
-            &bull; <strong>Weekly Timer &amp; Pause:</strong> <strong>4 minutes</strong> to decide each week + <strong>90 seconds</strong> to review your Weekly Report (unanswered items use the pre-selected default). You may <strong>Pause up to 3 times</strong> during the simulation.
+            &bull; <strong>Weekly Timer &amp; Pause:</strong> <strong>5 minutes</strong> to decide each week + <strong>90 seconds</strong> to review your Weekly Report (unanswered items use the pre-selected default). You may <strong>Pause up to 3 times</strong> during the simulation.
           </div>
           <div class="setup-row">
             <div class="setup-field"><label>Your Name (Optional)</label><input type="text" placeholder="e.g., Manoj" value="${s.ceoName || ''}" oninput="s.ceoName=this.value.trim()"></div>
@@ -3172,7 +3513,7 @@ function render() {
         <div class="debrief-col right-col">
           <h3>▲ What You Did Right &amp; How It Helped</h3>
           ${s.rights.length ? `
-            <p style="font-size:0.9rem;color:var(--muted);margin-bottom:10px">You made <strong>${s.rights.length} / 40</strong> High-Performance leadership calls that strengthened ownership, quality, and clarity.</p>
+            <p style="font-size:0.9rem;color:var(--muted);margin-bottom:10px">You made <strong>${s.rights.length} / 50</strong> High-Performance leadership calls that strengthened ownership, quality, and clarity.</p>
             <div class="rights-grid">${s.rights.slice(0, 2).map(x => `<div class="d-entry"><strong>W${x.wk}: ${x.title}</strong><span>${x.impact}</span>${x.ch ? `<br><span class="ch-tag">${x.ch}</span>` : ''}</div>`).join("")}</div>
             ${s.rights.length > 2 ? `<div id="more-rights" class="hidden" style="margin-top:8px"><div class="rights-grid">${s.rights.slice(2).map(x => `<div class="d-entry"><strong>W${x.wk}: ${x.title}</strong><span>${x.impact}</span>${x.ch ? `<br><span class="ch-tag">${x.ch}</span>` : ''}</div>`).join("")}</div></div>
             <button class="btn-sec" style="margin-top:10px;padding:7px 14px;font-size:0.82rem" onclick="const el=document.getElementById('more-rights');const open=!el.classList.toggle('hidden');this.textContent=open?'Show Less ▴':'Know More — View All ${s.rights.length} Decisions ▾'">Know More — View All ${s.rights.length} Decisions ▾</button>` : ''}
@@ -3672,8 +4013,8 @@ function submitWeek(salesOpp = 10, isAutoTimeout = false) {
       ? `An echo from your disciplined Week ${fromWk || "earlier"} decision arrived today, my friend—what you planted in patience is now bearing fruit.`
       : `An echo from your Week ${fromWk || "earlier"} shortcut reached your shore today, dear friend—time always reveals the true price of haste.`);
   }
-  if (goodChoices === 4) { monkLines.push(W.monkGood); }
-  else if (goodChoices >= 2) { monkLines.push(mixedZen[wkIdx]); }
+  if (goodChoices === 5) { monkLines.push(W.monkGood); }
+  else if (goodChoices >= 3) { monkLines.push(mixedZen[wkIdx]); }
   else {
     monkLines.push(W.monkBad);
     monkLines.push(weakZen[wkIdx]);
