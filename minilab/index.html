@@ -3298,7 +3298,7 @@ async function saveFeedback() {
 // 4-Min Decision / 1-Min Report Timer + Worst-Option Default + 3-Pause System
 const DECISION_SECS = 300;
 function decisionSecsFor(wk) { return wk <= 2 ? 300 : wk <= 5 ? 270 : 240; }
-const REPORT_SECS = 90;
+const REPORT_SECS = 120;
 const MAX_PAUSES = 3;
 let timerInt = null;
 let timerRem = 0;
