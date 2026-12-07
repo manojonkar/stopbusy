@@ -509,7 +509,11 @@ async function pushRunToSupabase(note = "", rating = null) {
       method: "POST",
       headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, "Content-Type": "application/json", Prefer: "return=minimal" },
       body: JSON.stringify({
-        id: s.runId, ceo_name: String(s.ceoName || "Anonymous CEO").replace(/[<>]/g, "").slice(0, 80), industry: s.industry, mode: s.mode,
+        id: s.runId, ceo_name: String(s.ceoName || "Anonymous CEO").replace(/[<>]/g, "").slice(0, 80),
+        email: String(s.email || "").trim().toLowerCase().slice(0, 120),
+        phone: String(s.phone || "").trim().slice(0, 30),
+        company_name: String(s.companyName || "").replace(/[<>]/g, "").slice(0, 80),
+        industry: s.industry, mode: s.mode,
         team_code: (s.teamCode || "GLOBAL").toUpperCase(),
         net_profit: s.profit, total_rev: s.totRev, total_exp: s.totExp,
         follow_up: s.tax, quality: s.qual, credibility: s.brand, whitespace: s.ws,
@@ -517,11 +521,16 @@ async function pushRunToSupabase(note = "", rating = null) {
         choices_json: {
           choices: s.choices || [],
           history: s.history || [],
+          rights: (s.rights || []).map(x => x.title),
+          wrongs: (s.wrongs || []).map(x => x.title),
+          email: String(s.email || "").trim().toLowerCase().slice(0, 120),
+          phone: String(s.phone || "").trim().slice(0, 30),
           companyName: String(s.companyName || "").replace(/[<>]/g, "").slice(0, 80),
+          currency: s.currency || "INR",
           pausesUsed: Math.max(0, MAX_PAUSES - (typeof s.pausesLeft === "number" ? s.pausesLeft : MAX_PAUSES)),
           edition: window.location.pathname || "/"
         },
-        build_version: "V6.5"
+        build_version: "V8.2"
       })
     });
     if (res.ok) { s.runSaved = true; saveProgress(); return true; }
@@ -3569,14 +3578,18 @@ function render() {
             &bull; <strong>Delayed Time:</strong> Some choices cost money now and pay later. Others feel good now and hurt weeks afterwards.<br>&bull; <strong>High-Performance Score:</strong> Financial Health 30%, Customer &amp; Market 25%, People &amp; Culture 25%, Future &amp; Ecosystem 20%.<br>
             &bull; <strong>Weekly Timer &amp; Pause:</strong> <strong>5 min (W1–2) → 4.5 min (W3–5) → 4 min (W6–10)</strong> to decide each week + <strong>2 minutes</strong> to review your Weekly Report (unanswered items use the pre-selected default). You may <strong>Pause up to 3 times</strong> during the simulation.
           </div>
+          <div id="returning-banner" class="hidden" style="background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1.5px solid #d97706;border-left:5px solid #b45309;border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:0.88rem;color:#78350f"></div>
           <div class="setup-row">
-            <div class="setup-field"><label>Your Name (Optional)</label><input type="text" placeholder="e.g., Manoj" value="${s.ceoName || ''}" oninput="s.ceoName=this.value.trim()"></div>
+            <div class="setup-field"><label>Full Name <span style="color:#dc2626">*</span></label><input type="text" id="inp-name" required placeholder="e.g., Manoj Onkar" value="${s.ceoName || ''}" oninput="s.ceoName=this.value.trim()"></div>
+            <div class="setup-field"><label>Email ID <span style="color:#dc2626">*</span></label><input type="email" id="inp-email" required placeholder="e.g., manoj@company.com" value="${s.email || ''}" oninput="s.email=this.value.trim()" onblur="checkReturningPlayer(this.value.trim())"></div>
+            <div class="setup-field"><label>Phone / WhatsApp <span style="color:#dc2626">*</span></label><input type="tel" id="inp-phone" required placeholder="e.g., +91 98200 00000" value="${s.phone || ''}" oninput="s.phone=this.value.trim()"></div>
             <div class="setup-field"><label>Company Name (Optional)</label><input type="text" placeholder="e.g., Acme Industries" value="${s.companyName || ''}" oninput="s.companyName=this.value.trim()"></div>
             <div class="setup-field"><label>Play Mode</label><select onchange="s.playMode=this.value;const tb=document.getElementById('team-setup-box');if(tb)tb.classList.toggle('hidden',this.value!=='team')"><option value="solo" ${s.playMode!=='team'?'selected':''}>👤 1-Player Mode (Solo CEO)</option><option value="team" ${s.playMode==='team'?'selected':''}>👥 Leadership Team Mode (2–5 Leaders)</option></select></div>
             <div class="setup-field"><label>Your Industry (Adapts Simulation)</label><select onchange="s.industry=this.value;saveProgress()"><option ${s.industry==='Manufacturing & Engineering'?'selected':''}>Manufacturing &amp; Engineering</option><option ${s.industry==='IT, SaaS & Technology'?'selected':''}>IT, SaaS &amp; Technology</option><option ${s.industry==='Professional Services & Consulting'?'selected':''}>Professional Services &amp; Consulting</option><option ${s.industry==='BFSI & Financial Services'?'selected':''}>BFSI &amp; Financial Services</option><option ${s.industry==='Hospitals & Healthcare'?'selected':''}>Hospitals &amp; Healthcare</option><option ${s.industry==='Higher Education & Institutions'?'selected':''}>Higher Education &amp; Institutions</option><option ${s.industry==='Hospitality, Travel & Hotels'?'selected':''}>Hospitality, Travel &amp; Hotels</option><option ${s.industry==='Retail, FMCG & Distribution'?'selected':''}>Retail, FMCG &amp; Distribution</option></select></div>
             <div class="setup-field"><label>Currency</label><select onchange="s.currency=this.value;updateHUD();saveProgress()"><option value="INR" ${s.currency!=='USD'?'selected':''}>₹ Cr (India)</option><option value="USD" ${s.currency==='USD'?'selected':''}>$M (Global USD)</option></select></div>
             <div class="setup-field"><label>Difficulty Mode</label><select onchange="s.mode=this.value;applyMode();updateHUD()"><option value="standard">Standard CEO Mode</option><option value="hard">Boardroom Hard Mode (35% Follow-Up)</option></select></div>
           </div>
+          <div id="reg-err" class="hidden" style="color:#b91c1c;background:#fef2f2;border:1px solid #fca5a5;border-radius:8px;padding:8px 12px;margin-bottom:10px;font-size:0.86rem;font-weight:700"></div>
           <div id="team-setup-box" class="${s.playMode==='team'?'':'hidden'}" style="background:var(--subtle);border:1.5px solid #e5d1ab;border-left:4px solid #c89b3c;border-radius:10px;padding:12px 14px;margin-bottom:14px;font-size:0.86rem">
             <strong style="color:var(--navy);display:block;margin-bottom:6px">👥 Leadership Team Mode — Play Together or Invite Your Team</strong>
             <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
@@ -3584,9 +3597,12 @@ function render() {
               <button type="button" class="btn-sec" style="padding:7px 12px;font-size:0.8rem" onclick="createTeamLink()">📋 Copy Team Invite Link</button>
               <a href="room.html" class="btn-sec" style="padding:7px 12px;font-size:0.8rem;text-decoration:none;background:linear-gradient(135deg,#0b2545,#1d4ed8);color:#fff;border-color:#1e40af">🚀 Launch Live 5-Seat Boardroom &rarr;</a>
             </div>
-            <div style="color:var(--muted);font-size:0.78rem;margin-top:5px">In Team Mode, each week's 5 decisions are tagged by Executive Seat (CEO, Operations, People/Quality, Sales) for live boardroom debate — or share the invite link so each leader plays on their own device!</div>
+            <div style="color:var(--muted);font-size:0.78rem;margin-top:5px">In Team Mode, each week's 5 decisions are tagged by Executive Seat (CEO, Operations, People/Quality, Sales, CFO) for live boardroom debate — or share the invite link so each leader plays on their own device!</div>
           </div>
-          <button class="btn-main" onclick="startWeek(1)">Enter Week 1 &rarr;</button>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+            <button class="btn-main" onclick="validateAndStart()">Enter Week 1 &rarr;</button>
+            <a href="profile.html" class="btn-sec" style="text-decoration:none;padding:11px 16px;font-size:0.88rem">📊 View My Past Progress</a>
+          </div>
         </div>
         <div style="text-align:center">
           <img class="hero-cover" src="assets/book-cover.jpg" alt="Kill BUSYness Book Cover">
@@ -3779,6 +3795,17 @@ function render() {
         <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
           <button class="btn-main" style="flex:0 0 auto;min-width:170px;padding:11px 20px;font-size:0.9rem" onclick="saveFeedback()">Submit Feedback</button>
           <div id="fb-status" style="font-size:0.86rem;color:var(--emerald);font-weight:700"></div>
+        </div>
+      </div>
+      <div style="background:linear-gradient(135deg,#ecfdf5,#fffbeb);border:1.5px solid #10b981;border-left:5px solid #059669;border-radius:14px;padding:18px 22px;margin:18px 0">
+        <div style="font-size:0.75rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:#047857;margin-bottom:4px">🎉 Congratulations, ${s.ceoName || "Executive Leader"}!</div>
+        <h3 style="font-family:var(--serif);font-size:1.25rem;color:var(--navy);margin-bottom:6px">Thank You for Completing the KILL BUSYness Executive Simulation</h3>
+        <p style="font-size:0.9rem;color:#334155;margin-bottom:12px">Your results have been saved to your <strong>Individual Leadership Development Profile</strong> so you can track your progress across attempts, review what you did right, and see what to refine next time.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:9px;align-items:center">
+          <a href="profile.html?email=${encodeURIComponent(s.email || '')}" target="_blank" class="btn-main" style="text-decoration:none;padding:10px 16px;font-size:0.86rem">📊 View My Development Profile &amp; Progress &rarr;</a>
+          <a href="room.html" class="btn-sec" style="text-decoration:none;padding:10px 15px;font-size:0.86rem;background:#0b2545;color:#fff;border-color:#0b2545">🚀 Challenge Your Core Team (5-Seat Boardroom)</a>
+          <a href="https://wa.me/${String(s.phone || '').replace(/\D/g,'')}?text=${encodeURIComponent(`Congratulations ${s.ceoName || ''}! Thank you for completing the KILL BUSYness CEO Simulation.\n\nYour Results:\n• Net Profit: ${fmtMoney(s.profit)}\n• Brand Credibility: ${s.brand}%\n• Follow-Up Load: ${s.tax}%\n• Team Competency: ${s.qual}%\n\nTrack your progress & play again: https://www.stopbusy.com/ceolab/profile.html?email=${encodeURIComponent(s.email || '')}\nChallenge your team: https://www.KILLBUSYness.com/ceolab`)}" target="_blank" class="btn-sec" style="text-decoration:none;padding:10px 15px;font-size:0.86rem">💬 Send Summary to My WhatsApp</a>
+          <a href="mailto:${encodeURIComponent(s.email || '')}?cc=KILLBUSYnessteam@gmail.com&bcc=manoj@managementinnovations.co.in&subject=${encodeURIComponent(`Congratulations ${s.ceoName || ''}! Your KILL BUSYness Executive Simulation Summary`)}&body=${encodeURIComponent(`Dear ${s.ceoName || 'Leader'},\n\nCongratulations and thank you for completing the KILL BUSYness 5-Week Express Mini Simulation!\n\nYour Results:\n- Net Profit: ${fmtMoney(s.profit)}\n- Brand Credibility: ${s.brand}%\n- Follow-Up Load: ${s.tax}%\n- Team Competency: ${s.qual}%\n- Reflection Space: ${s.ws}%\n\nView your Individual Leadership Development Profile & track future attempts:\nhttps://www.stopbusy.com/ceolab/profile.html?email=${encodeURIComponent(s.email || '')}\n\nChallenge your core team in the Live 5-Seat Boardroom:\nhttps://www.stopbusy.com/ceolab/room.html\n\nWarm regards,\nManoj Onkar & Team KILL BUSYness\nwww.KILLBUSYness.com`)}" class="btn-sec" style="text-decoration:none;padding:10px 15px;font-size:0.86rem">📧 Email My Completion Summary</a>
         </div>
       </div>
       <div style="background:linear-gradient(135deg,#0b2545,#1e3a8a);color:#fff;border:2px solid #f59e0b;border-radius:14px;padding:22px 24px;margin:20px 0">
@@ -4279,6 +4306,46 @@ function submitWeek(salesOpp = 10, isAutoTimeout = false) {
   saveProgress();
   render();
   window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+async function checkReturningPlayer(email) {
+  const clean = String(email || "").trim().toLowerCase();
+  const box = document.getElementById("returning-banner");
+  if (!box || !clean || !clean.includes("@")) { if (box) box.classList.add("hidden"); return; }
+  try {
+    const r = await fetch(`${SB_URL}/rest/v1/rpc/get_player_history`, {
+      method: "POST",
+      headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_email: clean })
+    });
+    if (!r.ok) return;
+    const rows = await r.json();
+    if (Array.isArray(rows) && rows.length > 0) {
+      const best = Math.max(...rows.map(x => Number(x.net_profit || 0)));
+      const last = rows[rows.length - 1];
+      if (!s.ceoName && last.ceo_name) { s.ceoName = last.ceo_name; const ni = document.getElementById("inp-name"); if (ni) ni.value = s.ceoName; }
+      box.innerHTML = `👋 <strong>Welcome back, ${s.ceoName || last.ceo_name || "Leader"}!</strong> This will be <strong>Attempt #${rows.length + 1}</strong>. Your Personal Best so far is <strong>${fmtMoney(best)} Net Profit</strong>. <a href="profile.html?email=${encodeURIComponent(clean)}" target="_blank" style="color:#1d4ed8;font-weight:800;margin-left:6px">View Your Progress &rarr;</a>`;
+      box.classList.remove("hidden");
+    } else {
+      box.classList.add("hidden");
+    }
+  } catch (e) {}
+}
+
+function validateAndStart() {
+  const nm = String(s.ceoName || (document.getElementById("inp-name") || {}).value || "").trim();
+  const em = String(s.email || (document.getElementById("inp-email") || {}).value || "").trim().toLowerCase();
+  const ph = String(s.phone || (document.getElementById("inp-phone") || {}).value || "").trim();
+  const digits = ph.replace(/\D/g, "");
+  const errEl = document.getElementById("reg-err");
+  const showErr = msg => { if (errEl) { errEl.textContent = msg; errEl.classList.remove("hidden"); } else alert(msg); };
+  if (nm.length < 2) return showErr("Please enter your Full Name to begin.");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return showErr("Please enter a valid Email ID so we can save your personal leadership progress.");
+  if (digits.length < 8) return showErr("Please enter a valid Phone / WhatsApp Number (at least 8 digits).");
+  if (errEl) errEl.classList.add("hidden");
+  s.ceoName = nm; s.email = em; s.phone = ph;
+  try { localStorage.setItem("kb_player_email", em); localStorage.setItem("kb_player_name", nm); localStorage.setItem("kb_player_phone", ph); } catch (e) {}
+  startWeek(1);
 }
 
 function startWeek(n) { sfxClick(); s.wk = n; s.phase = "week"; saveProgress(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); }

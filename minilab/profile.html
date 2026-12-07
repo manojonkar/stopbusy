@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>My Leadership Development Profile — KILL BUSYness CEO Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#fdfbf7; --card:#ffffff; --subtle:#fbf6ec; --border:#eadfcd; --border-strong:#dec9a4;
+  --navy:#0b2545; --sapphire:#1d4ed8; --gold:#b8860b; --emerald:#059669; --crimson:#dc2626; --muted:#64748b;
+  --serif:'Playfair Display',Georgia,serif; --sans:'Inter',system-ui,sans-serif;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:linear-gradient(180deg,#fdfbf7 0%,#faf4e8 55%,#fdfbf7 100%); color:#0f172a; font-family:var(--sans); line-height:1.55; min-height:100vh; }
+.nav { background:var(--navy); color:#fff; padding:12px 22px; border-bottom:2px solid rgba(245,158,11,0.45); }
+.nav-in { max-width:1160px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+.wrap { max-width:1120px; margin:24px auto 48px; padding:0 18px; }
+.card { background:var(--card); border:1.5px solid var(--border); border-radius:16px; padding:24px 28px; box-shadow:0 12px 36px rgba(139,98,32,0.07); margin-bottom:18px; }
+h1, h2 { font-family:var(--serif); color:var(--navy); }
+.kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:16px 0; }
+.kpi { background:var(--subtle); border:1.5px solid var(--border); border-top:4px solid var(--gold); border-radius:12px; padding:14px; text-align:center; }
+.kpi .l { font-size:0.7rem; font-weight:800; text-transform:uppercase; color:var(--muted); letter-spacing:0.06em; }
+.kpi .v { font-family:var(--serif); font-size:1.5rem; font-weight:700; color:var(--navy); margin-top:4px; }
+.grid-2 { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+table { width:100%; border-collapse:collapse; font-size:0.88rem; margin-top:10px; }
+th { background:var(--navy); color:#fff; padding:10px 12px; text-align:left; font-size:0.76rem; text-transform:uppercase; letter-spacing:0.05em; }
+td { padding:10px 12px; border-bottom:1px solid var(--border); }
+tr:nth-child(even) td { background:#fffdf9; }
+.btn { display:inline-block; padding:11px 18px; border-radius:10px; font-weight:700; font-size:0.9rem; cursor:pointer; border:none; text-decoration:none; transition:all 0.16s ease; }
+.btn-p { background:linear-gradient(135deg,#0b2545,#1d4ed8); color:#fff; }
+.btn-g { background:linear-gradient(135deg,#059669,#047857); color:#fff; }
+.btn-s { background:#fff; border:1.5px solid var(--border-strong); color:var(--navy); }
+.pill { display:inline-block; padding:3px 10px; border-radius:999px; font-size:0.74rem; font-weight:800; }
+.pill-g { background:#ecfdf5; color:#047857; border:1px solid #a7f3d0; }
+.pill-r { background:#fef2f2; color:#b91c1c; border:1px solid #fecaca; }
+.list-item { padding:8px 12px; border-radius:8px; margin-bottom:8px; font-size:0.88rem; }
+.list-g { background:#ecfdf5; border-left:4px solid #059669; }
+.list-r { background:#fef2f2; border-left:4px solid #dc2626; }
+input { padding:11px 14px; border:1.5px solid var(--border-strong); border-radius:10px; font-size:0.95rem; min-width:280px; }
+@media (max-width:780px) { .kpis, .grid-2 { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-in">
+    <div style="display:flex;align-items:center;gap:10px">
+      <img src="../game/assets/emblem_circle.png" alt="Lion" style="width:36px;height:36px;border-radius:50%;border:2px solid #f59e0b;background:#fff">
+      <div><strong style="font-family:var(--serif);font-size:1.1rem">KILL <span style="color:#ef4444">BUSY</span>ness — Individual Leadership Development Profile</strong></div>
+    </div>
+    <div style="display:flex;gap:10px">
+      <a href="index.html" class="btn btn-s" style="padding:7px 14px;font-size:0.82rem">← Back to Simulation</a>
+      <a href="room.html" class="btn btn-p" style="padding:7px 14px;font-size:0.82rem">🚀 5-Seat Team Boardroom</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="card">
+    <h1 style="font-size:1.55rem;margin-bottom:6px">Track Your Leadership Growth Across Attempts</h1>
+    <p style="color:var(--muted);font-size:0.92rem;margin-bottom:14px">Enter the Email ID you used in the simulation to view your personal score progression, recurring strengths, blind spots to improve, and saved Action Pacts.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+      <input type="email" id="email-inp" placeholder="Enter your registered Email ID">
+      <button class="btn btn-p" onclick="loadProfile()">View My Progress &rarr;</button>
+    </div>
+    <div id="status-msg" style="margin-top:10px;font-size:0.88rem;color:var(--muted)"></div>
+  </div>
+
+  <div id="profile-body"></div>
+</main>
+
+<script>
+const SB_URL = "https://oictzdcrdqgwawezwjzr.supabase.co";
+const SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9pY3R6ZGNyZHFnd2F3ZXp3anpyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU5OTc5MzQsImV4cCI6MjEwMTU3MzkzNH0._-QPa4TDifIriTJlcuP05w6eCPnXUjcFDQNcFEQ0kB8";
+
+function esc(v) { return String(v ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+async function loadProfile() {
+  const email = (document.getElementById("email-inp").value || "").trim().toLowerCase();
+  const msg = document.getElementById("status-msg");
+  const body = document.getElementById("profile-body");
+  if (!email || !email.includes("@")) { msg.textContent = "Please enter a valid Email ID."; return; }
+  msg.textContent = "Loading your leadership history...";
+  try {
+    const r = await fetch(`${SB_URL}/rest/v1/rpc/get_player_history`, {
+      method: "POST",
+      headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_email: email })
+    });
+    if (!r.ok) { msg.textContent = "Could not load history yet. Please ensure the SQL upgrade is active in Supabase."; return; }
+    const rows = await r.json();
+    if (!Array.isArray(rows) || !rows.length) {
+      msg.textContent = "No completed runs found for this Email ID yet. Complete your first 10-week simulation to unlock your personal progress profile!";
+      body.innerHTML = `<div class="card" style="text-align:center"><a href="index.html" class="btn btn-p">Start Your First Simulation &rarr;</a></div>`;
+      return;
+    }
+    msg.textContent = `Showing ${rows.length} completed attempt${rows.length > 1 ? "s" : ""} for ${email}.`;
+    renderProfile(rows, email);
+  } catch (e) {
+    msg.textContent = "Network error loading profile. Please try again.";
+  }
+}
+
+function renderProfile(rows, email) {
+  const latest = rows[rows.length - 1];
+  const first = rows[0];
+  const bestProfit = Math.max(...rows.map(x => Number(x.net_profit || 0)));
+  const bestBrand = Math.max(...rows.map(x => Number(x.credibility || 0)));
+  const lowestTax = Math.min(...rows.map(x => Number(x.follow_up ?? 100)));
+  const profitDelta = Number(latest.net_profit || 0) - Number(first.net_profit || 0);
+
+  // Aggregate strengths & blind spots
+  const rightCounts = {}, wrongCounts = {};
+  rows.forEach(r => {
+    const cj = r.choices_json || {};
+    (cj.rights || []).forEach(t => { rightCounts[t] = (rightCounts[t] || 0) + 1; });
+    (cj.wrongs || []).forEach(t => { wrongCounts[t] = (wrongCounts[t] || 0) + 1; });
+    if ((!cj.rights || !cj.rights.length) && Array.isArray(cj.choices)) {
+      cj.choices.forEach(c => {
+        const lbl = `${c.lever}: ${c.choice}`;
+        if (c.ok) rightCounts[lbl] = (rightCounts[lbl] || 0) + 1;
+        else wrongCounts[lbl] = (wrongCounts[lbl] || 0) + 1;
+      });
+    }
+  });
+  const topRights = Object.entries(rightCounts).sort((a,b) => b[1]-a[1]).slice(0, 6);
+  const topWrongs = Object.entries(wrongCounts).sort((a,b) => b[1]-a[1]).slice(0, 6);
+
+  const challengeMsg = bestProfit >= 300
+    ? "World-Class Mastery! Challenge yourself in Boardroom Hard Mode (35% starting Follow-Up Load) or bring 4 colleagues into the Live 5-Seat Boardroom."
+    : bestProfit >= 150
+    ? "Strong Trajectory! Play your next attempt to eliminate your top 3 blind spots below and push Follow-Up Load to 0% & Brand Credibility to 100%."
+    : "Great Learning Baseline! Review the blind spots below and play Attempt #" + (rows.length + 1) + " — most leaders double their Net Profit on their second run.";
+
+  const shareText = encodeURIComponent(`I just completed the KILL BUSYness Executive CEO Simulation (Personal Best: ₹${bestProfit} Cr Net Profit, ${bestBrand}% Brand Credibility). Try it with your leadership team: https://www.KILLBUSYness.com/ceolab`);
+
+  document.getElementById("profile-body").innerHTML = `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+        <div>
+          <div style="font-size:0.75rem;font-weight:800;text-transform:uppercase;color:var(--gold);letter-spacing:0.08em">Executive Development Dossier</div>
+          <h2 style="font-size:1.45rem">${esc(latest.ceo_name || "Executive Leader")} ${latest.company_name ? "— " + esc(latest.company_name) : ""}</h2>
+        </div>
+        <a href="index.html" class="btn btn-p">▶ Play Attempt #${rows.length + 1} &amp; Beat Your Best</a>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><div class="l">Completed Attempts</div><div class="v">${rows.length}</div></div>
+        <div class="kpi"><div class="l">Personal Best Profit</div><div class="v">₹${bestProfit} Cr</div></div>
+        <div class="kpi"><div class="l">Best Brand Credibility</div><div class="v">${bestBrand}%</div></div>
+        <div class="kpi"><div class="l">Lowest Follow-Up Load</div><div class="v">${lowestTax}%</div></div>
+      </div>
+      ${rows.length > 1 ? `<div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;padding:10px 14px;font-size:0.9rem;color:#065f46;font-weight:700">📈 Progression Since Attempt #1: Net Profit ${profitDelta >= 0 ? "+" : ""}₹${profitDelta} Cr</div>` : ""}
+    </div>
+
+    <div class="card">
+      <h2 style="font-size:1.2rem;margin-bottom:8px">Attempt-by-Attempt Progress</h2>
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>#</th><th>Date</th><th>Industry</th><th>Mode</th><th>Net Profit</th><th>Follow-Up</th><th>Competency</th><th>Brand</th><th>Reflection</th></tr></thead>
+          <tbody>
+            ${rows.map((r, i) => `<tr>
+              <td><strong>#${i+1}</strong></td>
+              <td>${new Date(r.created_at).toLocaleDateString()}</td>
+              <td>${esc(r.industry || "—")}</td>
+              <td>${esc(r.mode || "standard")}</td>
+              <td><strong style="color:${Number(r.net_profit)>=0?'#059669':'#dc2626'}">₹${r.net_profit} Cr</strong></td>
+              <td>${r.follow_up}%</td>
+              <td>${r.quality}%</td>
+              <td>${r.credibility}%</td>
+              <td>${r.whitespace}%</td>
+            </tr>`).join("")}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2 style="font-size:1.15rem;color:#065f46;margin-bottom:10px">✅ What You Are Doing Right</h2>
+        ${topRights.length ? topRights.map(([t, c]) => `<div class="list-item list-g"><strong>${esc(t)}</strong> <span class="pill pill-g">${c}×</span></div>`).join("") : "<p style='color:var(--muted)'>Complete a run to see your top strengths.</p>"}
+      </div>
+      <div class="card">
+        <h2 style="font-size:1.15rem;color:#991b1b;margin-bottom:10px">🎯 What You Could Do Differently</h2>
+        ${topWrongs.length ? topWrongs.map(([t, c]) => `<div class="list-item list-r"><strong>${esc(t)}</strong> <span class="pill pill-r">${c}×</span></div>`).join("") : "<p style='color:var(--muted)'>Zero recurring traps — outstanding discipline!</p>"}
+      </div>
+    </div>
+
+    <div class="card" style="background:linear-gradient(135deg,#0b2545,#163a6b);color:#fff;border-color:#0b2545">
+      <div style="font-size:0.76rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:#fde68a;margin-bottom:4px">Your Next Leadership Step</div>
+      <h2 style="color:#fff;font-size:1.3rem;margin-bottom:8px">Keep Growing &amp; Challenge Your Team</h2>
+      <p style="color:#e2e8f0;font-size:0.92rem;margin-bottom:16px">${challengeMsg}</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <a href="index.html" class="btn" style="background:#f59e0b;color:#0b2545">▶ Try Again &amp; Beat Personal Best</a>
+        <a href="room.html" class="btn btn-g">🚀 Challenge Your Core Team (5-Seat Boardroom)</a>
+        <a href="https://wa.me/?text=${shareText}" target="_blank" class="btn btn-s">💬 Share on WhatsApp</a>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.KILLBUSYness.com%2Fceolab" target="_blank" class="btn btn-s">🔗 Share on LinkedIn</a>
+      </div>
+    </div>
+  `;
+}
+
+// Auto-load from URL ?email= or localStorage
+const urlEm = new URLSearchParams(window.location.search).get("email") || localStorage.getItem("kb_player_email") || "";
+if (urlEm) {
+  document.getElementById("email-inp").value = urlEm;
+  loadProfile();
+}
+</script>
+</body>
+</html>
