@@ -3555,8 +3555,7 @@ function render() {
     const r = s.lastReview;
     const taxPos = r.dTax <= 0, qualPos = r.dQual >= 0, brandPos = r.dBrand >= 0;
     stage.innerHTML = `
-      <span class="kicker">Week ${s.wk} Outcome</span>
-      <h2>What Your Week ${s.wk} Decisions Produced</h2>
+      <h2>Week ${s.wk} Report</h2>
       ${r.timedOut ? `<div style="background:var(--crimson-bg);border:1.5px solid var(--crimson-border);border-left:5px solid var(--crimson);border-radius:10px;padding:12px 16px;margin:10px 0 14px;font-size:0.92rem;color:var(--crimson);font-weight:700">⏱️ Time's Up — Week ${s.wk} closed automatically using your current selections (and default choices for any unanswered items).</div>` : ""}
       <div class="monk-card">
         <div class="monk-avatar"><img src="assets/cxo_monk.jpg" alt="The Monk"></div>
@@ -3901,8 +3900,7 @@ function render() {
   }).join("");
 
   stage.innerHTML = `
-    <span class="kicker">${W.kicker}</span>
-    <h2>${W.title}</h2>
+    <h2>Week ${s.wk} of 10</h2>
     <div class="brief-box">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px">
         <span class="brief-lbl" style="margin-bottom:0">Executive Briefing</span>
