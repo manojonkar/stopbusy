@@ -411,6 +411,7 @@ body:not([data-theme="dark"]) .global-portal-bar {
 .seat-pill { display: inline-block; font-size: 0.7rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; margin-left: 6px; vertical-align: middle; }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+<script src="assets/pack_higher_ed.js"></script>
 </head>
 <body>
 
@@ -673,7 +674,7 @@ function speakCXO(role, text) {
 function speakAllCXOs() {
   if (!soundOn || !("speechSynthesis" in window)) return;
   window.speechSynthesis.cancel();
-  const W = WEEKS[s.wk - 1];
+  const W = getWeeks()[s.wk - 1];
   W.whispers.forEach(w => {
     const c = getCXO(w.who);
     const u = new SpeechSynthesisUtterance(`${w.who} says: ${w.txt.replace(/[“”"]/g, "")}`);
@@ -2942,6 +2943,8 @@ function applyIndustrySkin(root) {
   }
 }
 
+function getWeeks() { return (s.industry === "Higher Education & Institutions" && typeof WEEKS_HIGHER_ED !== "undefined") ? WEEKS_HIGHER_ED : WEEKS; }
+
 function fmtMoney(v) { return s.currency === "USD" ? `$${v}M` : `₹${v} Cr`; }
 
 function applyMode() {
@@ -2983,7 +2986,7 @@ function setOpt(key, val, btn) {
   btn.classList.add("active");
   const card = btn.closest(".lever");
   if (card) card.classList.add("decided");
-  const W = WEEKS[s.wk - 1];
+  const W = getWeeks()[s.wk - 1];
   const reqIds = W.levers.filter(l => l.type === "opt").map(l => l.id);
   const decidedCount = document.querySelectorAll(".lever.decided").length;
   const runBtn = document.getElementById("run-wk-btn");
@@ -3515,7 +3518,7 @@ function startPhaseTimer(phase) {
       const expiredPhase = timerPhase;
       stopPhaseTimer();
       if (expiredPhase === "week") {
-        const W = WEEKS[s.wk - 1];
+        const W = getWeeks()[s.wk - 1];
         if (W && W.levers) {
           W.levers.filter(l => l.type === "opt").forEach(l => {
             if (!inp[l.id]) {
@@ -3891,7 +3894,7 @@ function render() {
   }
 
   // ACTIVE WEEK SCREEN
-  const W = WEEKS[s.wk - 1];
+  const W = getWeeks()[s.wk - 1];
   const SWINGS = [0, 0.10, 0.20, -0.10, 0, 0.20, 0.10, -0.10, -0.20, 0.20];
   const swing = SWINGS[s.wk - 1];
   const trustSalesPct = (s.brand - 70) * 2;
@@ -3987,7 +3990,7 @@ function render() {
 function submitWeek(salesOpp = 10, isAutoTimeout = false) {
   stopPhaseTimer();
   if (window.speechSynthesis) window.speechSynthesis.cancel();
-  const W = WEEKS[s.wk - 1];
+  const W = getWeeks()[s.wk - 1];
   const prevTax = s.tax, prevQual = s.qual, prevBrand = s.brand, prevWs = s.ws;
   const logic = [];
   let goodChoices = 0;
