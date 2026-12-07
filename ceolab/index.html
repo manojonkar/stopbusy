@@ -2849,21 +2849,53 @@ const INDUSTRY_SKINS = {
     [/\bOrders\b/g, "Deals"],
     [/\borders\b/g, "deals"]
   ],
-  "Healthcare & Pharma": [
-    [/\bProduction Head\b/gi, "Chief Operations Officer"],
-    [/\bSales vs\. Production\b/gi, "Commercial vs. Operations"],
-    [/\bSales–Production\b/gi, "Commercial–Operations"],
-    [/\bplant capacity\b/gi, "clinical & lab capacity"],
-    [/\bBase Capacity\b/gi, "Lab & Ops Capacity"],
-    [/\bplant\b/gi, "facility"],
-    [/\bfactory\b/gi, "facility"],
-    [/\bshipments\b/gi, "batches"],
-    [/\bshipment\b/gi, "batch"],
-    [/\bdistributors\b/gi, "hospital partners"],
-    [/\bdistributor\b/gi, "hospital partner"],
-    [/\bOrders\/Wk\b/gi, "Batches/Wk"],
-    [/\bOrders\b/g, "Batches"],
-    [/\borders\b/g, "batches"]
+  "Hospitals & Healthcare": [
+    [/\bProduction Head\b/gi, "Medical Superintendent / COO"],
+    [/\bSales vs\. Production\b/gi, "Admissions vs. Clinical Ops"],
+    [/\bSales–Production\b/gi, "Admissions–Clinical"],
+    [/\bplant capacity\b/gi, "clinical & bed capacity"],
+    [/\bBase Capacity\b/gi, "Clinical Capacity"],
+    [/\bplant\b/gi, "hospital"],
+    [/\bfactory\b/gi, "hospital"],
+    [/\bshipments\b/gi, "patient discharges"],
+    [/\bshipment\b/gi, "patient discharge"],
+    [/\bdistributors\b/gi, "insurance & referral partners"],
+    [/\bdistributor\b/gi, "insurance partner"],
+    [/\bOrders\/Wk\b/gi, "Cases/Wk"],
+    [/\bOrders\b/g, "Patient Cases"],
+    [/\borders\b/g, "patient cases"]
+  ],
+  "Higher Education & Institutions": [
+    [/\bProduction Head\b/gi, "Dean of Academics & Ops"],
+    [/\bSales vs\. Production\b/gi, "Admissions vs. Academics"],
+    [/\bSales–Production\b/gi, "Admissions–Academics"],
+    [/\bplant capacity\b/gi, "faculty & campus capacity"],
+    [/\bBase Capacity\b/gi, "Academic Capacity"],
+    [/\bplant\b/gi, "campus"],
+    [/\bfactory\b/gi, "institution"],
+    [/\bshipments\b/gi, "program deliveries"],
+    [/\bshipment\b/gi, "program delivery"],
+    [/\bdistributors\b/gi, "partner institutions"],
+    [/\bdistributor\b/gi, "partner institution"],
+    [/\bOrders\/Wk\b/gi, "Cohorts/Wk"],
+    [/\bOrders\b/g, "Cohorts"],
+    [/\borders\b/g, "cohorts"]
+  ],
+  "Hospitality, Travel & Hotels": [
+    [/\bProduction Head\b/gi, "VP Operations / General Manager"],
+    [/\bSales vs\. Production\b/gi, "Sales vs. Property Ops"],
+    [/\bSales–Production\b/gi, "Sales–Operations"],
+    [/\bplant capacity\b/gi, "property & service capacity"],
+    [/\bBase Capacity\b/gi, "Property Capacity"],
+    [/\bplant\b/gi, "property"],
+    [/\bfactory\b/gi, "hotel"],
+    [/\bshipments\b/gi, "guest experiences"],
+    [/\bshipment\b/gi, "guest experience"],
+    [/\bdistributors\b/gi, "travel & corporate partners"],
+    [/\bdistributor\b/gi, "travel partner"],
+    [/\bOrders\/Wk\b/gi, "Bookings/Wk"],
+    [/\bOrders\b/g, "Bookings"],
+    [/\borders\b/g, "bookings"]
   ],
   "Retail, FMCG & Distribution": [
     [/\bProduction Head\b/gi, "Supply Chain Head"],
@@ -3541,7 +3573,7 @@ function render() {
             <div class="setup-field"><label>Your Name (Optional)</label><input type="text" placeholder="e.g., Manoj" value="${s.ceoName || ''}" oninput="s.ceoName=this.value.trim()"></div>
             <div class="setup-field"><label>Company Name (Optional)</label><input type="text" placeholder="e.g., Acme Industries" value="${s.companyName || ''}" oninput="s.companyName=this.value.trim()"></div>
             <div class="setup-field"><label>Play Mode</label><select onchange="s.playMode=this.value;const tb=document.getElementById('team-setup-box');if(tb)tb.classList.toggle('hidden',this.value!=='team')"><option value="solo" ${s.playMode!=='team'?'selected':''}>👤 1-Player Mode (Solo CEO)</option><option value="team" ${s.playMode==='team'?'selected':''}>👥 Leadership Team Mode (2–5 Leaders)</option></select></div>
-            <div class="setup-field"><label>Your Industry (Adapts Simulation)</label><select onchange="s.industry=this.value;saveProgress()"><option ${s.industry==='Manufacturing & Engineering'?'selected':''}>Manufacturing &amp; Engineering</option><option ${s.industry==='IT, SaaS & Technology'?'selected':''}>IT, SaaS &amp; Technology</option><option ${s.industry==='Professional Services & Consulting'?'selected':''}>Professional Services &amp; Consulting</option><option ${s.industry==='BFSI & Financial Services'?'selected':''}>BFSI &amp; Financial Services</option><option ${s.industry==='Healthcare & Pharma'?'selected':''}>Healthcare &amp; Pharma</option><option ${s.industry==='Retail, FMCG & Distribution'?'selected':''}>Retail, FMCG &amp; Distribution</option></select></div>
+            <div class="setup-field"><label>Your Industry (Adapts Simulation)</label><select onchange="s.industry=this.value;saveProgress()"><option ${s.industry==='Manufacturing & Engineering'?'selected':''}>Manufacturing &amp; Engineering</option><option ${s.industry==='IT, SaaS & Technology'?'selected':''}>IT, SaaS &amp; Technology</option><option ${s.industry==='Professional Services & Consulting'?'selected':''}>Professional Services &amp; Consulting</option><option ${s.industry==='BFSI & Financial Services'?'selected':''}>BFSI &amp; Financial Services</option><option ${s.industry==='Hospitals & Healthcare'?'selected':''}>Hospitals &amp; Healthcare</option><option ${s.industry==='Higher Education & Institutions'?'selected':''}>Higher Education &amp; Institutions</option><option ${s.industry==='Hospitality, Travel & Hotels'?'selected':''}>Hospitality, Travel &amp; Hotels</option><option ${s.industry==='Retail, FMCG & Distribution'?'selected':''}>Retail, FMCG &amp; Distribution</option></select></div>
             <div class="setup-field"><label>Currency</label><select onchange="s.currency=this.value;updateHUD();saveProgress()"><option value="INR" ${s.currency!=='USD'?'selected':''}>₹ Cr (India)</option><option value="USD" ${s.currency==='USD'?'selected':''}>$M (Global USD)</option></select></div>
             <div class="setup-field"><label>Difficulty Mode</label><select onchange="s.mode=this.value;applyMode();updateHUD()"><option value="standard">Standard CEO Mode</option><option value="hard">Boardroom Hard Mode (35% Follow-Up)</option></select></div>
           </div>
