@@ -2792,12 +2792,116 @@ function init(fresh = false) {
     phase: "intro", wk: 1, profit: 0, totRev: 0, totExp: 0, cash: 50, tax: 25, qual: 50, brand: 70, ws: 20,
     backlog: 0, delayed: [], rights: [], wrongs: [], choices: [], lastReview: null, history: [],
     csat: 70, ee: 62, vsat: 68, esg: 66, npd: 45, newMkt: 45, ordersInHand: 10, hpoScore: 62,
-    ceoName: "", industry: "Manufacturing & Industrial", mode: "standard", teamCode: urlTeam,
+    ceoName: "", industry: "Manufacturing & Engineering", currency: "INR", mode: "standard", teamCode: urlTeam,
     chain: [1, 1, 1, 1, 1, 1, 1], // 0=Red, 1=Amber, 2=Green across 7 links
     mondayPact: ""
   };
   render();
 }
+
+const INDUSTRY_SKINS = {
+  "Manufacturing & Engineering": [],
+  "IT, SaaS & Technology": [
+    [/\bProduction Head\b/gi, "VP Engineering"],
+    [/\bSales vs\. Production\b/gi, "Sales vs. Engineering"],
+    [/\bSales–Production\b/gi, "Sales–Engineering"],
+    [/\bplant capacity\b/gi, "engineering bandwidth"],
+    [/\bBase Capacity\b/gi, "Engineering Capacity"],
+    [/\bplant\b/gi, "engineering org"],
+    [/\bfactory\b/gi, "engineering floor"],
+    [/\bshipments\b/gi, "releases"],
+    [/\bshipment\b/gi, "release"],
+    [/\bdistributors\b/gi, "enterprise accounts"],
+    [/\bdistributor\b/gi, "enterprise account"],
+    [/\bOrders\/Wk\b/gi, "Releases/Wk"],
+    [/\bOrders\b/g, "Releases"],
+    [/\borders\b/g, "releases"]
+  ],
+  "Professional Services & Consulting": [
+    [/\bProduction Head\b/gi, "Head of Delivery"],
+    [/\bSales vs\. Production\b/gi, "Sales vs. Delivery"],
+    [/\bSales–Production\b/gi, "Sales–Delivery"],
+    [/\bplant capacity\b/gi, "consultant bandwidth"],
+    [/\bBase Capacity\b/gi, "Delivery Capacity"],
+    [/\bplant\b/gi, "delivery practice"],
+    [/\bfactory\b/gi, "delivery team"],
+    [/\bshipments\b/gi, "deliverables"],
+    [/\bshipment\b/gi, "deliverable"],
+    [/\bdistributors\b/gi, "retainer clients"],
+    [/\bdistributor\b/gi, "retainer client"],
+    [/\bOrders\/Wk\b/gi, "Engagements/Wk"],
+    [/\bOrders\b/g, "Engagements"],
+    [/\borders\b/g, "engagements"]
+  ],
+  "BFSI & Financial Services": [
+    [/\bProduction Head\b/gi, "Head of Operations"],
+    [/\bSales vs\. Production\b/gi, "Sales vs. Operations"],
+    [/\bSales–Production\b/gi, "Sales–Operations"],
+    [/\bplant capacity\b/gi, "processing capacity"],
+    [/\bBase Capacity\b/gi, "Processing Capacity"],
+    [/\bplant\b/gi, "operations desk"],
+    [/\bfactory\b/gi, "processing center"],
+    [/\bshipments\b/gi, "disbursals"],
+    [/\bshipment\b/gi, "disbursal"],
+    [/\bdistributors\b/gi, "corporate clients"],
+    [/\bdistributor\b/gi, "corporate client"],
+    [/\bOrders\/Wk\b/gi, "Deals/Wk"],
+    [/\bOrders\b/g, "Deals"],
+    [/\borders\b/g, "deals"]
+  ],
+  "Healthcare & Pharma": [
+    [/\bProduction Head\b/gi, "Chief Operations Officer"],
+    [/\bSales vs\. Production\b/gi, "Commercial vs. Operations"],
+    [/\bSales–Production\b/gi, "Commercial–Operations"],
+    [/\bplant capacity\b/gi, "clinical & lab capacity"],
+    [/\bBase Capacity\b/gi, "Lab & Ops Capacity"],
+    [/\bplant\b/gi, "facility"],
+    [/\bfactory\b/gi, "facility"],
+    [/\bshipments\b/gi, "batches"],
+    [/\bshipment\b/gi, "batch"],
+    [/\bdistributors\b/gi, "hospital partners"],
+    [/\bdistributor\b/gi, "hospital partner"],
+    [/\bOrders\/Wk\b/gi, "Batches/Wk"],
+    [/\bOrders\b/g, "Batches"],
+    [/\borders\b/g, "batches"]
+  ],
+  "Retail, FMCG & Distribution": [
+    [/\bProduction Head\b/gi, "Supply Chain Head"],
+    [/\bSales vs\. Production\b/gi, "Sales vs. Supply Chain"],
+    [/\bSales–Production\b/gi, "Sales–Supply Chain"],
+    [/\bplant capacity\b/gi, "supply capacity"],
+    [/\bBase Capacity\b/gi, "Supply Capacity"],
+    [/\bplant\b/gi, "fulfilment network"],
+    [/\bfactory\b/gi, "distribution hub"],
+    [/\bdistributors\b/gi, "channel partners"],
+    [/\bdistributor\b/gi, "channel partner"]
+  ]
+};
+
+function applyIndustrySkin(root) {
+  if (!root) return;
+  const rules = INDUSTRY_SKINS[s.industry] || [];
+  const isUSD = s.currency === "USD";
+  if (!rules.length && !isUSD) return;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+  let node;
+  while ((node = walker.nextNode())) {
+    const p = node.parentNode && node.parentNode.tagName;
+    if (p === "SCRIPT" || p === "STYLE" || p === "TEXTAREA" || p === "INPUT" || p === "OPTION") continue;
+    let txt = node.nodeValue;
+    let changed = false;
+    for (const [rx, rep] of rules) {
+      if (rx.test(txt)) { txt = txt.replace(rx, rep); changed = true; }
+    }
+    if (isUSD && (txt.includes("₹") || txt.includes(" Cr"))) {
+      txt = txt.replace(/₹\s*(-?\d+(?:\.\d+)?)\s*Cr/g, "$$$1M").replace(/₹/g, "$");
+      changed = true;
+    }
+    if (changed) node.nodeValue = txt;
+  }
+}
+
+function fmtMoney(v) { return s.currency === "USD" ? `$${v}M` : `₹${v} Cr`; }
 
 function applyMode() {
   if (s.mode === "hard") { s.tax = 35; s.cash = 35; }
@@ -2805,10 +2909,10 @@ function applyMode() {
 }
 
 function updateHUD() {
-  document.getElementById("k-rev").textContent = `₹${s.totRev} Cr`;
-  document.getElementById("k-exp").textContent = `₹${s.totExp} Cr`;
-  document.getElementById("k-prof").textContent = `₹${s.profit} Cr`;
-  document.getElementById("k-cash").textContent = `Cash: ₹${s.cash} Cr`;
+  document.getElementById("k-rev").textContent = fmtMoney(s.totRev);
+  document.getElementById("k-exp").textContent = fmtMoney(s.totExp);
+  document.getElementById("k-prof").textContent = fmtMoney(s.profit);
+  document.getElementById("k-cash").textContent = `Cash: ${fmtMoney(s.cash)}`;
   document.getElementById("k-tax").textContent = `${s.tax}%`;
   document.getElementById("k-tax").style.color = s.tax >= 35 ? "var(--crimson)" : s.tax <= 10 ? "var(--emerald)" : "var(--navy)";
   document.getElementById("k-qual").textContent = `${s.qual}%`;
@@ -3431,13 +3535,14 @@ function render() {
             &bull; <strong>Capacity &amp; Growth:</strong> Follow-Up Load eats capacity (at 25% load, 10 base delivers 7). Base capacity grows: <strong>10 (W1–W3) → 12 (W4–W5)</strong>.<br>
             &bull; <strong>Overload &amp; Trust:</strong> Missed orders carry forward, raise Follow-Up Load, and hurt Credibility. Credibility moves both your price and incoming demand.<br>
             &bull; <strong>Delayed Time:</strong> Some choices cost money now and pay later. Others feel good now and hurt weeks afterwards.<br>&bull; <strong>High-Performance Score:</strong> Financial Health 30%, Customer &amp; Market 25%, People &amp; Culture 25%, Future &amp; Ecosystem 20%.<br>
-            &bull; <strong>Weekly Timer &amp; Pause:</strong> <strong>5 min (W1–2) → 4.5 min (W3–5) → 4 min (W6–10)</strong> to decide each week + <strong>90 seconds</strong> to review your Weekly Report (unanswered items use the pre-selected default). You may <strong>Pause up to 3 times</strong> during the simulation.
+            &bull; <strong>Weekly Timer &amp; Pause:</strong> <strong>5 min (W1–2) → 4.5 min (W3–5) → 4 min (W6–10)</strong> to decide each week + <strong>2 minutes</strong> to review your Weekly Report (unanswered items use the pre-selected default). You may <strong>Pause up to 3 times</strong> during the simulation.
           </div>
           <div class="setup-row">
             <div class="setup-field"><label>Your Name (Optional)</label><input type="text" placeholder="e.g., Manoj" value="${s.ceoName || ''}" oninput="s.ceoName=this.value.trim()"></div>
             <div class="setup-field"><label>Company Name (Optional)</label><input type="text" placeholder="e.g., Acme Industries" value="${s.companyName || ''}" oninput="s.companyName=this.value.trim()"></div>
-            <div class="setup-field"><label>Play Mode</label><select onchange="s.playMode=this.value;const tb=document.getElementById('team-setup-box');if(tb)tb.classList.toggle('hidden',this.value!=='team')"><option value="solo" ${s.playMode!=='team'?'selected':''}>👤 1-Player Mode (Solo CEO)</option><option value="team" ${s.playMode==='team'?'selected':''}>👥 Leadership Team Mode (2–4 Leaders)</option></select></div>
-            <div class="setup-field"><label>Your Industry</label><select onchange="s.industry=this.value"><option>Manufacturing &amp; Industrial</option><option>IT &amp; Professional Services</option><option>Consumer &amp; Retail</option><option>Multi-Business Group</option></select></div>
+            <div class="setup-field"><label>Play Mode</label><select onchange="s.playMode=this.value;const tb=document.getElementById('team-setup-box');if(tb)tb.classList.toggle('hidden',this.value!=='team')"><option value="solo" ${s.playMode!=='team'?'selected':''}>👤 1-Player Mode (Solo CEO)</option><option value="team" ${s.playMode==='team'?'selected':''}>👥 Leadership Team Mode (2–5 Leaders)</option></select></div>
+            <div class="setup-field"><label>Your Industry (Adapts Simulation)</label><select onchange="s.industry=this.value;saveProgress()"><option ${s.industry==='Manufacturing & Engineering'?'selected':''}>Manufacturing &amp; Engineering</option><option ${s.industry==='IT, SaaS & Technology'?'selected':''}>IT, SaaS &amp; Technology</option><option ${s.industry==='Professional Services & Consulting'?'selected':''}>Professional Services &amp; Consulting</option><option ${s.industry==='BFSI & Financial Services'?'selected':''}>BFSI &amp; Financial Services</option><option ${s.industry==='Healthcare & Pharma'?'selected':''}>Healthcare &amp; Pharma</option><option ${s.industry==='Retail, FMCG & Distribution'?'selected':''}>Retail, FMCG &amp; Distribution</option></select></div>
+            <div class="setup-field"><label>Currency</label><select onchange="s.currency=this.value;updateHUD();saveProgress()"><option value="INR" ${s.currency!=='USD'?'selected':''}>₹ Cr (India)</option><option value="USD" ${s.currency==='USD'?'selected':''}>$M (Global USD)</option></select></div>
             <div class="setup-field"><label>Difficulty Mode</label><select onchange="s.mode=this.value;applyMode();updateHUD()"><option value="standard">Standard CEO Mode</option><option value="hard">Boardroom Hard Mode (35% Follow-Up)</option></select></div>
           </div>
           <div id="team-setup-box" class="${s.playMode==='team'?'':'hidden'}" style="background:var(--subtle);border:1.5px solid #e5d1ab;border-left:4px solid #c89b3c;border-radius:10px;padding:12px 14px;margin-bottom:14px;font-size:0.86rem">
@@ -3445,7 +3550,7 @@ function render() {
             <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
               <input type="text" placeholder="Team Code (e.g., ACME2026)" value="${s.teamCode || ''}" oninput="s.teamCode=this.value.trim().toUpperCase()" style="padding:7px 10px;border:1.5px solid var(--border-strong);border-radius:8px;font-size:0.86rem;min-width:190px;background:#fff">
               <button type="button" class="btn-sec" style="padding:7px 12px;font-size:0.8rem" onclick="createTeamLink()">📋 Copy Team Invite Link</button>
-              <a href="room.html" class="btn-sec" style="padding:7px 12px;font-size:0.8rem;text-decoration:none;background:linear-gradient(135deg,#0b2545,#1d4ed8);color:#fff;border-color:#1e40af">🚀 Launch Live 4-Seat Boardroom &rarr;</a>
+              <a href="room.html" class="btn-sec" style="padding:7px 12px;font-size:0.8rem;text-decoration:none;background:linear-gradient(135deg,#0b2545,#1d4ed8);color:#fff;border-color:#1e40af">🚀 Launch Live 5-Seat Boardroom &rarr;</a>
             </div>
             <div style="color:var(--muted);font-size:0.78rem;margin-top:5px">In Team Mode, each week's 5 decisions are tagged by Executive Seat (CEO, Operations, People/Quality, Sales) for live boardroom debate — or share the invite link so each leader plays on their own device!</div>
           </div>
@@ -3504,6 +3609,7 @@ function render() {
       <div class="logic-list">${r.logic.filter(l => !l.isDelay).map(l => `<div class="logic-item ${l.cls}"><span class="imp-badge">${l.cls === 'good' ? '▲ STRENGTH' : '▼ FRICTION / COST'}</span><div><strong>${l.title}</strong><p>${l.text}</p>${chLinkHTML(l.ch)}</div></div>`).join("")}</div>
       <button class="btn-main" onclick="nextAfterReview()">${s.wk < 5 ? `Proceed to Week ${s.wk + 1} →` : "Open Final 5-Week Express Executive Debrief →"}</button>`;
     speakMonk(r.monk);
+    applyIndustrySkin(stage);
     startPhaseTimer("review");
     return;
   }
@@ -3817,6 +3923,7 @@ function render() {
     </div>
     <div class="lever-grid">${leversHTML}</div>
     <button class="btn-main" id="run-wk-btn" onclick="submitWeek(${salesOpp})">Run Week ${s.wk} → (0/5 reviewed — Defaults Selected)</button>`;
+  applyIndustrySkin(stage);
   startPhaseTimer("week");
 }
 
