@@ -3618,46 +3618,77 @@ function render() {
   if (s.phase === "review") {
     pill.textContent = `Week ${s.wk} Consequences`;
     const r = s.lastReview;
-    const taxPos = r.dTax <= 0, qualPos = r.dQual >= 0, brandPos = r.dBrand >= 0;
+    const decRows = r.logic.filter(l => !l.isDelay).map(l => {
+      const impM = l.text.match(/\[Dashboard Impact:\s*([^\]]+)\]/);
+      const impTxt = impM ? impM[1] : (l.cls === "good" ? "Positive Lift" : "Operational Drag");
+      const cleanTxt = l.text.replace(/\s*\[Dashboard Impact:[^\]]+\]/g, "").replace(/\s*🌊\s*4-Level Cascade:[^\n]+/g, "").trim();
+      const shortTxt = cleanTxt.length > 105 ? cleanTxt.slice(0, 102) + "…" : cleanTxt;
+      return `<tr>
+        <td style="padding:7px 9px;border-bottom:1px solid var(--border);white-space:nowrap"><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:0.7rem;font-weight:800;${l.cls === 'good' ? 'background:#ecfdf5;color:#047857;border:1px solid #a7f3d0' : 'background:#fef2f2;color:#b91c1c;border:1px solid #fecaca'}">${l.cls === 'good' ? '▲ Strength' : '▼ Friction'}</span></td>
+        <td style="padding:7px 9px;border-bottom:1px solid var(--border);font-weight:700;color:var(--navy);font-size:0.84rem">${l.title}</td>
+        <td style="padding:7px 9px;border-bottom:1px solid var(--border);font-weight:700;font-size:0.8rem;color:${l.cls === 'good' ? '#047857' : '#b91c1c'}">${impTxt}</td>
+        <td style="padding:7px 9px;border-bottom:1px solid var(--border);font-size:0.82rem;color:#334155">${shortTxt}</td>
+      </tr>`;
+    }).join("");
+    const delayItems = r.logic.filter(l => l.isDelay);
     stage.innerHTML = `
-      <h2>Week ${s.wk} Report</h2>
-      ${r.timedOut ? `<div style="background:var(--crimson-bg);border:1.5px solid var(--crimson-border);border-left:5px solid var(--crimson);border-radius:10px;padding:12px 16px;margin:10px 0 14px;font-size:0.92rem;color:var(--crimson);font-weight:700">⏱️ Time's Up — Week ${s.wk} closed automatically using your current selections (and default choices for any unanswered items).</div>` : ""}
-      <div class="monk-card">
-        <div class="monk-avatar"><img src="assets/cxo_monk.jpg" alt="The Monk"></div>
-        <div class="monk-body">
-          <div class="monk-head"><span>The Monk's Reflection</span><button class="monk-play" onclick="speakMonk(lastMonkText)">🔊 Replay Monk's Voice</button></div>
-          <div class="monk-quote">${r.monk.split("\n").map(l => `<p style="margin-bottom:6px">“${l.replace(/BUSYness/g, '<span style="color:#dc2626;font-weight:700">BUSY</span>ness')}”</p>`).join("")}</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+        <h2 style="margin:0">Week ${s.wk} Report</h2>
+        <span style="font-size:0.8rem;font-weight:700;color:var(--muted)">Follow-Up <strong>${s.tax}%</strong> (${r.dTax > 0 ? '+' : ''}${r.dTax}%) &bull; Competency <strong>${s.qual}%</strong> (${r.dQual > 0 ? '+' : ''}${r.dQual}%) &bull; Brand <strong>${s.brand}%</strong> (${r.dBrand > 0 ? '+' : ''}${r.dBrand}%) &bull; Reflection <strong>${s.ws}%</strong></span>
+      </div>
+      ${r.timedOut ? `<div style="background:var(--crimson-bg);border:1.5px solid var(--crimson-border);border-left:5px solid var(--crimson);border-radius:10px;padding:9px 14px;margin-bottom:10px;font-size:0.86rem;color:var(--crimson);font-weight:700">⏱️ Time's Up — Week ${s.wk} closed automatically using your current selections (and defaults for unanswered items).</div>` : ""}
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;margin-bottom:12px">
+        <div style="background:linear-gradient(135deg,#0b2545,#173b6e);color:#fff;border-radius:12px;padding:12px 16px;display:flex;flex-direction:column;justify-content:space-between">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+            <div>
+              <div style="font-size:0.68rem;text-transform:uppercase;color:#93c5fd;font-weight:700">Net Profit This Week (${r.pctMax}% of ₹${r.maxPossible} Cr Max)</div>
+              <div style="font-family:var(--serif);font-size:1.4rem;font-weight:700;color:#fff">₹${r.wkProfit} Cr <span style="font-size:0.8rem;font-weight:500;color:#e2e8f0">(Rev ₹${r.wkRev} Cr − Exp ₹${r.wkExp} Cr)</span></div>
+            </div>
+            <div style="text-align:right;font-size:0.8rem;color:#fde68a;font-weight:700">${r.delivered} / ${r.demand} Delivered</div>
+          </div>
+          <div style="margin-top:8px;background:${r.missedSalesOpp > 0 ? 'rgba(220,38,38,0.22)' : 'rgba(5,150,105,0.25)'};border:1px solid ${r.missedSalesOpp > 0 ? 'rgba(248,113,113,0.5)' : 'rgba(110,231,183,0.5)'};border-radius:7px;padding:5px 10px;font-size:0.76rem;color:${r.missedSalesOpp > 0 ? '#fecaca' : '#d1fae5'};font-weight:700;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+            <span>📉 Missed Opportunity: ${r.missedSalesOpp} Orders (~₹${Math.round(r.missedSalesOpp * 5)} Cr)</span>
+            <span>Max Opp: ${r.maxSalesOpp}</span>
+          </div>
         </div>
-      </div>
-      <div class="max-bar">
-        <div><div style="font-size:0.72rem;text-transform:uppercase;color:#93c5fd;font-weight:700">Week ${s.wk} Accomplishment vs. Maximum Possible</div><strong>Net Profit: ₹${r.wkProfit} Cr</strong> <span style="color:#e2e8f0">(Rev: ₹${r.wkRev} Cr − Exp: ₹${r.wkExp} Cr) &bull; ${r.pctMax}% of ₹${r.maxPossible} Cr Max</span></div>
-        <div style="text-align:right;font-size:0.86rem;color:#fde68a;font-weight:700">${r.delivered} / ${r.demand} Orders Delivered</div>
-      </div>
-      <div style="background:${r.missedSalesOpp > 0 ? 'linear-gradient(135deg,#fef2f2,#fffbeb)' : 'var(--emerald-bg)'};border:1.5px solid ${r.missedSalesOpp > 0 ? '#f87171' : 'var(--emerald-border)'};border-left:5px solid ${r.missedSalesOpp > 0 ? '#dc2626' : 'var(--emerald)'};border-radius:12px;padding:12px 16px;margin:-6px 0 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-        <div style="font-size:0.9rem;font-weight:800;color:${r.missedSalesOpp > 0 ? '#b91c1c' : '#047857'}">📉 Missed Sales Opportunity: ${r.missedSalesOpp} Orders <span style="font-weight:600">(~₹${Math.round(r.missedSalesOpp * 5)} Cr Potential Revenue Uncaptured)</span></div>
-        <div style="font-size:0.82rem;font-weight:700;color:var(--navy)">Max Sales Opportunity: <strong>${r.maxSalesOpp}</strong> &bull; Delivered: <strong>${r.delivered}</strong></div>
+        <div style="background:var(--subtle);border:1.5px solid #e5d1ab;border-left:4px solid var(--gold);border-radius:12px;padding:10px 14px;display:flex;gap:10px;align-items:center">
+          <img src="assets/cxo_monk.jpg" alt="The Monk" style="width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);flex-shrink:0">
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px"><span style="font-size:0.7rem;font-weight:800;text-transform:uppercase;color:#9a6b16;letter-spacing:0.06em">The Monk's Reflection</span><button class="monk-play" style="padding:3px 9px;font-size:0.72rem" onclick="speakMonk(lastMonkText)">🔊 Replay</button></div>
+            <div style="font-size:0.82rem;color:#334155;font-style:italic;line-height:1.4">“${r.monk.split("\n")[0].replace(/BUSYness/g, '<span style="color:#dc2626;font-weight:700">BUSY</span>ness')}”</div>
+          </div>
+        </div>
       </div>
       ${buildFlowPipelineHTML()}
-      ${buildChainBar()}
-      ${buildBalancedScorecardHTML()}
-      ${buildChartsHTML()}
-      ${r.dashReport ? `<div style="background:var(--subtle);border:1.5px solid var(--border-strong);border-left:5px solid var(--navy);border-radius:14px;padding:16px 20px;margin:18px 0">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
-          <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:0.09em;color:var(--navy)">📊 Weekly Executive Report</div>
-          <button class="btn-sec" style="padding:5px 12px;font-size:0.78rem" onclick="const el=document.getElementById('wk-rep-full');const open=!el.classList.toggle('hidden');this.textContent=open?'Show Less ▴':'Know More — View Full Weekly Report ▾'">Know More — View Full Weekly Report ▾</button>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;border-bottom:1.5px solid var(--border);padding-bottom:8px;margin:12px 0 10px">
+        <button id="rtab-btn-dec" class="btn-sec" style="padding:7px 14px;font-size:0.82rem;background:var(--navy);color:#fff;border-color:var(--navy)" onclick="switchRevTab('dec')">⚡ Decisions &amp; Impact</button>
+        <button id="rtab-btn-charts" class="btn-sec" style="padding:7px 14px;font-size:0.82rem" onclick="switchRevTab('charts')">📊 2×2 Charts &amp; 4-Pillar Scorecard</button>
+        <button id="rtab-btn-rep" class="btn-sec" style="padding:7px 14px;font-size:0.82rem" onclick="switchRevTab('rep')">📋 Full Executive Report &amp; Chain</button>
+      </div>
+      <div id="rtab-dec">
+        <div style="overflow-x:auto;border:1px solid var(--border);border-radius:10px;background:#fff">
+          <table style="width:100%;border-collapse:collapse">
+            <thead><tr style="background:var(--subtle)"><th style="text-align:left;padding:7px 9px;font-size:0.7rem;text-transform:uppercase;color:var(--navy);border-bottom:1.5px solid var(--border)">Outcome</th><th style="text-align:left;padding:7px 9px;font-size:0.7rem;text-transform:uppercase;color:var(--navy);border-bottom:1.5px solid var(--border)">Decision Made</th><th style="text-align:left;padding:7px 9px;font-size:0.7rem;text-transform:uppercase;color:var(--navy);border-bottom:1.5px solid var(--border)">Score Impact</th><th style="text-align:left;padding:7px 9px;font-size:0.7rem;text-transform:uppercase;color:var(--navy);border-bottom:1.5px solid var(--border)">Key Takeaway</th></tr></thead>
+            <tbody>${decRows}</tbody>
+          </table>
         </div>
-        <div style="font-size:0.9rem;line-height:1.5;color:var(--text)">
-          <strong>Net Profit ₹${r.wkProfit} Cr</strong> (${r.delivered}/${r.demand} orders delivered) &bull; Follow-Up <strong>${s.tax}%</strong> (${r.dTax > 0 ? '+' : ''}${r.dTax}%) &bull; Quality <strong>${s.qual}%</strong> (${r.dQual > 0 ? '+' : ''}${r.dQual}%) &bull; Credibility <strong>${s.brand}%</strong> (${r.dBrand > 0 ? '+' : ''}${r.dBrand}%) &bull; Reflection Space <strong>${s.ws}%</strong>.
+        <div style="margin-top:9px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:7px 12px;font-size:0.78rem;color:#1e3a8a;font-weight:600;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
+          <span>🌊 <strong>4-Level Cascade:</strong> Week ${s.wk} choices ripple across Weeks ${Math.min(10, s.wk + 1)}–${Math.min(10, s.wk + 3)} (Operational → Client → Market &amp; Culture → P&amp;L).</span>
+          ${delayItems.length ? `<span style="color:#92400e"><strong>Arrived This Week:</strong> ${delayItems.map(d => d.title).join(" • ")}</span>` : ""}
         </div>
-        <div id="wk-rep-full" class="dash-report-grid hidden" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px">${r.dashReport.map((item, idx) => `<div style="${idx === 0 ? 'grid-column:1 / -1;' : ''}background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:11px 14px;font-size:0.9rem;line-height:1.5"><strong style="color:var(--navy)">${item.k}:</strong> ${item.why} <span style="color:var(--sapphire);font-weight:600">→ Future Impact:</span> ${item.future}</div>`).join("")}</div>
-      </div>` : ""}
-      ${r.logic.some(l => l.isDelay) ? `<div style="background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1.5px solid #f59e0b;border-left:5px solid #b45309;border-radius:12px;padding:13px 16px;margin:14px 0">
-        <div style="font-size:0.75rem;font-weight:800;text-transform:uppercase;letter-spacing:0.09em;color:#92400e;margin-bottom:6px">🌊 Delayed Ripple From Your Earlier Decisions</div>
-        ${r.logic.filter(l => l.isDelay).map(l => `<div style="font-size:0.9rem;margin-bottom:4px"><strong>${l.title}:</strong> ${l.text} ${chLinkHTML(l.ch)}</div>`).join("")}
-      </div>` : ""}
-      <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:0.09em;color:var(--navy);margin:14px 0 8px">🧭 Decision Breakdown</div>
-      <div class="logic-list">${r.logic.filter(l => !l.isDelay).map(l => `<div class="logic-item ${l.cls}"><span class="imp-badge">${l.cls === 'good' ? '▲ STRENGTH' : '▼ FRICTION / COST'}</span><div><strong>${l.title}</strong><p>${l.text}</p>${chLinkHTML(l.ch)}</div></div>`).join("")}</div>
-      <button class="btn-main" onclick="nextAfterReview()">${s.wk < 10 ? `Proceed to Week ${s.wk + 1} →` : "Open Final 10-Week Executive Debrief →"}</button>`;
+      </div>
+      <div id="rtab-charts" class="hidden">
+        ${buildChartsHTML()}
+      </div>
+      <div id="rtab-rep" class="hidden">
+        ${buildChainBar()}
+        ${r.dashReport ? `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin:10px 0">${r.dashReport.map(item => `<div style="background:var(--subtle);border:1px solid var(--border);border-radius:10px;padding:10px 13px;font-size:0.86rem;line-height:1.45"><strong style="color:var(--navy)">${item.k}:</strong> ${item.why} <span style="color:var(--sapphire);font-weight:600">→ Future:</span> ${item.future}</div>`).join("")}</div>` : ""}
+        ${delayItems.length ? `<div style="background:#fffbeb;border:1px solid #f59e0b;border-radius:10px;padding:10px 14px;margin-top:8px;font-size:0.84rem"><strong style="color:#92400e">🌊 Delayed Ripples Arrived This Week:</strong> ${delayItems.map(l => `<div style="margin-top:3px"><strong>${l.title}:</strong> ${l.text}</div>`).join("")}</div>` : ""}
+      </div>
+      <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+        <span style="font-size:0.8rem;color:var(--muted)">💡 Switch tabs above anytime to inspect 2×2 charts or the 4-Pillar Scorecard.</span>
+        <button class="btn-main" style="width:auto;min-width:240px;padding:12px 24px" onclick="nextAfterReview()">${s.wk < 10 ? `Proceed to Week ${s.wk + 1} →` : "Open Final 10-Week Executive Debrief →"}</button>
+      </div>`;
     speakMonk(r.monk);
     applyIndustrySkin(stage);
     startPhaseTimer("review");
@@ -4347,6 +4378,19 @@ function validateAndStart() {
   s.ceoName = nm; s.email = em; s.phone = ph;
   try { localStorage.setItem("kb_player_email", em); localStorage.setItem("kb_player_name", nm); localStorage.setItem("kb_player_phone", ph); } catch (e) {}
   startWeek(1);
+}
+
+function switchRevTab(tab) {
+  ["dec", "charts", "rep"].forEach(k => {
+    const p = document.getElementById("rtab-" + k);
+    const b = document.getElementById("rtab-btn-" + k);
+    if (p) p.classList.toggle("hidden", k !== tab);
+    if (b) {
+      b.style.background = k === tab ? "var(--navy)" : "";
+      b.style.color = k === tab ? "#fff" : "";
+      b.style.borderColor = k === tab ? "var(--navy)" : "";
+    }
+  });
 }
 
 function startWeek(n) { sfxClick(); s.wk = n; s.phase = "week"; saveProgress(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
