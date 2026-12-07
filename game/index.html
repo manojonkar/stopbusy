@@ -3518,10 +3518,10 @@ function render() {
           </div>
           <div id="returning-banner" class="hidden" style="background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1.5px solid #d97706;border-left:5px solid #b45309;border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:0.88rem;color:#78350f"></div>
           <div class="setup-row">
-            <div class="setup-field"><label>Full Name <span style="color:#dc2626">*</span></label><input type="text" id="inp-name" required placeholder="e.g., Manoj Onkar" value="${s.ceoName || ''}" oninput="s.ceoName=this.value.trim()"></div>
-            <div class="setup-field"><label>Email ID <span style="color:#dc2626">*</span></label><input type="email" id="inp-email" required placeholder="e.g., manoj@company.com" value="${s.email || ''}" oninput="s.email=this.value.trim()" onblur="checkReturningPlayer(this.value.trim())"></div>
-            <div class="setup-field"><label>Phone / WhatsApp <span style="color:#dc2626">*</span></label><input type="tel" id="inp-phone" required placeholder="e.g., +91 98200 00000" value="${s.phone || ''}" oninput="s.phone=this.value.trim()"></div>
-            <div class="setup-field"><label>Company Name (Optional)</label><input type="text" placeholder="e.g., Acme Industries" value="${s.companyName || ''}" oninput="s.companyName=this.value.trim()"></div>
+            <div class="setup-field"><label>Full Name <span style="color:#dc2626">*</span></label><input type="text" id="inp-name" required placeholder="e.g., Manoj Onkar" value="${s.ceoName || ''}" oninput="s.ceoName=this.value.trim();document.getElementById('reg-err')?.classList.add('hidden')" onchange="s.ceoName=this.value.trim()"></div>
+            <div class="setup-field"><label>Email ID <span style="color:#dc2626">*</span></label><input type="email" id="inp-email" required placeholder="e.g., manoj@company.com" value="${s.email || ''}" oninput="s.email=this.value.trim();document.getElementById('reg-err')?.classList.add('hidden')" onchange="s.email=this.value.trim()" onblur="checkReturningPlayer(this.value.trim())"></div>
+            <div class="setup-field"><label>Phone / WhatsApp <span style="color:#dc2626">*</span></label><input type="tel" id="inp-phone" required placeholder="e.g., +91 98200 00000" value="${s.phone || ''}" oninput="s.phone=this.value.trim();document.getElementById('reg-err')?.classList.add('hidden')" onchange="s.phone=this.value.trim()"></div>
+            <div class="setup-field"><label>Company Name</label><input type="text" placeholder="e.g., Acme Industries" value="${s.companyName || ''}" oninput="s.companyName=this.value.trim()"></div>
             <div class="setup-field"><label>Play Mode</label><select onchange="s.playMode=this.value;const tb=document.getElementById('team-setup-box');if(tb)tb.classList.toggle('hidden',this.value!=='team')"><option value="solo" ${s.playMode!=='team'?'selected':''}>👤 1-Player Mode (Solo CEO)</option><option value="team" ${s.playMode==='team'?'selected':''}>👥 Leadership Team Mode (2–5 Leaders)</option></select></div>
             <div class="setup-field"><label>Your Industry (Adapts Simulation)</label><select onchange="s.industry=this.value;saveProgress()"><option ${s.industry==='Manufacturing & Engineering'?'selected':''}>Manufacturing &amp; Engineering</option><option ${s.industry==='IT, SaaS & Technology'?'selected':''}>IT, SaaS &amp; Technology</option><option ${s.industry==='Professional Services & Consulting'?'selected':''}>Professional Services &amp; Consulting</option><option ${s.industry==='BFSI & Financial Services'?'selected':''}>BFSI &amp; Financial Services</option><option ${s.industry==='Hospitals & Healthcare'?'selected':''}>Hospitals &amp; Healthcare</option><option ${s.industry==='Higher Education & Institutions'?'selected':''}>Higher Education &amp; Institutions</option><option ${s.industry==='Hospitality, Travel & Hotels'?'selected':''}>Hospitality, Travel &amp; Hotels</option><option ${s.industry==='Retail, FMCG & Distribution'?'selected':''}>Retail, FMCG &amp; Distribution</option></select></div>
             <div class="setup-field"><label>Currency</label><select onchange="s.currency=this.value;updateHUD();saveProgress()"><option value="INR" ${s.currency!=='USD'?'selected':''}>₹ Cr (India)</option><option value="USD" ${s.currency==='USD'?'selected':''}>$M (Global USD)</option></select></div>
@@ -4228,9 +4228,9 @@ async function checkReturningPlayer(email) {
 }
 
 function validateAndStart() {
-  const nm = String(s.ceoName || (document.getElementById("inp-name") || {}).value || "").trim();
-  const em = String(s.email || (document.getElementById("inp-email") || {}).value || "").trim().toLowerCase();
-  const ph = String(s.phone || (document.getElementById("inp-phone") || {}).value || "").trim();
+  const nm = String((document.getElementById("inp-name") || {}).value || s.ceoName || "").trim();
+  const em = String((document.getElementById("inp-email") || {}).value || s.email || "").trim().toLowerCase();
+  const ph = String((document.getElementById("inp-phone") || {}).value || s.phone || "").trim();
   const digits = ph.replace(/\D/g, "");
   const errEl = document.getElementById("reg-err");
   const showErr = msg => { if (errEl) { errEl.textContent = msg; errEl.classList.remove("hidden"); } else alert(msg); };
