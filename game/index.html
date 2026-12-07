@@ -3968,7 +3968,7 @@ function submitWeek(salesOpp = 10, isAutoTimeout = false) {
   const monkLines = [];
   if (arrivedDelays.length) {
     const d0 = arrivedDelays[0];
-    const fromWk = (d0.title.match(/W(\d+)/) || [])[1];
+    const fromWk = d0.fromWk || ((d0.title || "").match(/W(\d+)/) || [])[1];
     const isGoodDelay = !((d0.deltaQual || 0) < 0 || (d0.deltaBrand || 0) < 0 || (d0.deltaTax || 0) > 0);
     monkLines.push(isGoodDelay
       ? `An echo from your disciplined Week ${fromWk || "earlier"} decision arrived today, my friend—what you planted in patience is now bearing fruit.`
