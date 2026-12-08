@@ -3608,8 +3608,17 @@ function render() {
           </div>
         </div>
         <div style="text-align:center">
-          <img class="hero-cover" src="assets/book-cover.jpg" alt="Kill BUSYness Book Cover">
-          <div style="margin-top:10px;font-size:0.84rem;color:var(--muted);font-weight:600">Based on <em>Kill BUSYness</em> by Manoj Onkar</div>
+          <div style="background:#0b2545;border:2px solid #c89b3c;border-radius:14px;overflow:hidden;box-shadow:0 12px 32px rgba(11,37,69,0.22);margin-bottom:14px">
+            <div style="background:linear-gradient(90deg,#0b2545,#163a6b);padding:7px 12px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(200,155,60,0.4)">
+              <span style="font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:#fde68a">🎬 Executive Welcome Briefing (35s)</span>
+              <span style="font-size:0.68rem;color:#93c5fd;font-weight:700">HD • Sound On</span>
+            </div>
+            <video controls preload="metadata" poster="assets/welcome_poster.jpg" style="width:100%;display:block;max-height:230px;background:#0b2545">
+              <source src="assets/welcome_video.mp4" type="video/mp4">
+            </video>
+          </div>
+          <img class="hero-cover" src="assets/book-cover.jpg" alt="Kill BUSYness Book Cover" style="max-width:150px">
+          <div style="margin-top:8px;font-size:0.82rem;color:var(--muted);font-weight:600">Based on <em>Kill BUSYness</em> by Manoj Onkar</div>
         </div>
       </div>`;
     return;
@@ -3685,6 +3694,7 @@ function render() {
         ${r.dashReport ? `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin:10px 0">${r.dashReport.map(item => `<div style="background:var(--subtle);border:1px solid var(--border);border-radius:10px;padding:10px 13px;font-size:0.86rem;line-height:1.45"><strong style="color:var(--navy)">${item.k}:</strong> ${item.why} <span style="color:var(--sapphire);font-weight:600">→ Future:</span> ${item.future}</div>`).join("")}</div>` : ""}
         ${delayItems.length ? `<div style="background:#fffbeb;border:1px solid #f59e0b;border-radius:10px;padding:10px 14px;margin-top:8px;font-size:0.84rem"><strong style="color:#92400e">🌊 Delayed Ripples Arrived This Week:</strong> ${delayItems.map(l => `<div style="margin-top:3px"><strong>${l.title}:</strong> ${l.text}</div>`).join("")}</div>` : ""}
       </div>
+      ${getEngagementCardHTML(r)}
       <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
         <span style="font-size:0.8rem;color:var(--muted)">💡 Switch tabs above anytime to inspect 2×2 charts or the 4-Pillar Scorecard.</span>
         <button class="btn-main" style="width:auto;min-width:240px;padding:12px 24px" onclick="nextAfterReview()">${s.wk < 5 ? `Proceed to Week ${s.wk + 1} →` : "Open Final 5-Week Express Executive Debrief →"}</button>
@@ -3997,8 +4007,10 @@ function render() {
     }
   }).join("");
 
+  const myPromise = (s.wkCommitments && s.wkCommitments[s.wk]) ? `<div style="background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1.5px solid #d97706;border-left:5px solid #b45309;border-radius:10px;padding:8px 14px;margin-bottom:10px;font-size:0.86rem;color:#78350f">🧭 <strong>Your Promise for Week ${s.wk}:</strong> “${s.wkCommitments[s.wk].replace(/</g,'&lt;')}”</div>` : "";
   stage.innerHTML = `
     <h2>Week ${s.wk} of 5</h2>
+    ${myPromise}
     <div class="brief-box">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px">
         <span class="brief-lbl" style="margin-bottom:0">Executive Briefing</span>
@@ -4378,6 +4390,71 @@ function validateAndStart() {
   s.ceoName = nm; s.email = em; s.phone = ph;
   try { localStorage.setItem("kb_player_email", em); localStorage.setItem("kb_player_name", nm); localStorage.setItem("kb_player_phone", ph); } catch (e) {}
   startWeek(1);
+}
+
+const NEXT_WK_TEASERS = {
+  1: "New hires are arriving, a tempting low-margin custom bid is on the table, and a rival is trying to poach your best leads.",
+  2: "Silos are cracking open — Sales and Production are clashing, and an urgent operational audit is closing in.",
+  3: "Your expanded capacity opens, but ₹12 Cr in receivables just got delayed 45 days and a client crisis hits your desk.",
+  4: "Mid-term checkpoint: a brilliant senior leader is becoming a bottleneck, and strategy keeps getting crowded out by busywork.",
+  5: "Brace for impact: a key supplier is about to default, and a rival is launching an aggressive 20% price war.",
+  6: "AI disruption is cutting industry turnaround time by 40% — yesterday's habits will not carry tomorrow's scale.",
+  7: "A lucrative offer with ethical strings attached tests your integrity, while a veteran leader resists modernization.",
+  8: "Peak Board pressure: you're being pushed to over-commit at 110% capacity amidst a market storm. Will you hold your nerve?",
+  9: "The Final Test: you step away for a 3-week sabbatical. Will your organization thrive without you — or fall back into chasing?"
+};
+
+function getEngagementCardHTML(r) {
+  const badges = [];
+  if (r.delivered === r.demand && r.demand > 0) badges.push("🏅 100% On-Time Delivery");
+  if (s.profit >= 250) badges.push("👑 ₹250 Cr+ Profit Master");
+  else if (s.profit >= 100) badges.push("💰 ₹100 Cr+ Profit Club");
+  if (s.tax === 0) badges.push("⚡ Zero-Follow-Up Culture");
+  if (s.brand >= 90) badges.push("🌟 Trusted Market Leader (90%+)");
+  if (s.wk >= 6 && s.profit > 0) badges.push("🛡️ Storm Survivor");
+
+  const goods = r.logic.filter(l => !l.isDelay && l.cls === "good");
+  const brightSpot = goods.length
+    ? `You nailed <strong>${goods[0].title.split(":")[0]}</strong>${goods.length > 1 ? ` (+${goods.length - 1} more strong call${goods.length > 2 ? 's' : ''})` : ""}.`
+    : (r.delivered > 0 ? `You kept revenue flowing (${fmtMoney(r.wkRev)}) — and now you have full clarity on where the friction came from.` : "You have a clean slate to turn operations around next week.");
+
+  const comeback = s.tax >= 30
+    ? `Cut Follow-Up Load next week and match intake to capacity — you can unlock +${fmtMoney(20)} to +${fmtMoney(35)} in Week ${s.wk + 1}!`
+    : (r.missedSalesOpp > 2
+      ? `Your systems are getting stronger — push Brand Credibility higher to capture those ${r.missedSalesOpp} extra orders next week!`
+      : `Keep this rhythm going in Week ${s.wk + 1} — your 4-level cascade is compounding directly into Net Profit!`);
+
+  const teaser = NEXT_WK_TEASERS[s.wk] || "";
+  const savedC = (s.wkCommitments && s.wkCommitments[s.wk + 1]) || "";
+  const chips = [
+    "Protect capacity — zero overload",
+    "Eliminate chasing — build ownership",
+    "Invest in competency & quality"
+  ];
+
+  return `
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin:12px 0">
+      <div style="background:linear-gradient(135deg,#ecfdf5,#f0fdf4);border:1.5px solid #a7f3d0;border-left:4px solid #059669;border-radius:10px;padding:10px 13px;font-size:0.82rem">
+        ${badges.length ? `<div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px">${badges.map(b => `<span style="background:#059669;color:#fff;padding:2px 8px;border-radius:999px;font-size:0.7rem;font-weight:800">${b}</span>`).join("")}</div>` : ""}
+        <div style="color:#065f46;margin-bottom:4px"><strong>🌟 Your Bright Spot:</strong> ${brightSpot}</div>
+        <div style="color:#0f172a"><strong>🎯 Next-Week Move:</strong> ${comeback}</div>
+      </div>
+      ${s.wk < 5 ? `<div style="background:linear-gradient(135deg,#0b2545,#1e3a8a);color:#fff;border:1.5px solid #f59e0b;border-radius:10px;padding:10px 14px;font-size:0.82rem">
+        <div style="font-size:0.68rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:#fde68a;margin-bottom:3px">🎬 Coming Up in Week ${s.wk + 1}</div>
+        <div style="color:#f8fafc;line-height:1.4;margin-bottom:8px">“${teaser}”</div>
+        <div style="font-size:0.72rem;font-weight:700;color:#93c5fd;margin-bottom:4px">✍️ My 1 Focus for Week ${s.wk + 1} (carried into next week):</div>
+        <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px">${chips.map(c => `<button type="button" onclick="setWkCommit(${s.wk + 1}, '${c.replace(/'/g, "\\'")}')" style="background:rgba(255,255,255,0.14);color:#fde68a;border:1px solid rgba(253,230,138,0.4);border-radius:999px;padding:2px 8px;font-size:0.7rem;font-weight:700;cursor:pointer">${c}</button>`).join("")}</div>
+        <input id="wk-commit-inp" type="text" placeholder="Or type your 1-line focus for Week ${s.wk + 1}..." value="${savedC.replace(/"/g, '&quot;')}" oninput="setWkCommit(${s.wk + 1}, this.value)" style="width:100%;padding:6px 9px;border-radius:7px;border:1px solid rgba(255,255,255,0.28);background:rgba(255,255,255,0.95);color:#0f172a;font-size:0.8rem">
+      </div>` : ""}
+    </div>`;
+}
+
+function setWkCommit(nextWk, val) {
+  if (!s.wkCommitments) s.wkCommitments = {};
+  s.wkCommitments[nextWk] = String(val || "").trim();
+  const inpEl = document.getElementById("wk-commit-inp");
+  if (inpEl && inpEl.value !== val) inpEl.value = val;
+  saveProgress();
 }
 
 function switchRevTab(tab) {
