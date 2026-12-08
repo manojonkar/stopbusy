@@ -412,6 +412,8 @@ body:not([data-theme="dark"]) .global-portal-bar {
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
 <script src="assets/pack_higher_ed.js"></script>
+<script src="assets/pack_hospitals.js"></script>
+<script src="assets/pack_hospitality.js"></script>
 </head>
 <body>
 
@@ -2943,7 +2945,12 @@ function applyIndustrySkin(root) {
   }
 }
 
-function getWeeks() { return (s.industry === "Higher Education & Institutions" && typeof WEEKS_HIGHER_ED !== "undefined") ? WEEKS_HIGHER_ED : WEEKS; }
+function getWeeks() {
+  if (s.industry === "Higher Education & Institutions" && typeof WEEKS_HIGHER_ED !== "undefined") return WEEKS_HIGHER_ED;
+  if (s.industry === "Hospitals & Healthcare" && typeof WEEKS_HOSPITALS !== "undefined") return WEEKS_HOSPITALS;
+  if (s.industry === "Hospitality, Travel & Hotels" && typeof WEEKS_HOSPITALITY !== "undefined") return WEEKS_HOSPITALITY;
+  return WEEKS;
+}
 
 function fmtMoney(v) { return s.currency === "USD" ? `$${v}M` : `₹${v} Cr`; }
 
