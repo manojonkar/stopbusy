@@ -4008,9 +4008,16 @@ function render() {
   }).join("");
 
   const myPromise = (s.wkCommitments && s.wkCommitments[s.wk]) ? `<div style="background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1.5px solid #d97706;border-left:5px solid #b45309;border-radius:10px;padding:8px 14px;margin-bottom:10px;font-size:0.86rem;color:#78350f">🧭 <strong>Your Promise for Week ${s.wk}:</strong> “${s.wkCommitments[s.wk].replace(/</g,'&lt;')}”</div>` : "";
+  const ACT_VIDS = {
+    4: { src: "assets/act_w4_video.mp4", poster: "assets/act_w4_video_poster.jpg", title: "🎬 Act II Briefing — Scale & The Cash Crunch (15s)" },
+    7: { src: "assets/act_w7_video.mp4", poster: "assets/act_w7_video_poster.jpg", title: "🎬 Act III Briefing — AI Disruption & Scaling Excellence (15s)" },
+    10: { src: "assets/act_w10_video.mp4", poster: "assets/act_w10_video_poster.jpg", title: "🎬 The Finale — The 3-Week Sabbatical Test (15s)" }
+  };
+  const actVid = ACT_VIDS[s.wk] ? `<div style="background:#0b2545;border:2px solid #c89b3c;border-radius:12px;overflow:hidden;margin-bottom:12px;max-width:560px"><div style="padding:6px 12px;font-size:0.74rem;font-weight:800;color:#fde68a;display:flex;justify-content:space-between;align-items:center"><span>${ACT_VIDS[s.wk].title}</span><span style="color:#93c5fd">Manoj Onkar</span></div><video controls preload="metadata" poster="${ACT_VIDS[s.wk].poster}" style="width:100%;display:block;max-height:240px;background:#0b2545"><source src="${ACT_VIDS[s.wk].src}" type="video/mp4"></video></div>` : "";
   stage.innerHTML = `
     <h2>Week ${s.wk} of 10</h2>
     ${myPromise}
+    ${actVid}
     <div class="brief-box">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px">
         <span class="brief-lbl" style="margin-bottom:0">Executive Briefing</span>
