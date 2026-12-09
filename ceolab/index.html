@@ -414,6 +414,10 @@ body:not([data-theme="dark"]) .global-portal-bar {
 <script src="assets/pack_higher_ed.js"></script>
 <script src="assets/pack_hospitals.js"></script>
 <script src="assets/pack_hospitality.js"></script>
+<script src="assets/pack_it_saas.js"></script>
+<script src="assets/pack_bfsi.js"></script>
+<script src="assets/pack_services.js"></script>
+<script src="assets/pack_retail.js"></script>
 </head>
 <body>
 
@@ -2949,6 +2953,10 @@ function getWeeks() {
   if (s.industry === "Higher Education & Institutions" && typeof WEEKS_HIGHER_ED !== "undefined") return WEEKS_HIGHER_ED;
   if (s.industry === "Hospitals & Healthcare" && typeof WEEKS_HOSPITALS !== "undefined") return WEEKS_HOSPITALS;
   if (s.industry === "Hospitality, Travel & Hotels" && typeof WEEKS_HOSPITALITY !== "undefined") return WEEKS_HOSPITALITY;
+  if (s.industry === "IT, SaaS & Technology" && typeof WEEKS_IT_SAAS !== "undefined") return WEEKS_IT_SAAS;
+  if (s.industry === "BFSI & Financial Services" && typeof WEEKS_BFSI !== "undefined") return WEEKS_BFSI;
+  if (s.industry === "Professional Services & Consulting" && typeof WEEKS_SERVICES !== "undefined") return WEEKS_SERVICES;
+  if (s.industry === "Retail, FMCG & Distribution" && typeof WEEKS_RETAIL !== "undefined") return WEEKS_RETAIL;
   return WEEKS;
 }
 
