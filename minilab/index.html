@@ -599,7 +599,9 @@ function stopStudioAudio() {
   if (currentStudioAudio) { try { currentStudioAudio.pause(); currentStudioAudio.currentTime = 0; } catch (e) {} currentStudioAudio = null; }
   if (window.speechSynthesis) window.speechSynthesis.cancel();
 }
-const AUDIO_BASE = (window.location.pathname.includes("/ceolab") || window.location.pathname.includes("/minilab")) ? "../game/assets/audio/" : "assets/audio/";
+const GH_MEDIA = "https://cdn.jsdelivr.net/gh/manojonkar/stopbusy@main/game/assets/";
+const MEDIA_BASE = window.location.protocol === "file:" ? "assets/" : GH_MEDIA;
+const AUDIO_BASE = MEDIA_BASE + "audio/";
 function playStudioMP3(file, onEnd) {
   stopStudioAudio();
   if (!soundOn) return;
@@ -3644,8 +3646,8 @@ function render() {
               <span style="font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:#fde68a">🎬 Executive Welcome Briefing (35s)</span>
               <span style="font-size:0.68rem;color:#93c5fd;font-weight:700">HD • Sound On</span>
             </div>
-            <video controls preload="metadata" poster="assets/welcome_poster.jpg" style="width:100%;display:block;max-height:230px;background:#0b2545">
-              <source src="assets/welcome_video.mp4" type="video/mp4">
+            <video controls preload="metadata" poster="${MEDIA_BASE}welcome_poster.jpg" style="width:100%;display:block;max-height:230px;background:#0b2545">
+              <source src="${MEDIA_BASE}welcome_video.mp4" type="video/mp4">
             </video>
           </div>
           <img class="hero-cover" src="assets/book-cover.jpg" alt="Kill BUSYness Book Cover" style="max-width:150px">
@@ -3980,9 +3982,9 @@ function render() {
 
   const myPromise = (s.wkCommitments && s.wkCommitments[s.wk]) ? `<div style="background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1.5px solid #d97706;border-left:5px solid #b45309;border-radius:10px;padding:8px 14px;margin-bottom:10px;font-size:0.86rem;color:#78350f">🧭 <strong>Your Promise for Week ${s.wk}:</strong> “${s.wkCommitments[s.wk].replace(/</g,'&lt;')}”</div>` : "";
   const ACT_VIDS = {
-    4: { src: "assets/act_w4_video.mp4", poster: "assets/act_w4_video_poster.jpg", title: "🎬 Act II Briefing — Scale & The Cash Crunch (21s)" },
-    7: { src: "assets/act_w7_video.mp4", poster: "assets/act_w7_video_poster.jpg", title: "🎬 Act III Briefing — AI Disruption & Scaling Excellence (21s)" },
-    10: { src: "assets/act_w10_video.mp4", poster: "assets/act_w10_video_poster.jpg", title: "🎬 The Finale — The 3-Week Sabbatical Test (18s)" }
+    4: { src: `${MEDIA_BASE}act_w4_video.mp4`, poster: `${MEDIA_BASE}act_w4_video_poster.jpg`, title: "🎬 Act II Briefing — Scale & The Cash Crunch (21s)" },
+    7: { src: `${MEDIA_BASE}act_w7_video.mp4`, poster: `${MEDIA_BASE}act_w7_video_poster.jpg`, title: "🎬 Act III Briefing — AI Disruption & Scaling Excellence (21s)" },
+    10: { src: `${MEDIA_BASE}act_w10_video.mp4`, poster: `${MEDIA_BASE}act_w10_video_poster.jpg`, title: "🎬 The Finale — The 3-Week Sabbatical Test (18s)" }
   };
   const actVid = ACT_VIDS[s.wk] ? `<div style="background:#0b2545;border:2px solid #c89b3c;border-radius:12px;overflow:hidden;margin-bottom:14px;max-width:560px"><div style="padding:6px 12px;font-size:0.74rem;font-weight:800;color:#fde68a;display:flex;justify-content:space-between;align-items:center"><span>${ACT_VIDS[s.wk].title}</span><span style="color:#93c5fd">Manoj Onkar</span></div><video controls preload="metadata" poster="${ACT_VIDS[s.wk].poster}" style="width:100%;display:block;max-height:240px;background:#0b2545"><source src="${ACT_VIDS[s.wk].src}" type="video/mp4"></video></div>` : "";
 
