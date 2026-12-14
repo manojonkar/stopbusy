@@ -594,16 +594,26 @@ function sfxGood() { playTone(523.25, 0.16, "sine", 0.08, 0); playTone(659.25, 0
 function sfxWarn() { playTone(260, 0.2, "triangle", 0.07, 0); playTone(215, 0.28, "triangle", 0.07, 0.14); }
 function sfxFanfare() { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.45, "triangle", 0.09, i * 0.11)); }
 
+let currentStudioAudio = null;
+function stopStudioAudio() {
+  if (currentStudioAudio) { try { currentStudioAudio.pause(); currentStudioAudio.currentTime = 0; } catch (e) {} currentStudioAudio = null; }
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+}
+function playStudioMP3(url, onEnd) {
+  stopStudioAudio();
+  if (!soundOn) return;
+  const a = new Audio(url);
+  a.volume = 0.98;
+  currentStudioAudio = a;
+  if (onEnd) a.onended = onEnd;
+  a.play().catch(() => {});
+}
 function speakMonk(text) {
   lastMonkText = text;
-  if (!soundOn || !("speechSynthesis" in window)) return;
-  window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  const voices = window.speechSynthesis.getVoices();
-  const brian = voices.find(v => /brian/i.test(v.name)) || voices.find(v => /daniel|george|ryan|uk english male/i.test(v.name)) || voices.find(v => /en-/i.test(v.lang));
-  if (brian) u.voice = brian;
-  u.rate = 0.90; u.pitch = 0.94; u.volume = 0.98;
-  window.speechSynthesis.speak(u);
+  if (!soundOn) return;
+  const wk = Math.min(10, Math.max(1, s.wk || 1));
+  const isGood = s.lastReview ? (s.lastReview.wkProfit >= 0 && s.tax <= 25) : true;
+  playStudioMP3(`assets/audio/monk_w${wk}_${isGood ? "good" : "bad"}.mp3`);
 }
 if ("speechSynthesis" in window) window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
 const CXO_CAST = {
@@ -667,26 +677,28 @@ function getCXO(role) {
   return { name: role, icon: "💼", img: "assets/cxo_cfo.jpg", col: "#1d4ed8", pitch: 1.0, rate: 0.98 };
 }
 
-function speakCXO(role, text) {
-  if (!soundOn || !("speechSynthesis" in window)) return;
-  window.speechSynthesis.cancel();
-  const c = getCXO(role);
-  const clean = text.replace(/[“”"]/g, "");
-  const u = new SpeechSynthesisUtterance(`${role} says: ${clean}`);
-  u.pitch = c.pitch; u.rate = c.rate; u.volume = 0.95;
-  window.speechSynthesis.speak(u);
+function speakCXO(role, text, idx) {
+  if (!soundOn) return;
+  const wk = Math.min(10, Math.max(1, s.wk || 1));
+  let ci = typeof idx === "number" ? idx : 0;
+  if (typeof idx !== "number") {
+    const W = getWeeks()[wk - 1];
+    const found = (W && W.whispers || []).findIndex(w => (w.who || w.role || "").toLowerCase() === String(role || "").toLowerCase());
+    if (found >= 0) ci = found;
+  }
+  playStudioMP3(`assets/audio/cxo_w${wk}_${ci}.mp3`);
 }
 
 function speakAllCXOs() {
-  if (!soundOn || !("speechSynthesis" in window)) return;
-  window.speechSynthesis.cancel();
-  const W = getWeeks()[s.wk - 1];
-  W.whispers.forEach(w => {
-    const c = getCXO(w.who);
-    const u = new SpeechSynthesisUtterance(`${w.who} says: ${w.txt.replace(/[“”"]/g, "")}`);
-    u.pitch = c.pitch; u.rate = c.rate; u.volume = 0.95;
-    window.speechSynthesis.speak(u);
-  });
+  if (!soundOn) return;
+  const wk = Math.min(10, Math.max(1, s.wk || 1));
+  const W = getWeeks()[wk - 1];
+  const count = (W && W.whispers) ? W.whispers.length : 3;
+  const playNext = i => {
+    if (i >= count || !soundOn) return;
+    playStudioMP3(`assets/audio/cxo_w${wk}_${i}.mp3`, () => playNext(i + 1));
+  };
+  playNext(0);
 }
 
 
@@ -4507,9 +4519,9 @@ function switchRevTab(tab) {
   });
 }
 
-function startWeek(n) { sfxClick(); inp = {}; s.wk = n; s.phase = "situation"; saveProgress(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
-function goToDecisions() { sfxClick(); if (window.speechSynthesis) window.speechSynthesis.cancel(); s.phase = "week"; saveProgress(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
-function backToSituation() { sfxClick(); if (window.speechSynthesis) window.speechSynthesis.cancel(); s.phase = "situation"; saveProgress(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+function startWeek(n) { sfxClick(); stopStudioAudio(); inp = {}; s.wk = n; s.phase = "situation"; saveProgress(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+function goToDecisions() { sfxClick(); stopStudioAudio(); s.phase = "week"; saveProgress(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+function backToSituation() { sfxClick(); stopStudioAudio(); s.phase = "situation"; saveProgress(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
 function nextAfterReview() {
   stopPhaseTimer();
   if (window.speechSynthesis) window.speechSynthesis.cancel();
