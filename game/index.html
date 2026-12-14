@@ -597,9 +597,11 @@ function stopStudioAudio() {
   if (currentStudioAudio) { try { currentStudioAudio.pause(); currentStudioAudio.currentTime = 0; } catch (e) {} currentStudioAudio = null; }
   if (window.speechSynthesis) window.speechSynthesis.cancel();
 }
-function playStudioMP3(url, onEnd) {
+const AUDIO_BASE = (window.location.pathname.includes("/ceolab") || window.location.pathname.includes("/minilab")) ? "../game/assets/audio/" : "assets/audio/";
+function playStudioMP3(file, onEnd) {
   stopStudioAudio();
   if (!soundOn) return;
+  const url = file.startsWith("http") || file.startsWith("/") || file.startsWith("..") ? file : (AUDIO_BASE + file);
   const a = new Audio(url);
   a.volume = 0.98;
   currentStudioAudio = a;
@@ -611,7 +613,7 @@ function speakMonk(text) {
   if (!soundOn) return;
   const wk = Math.min(10, Math.max(1, s.wk || 1));
   const isGood = s.lastReview ? (s.lastReview.wkProfit >= 0 && s.tax <= 25) : true;
-  playStudioMP3(`assets/audio/monk_w${wk}_${isGood ? "good" : "bad"}.mp3`);
+  playStudioMP3(`monk_w${wk}_${isGood ? "good" : "bad"}.mp3`);
 }
 if ("speechSynthesis" in window) window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
 const CXO_CAST = {
@@ -684,7 +686,7 @@ function speakCXO(role, text, idx) {
     const found = (W && W.whispers || []).findIndex(w => (w.who || w.role || "").toLowerCase() === String(role || "").toLowerCase());
     if (found >= 0) ci = found;
   }
-  playStudioMP3(`assets/audio/cxo_w${wk}_${ci}.mp3`);
+  playStudioMP3(`cxo_w${wk}_${ci}.mp3`);
 }
 
 function speakAllCXOs() {
@@ -694,7 +696,7 @@ function speakAllCXOs() {
   const count = (W && W.whispers) ? W.whispers.length : 3;
   const playNext = i => {
     if (i >= count || !soundOn) return;
-    playStudioMP3(`assets/audio/cxo_w${wk}_${i}.mp3`, () => playNext(i + 1));
+    playStudioMP3(`cxo_w${wk}_${i}.mp3`, () => playNext(i + 1));
   };
   playNext(0);
 }
