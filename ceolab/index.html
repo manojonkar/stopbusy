@@ -3458,9 +3458,10 @@ async function saveFeedback() {
   document.getElementById("fb-status").textContent = ok ? `✓ Thank you! All your inputs & feedback (${rate}/5) have been recorded.` : "⚠️ Could not save feedback — please check your internet connection.";
 }
 
-// 4-Min Decision / 1-Min Report Timer + Worst-Option Default + 3-Pause System
-const DECISION_SECS = 300;
-function decisionSecsFor(wk) { return wk <= 2 ? 300 : wk <= 5 ? 270 : 240; }
+// 3-Screen Weekly Timer (2-Min Situation Room / 3→2-Min Decisions / 2-Min Report) + 3-Pause System
+const SITUATION_SECS = 120;
+const DECISION_SECS = 180;
+function decisionSecsFor(wk) { return wk <= 2 ? 180 : wk <= 5 ? 150 : 120; }
 const REPORT_SECS = 120;
 const MAX_PAUSES = 3;
 let timerInt = null;
@@ -3495,11 +3496,11 @@ function updateTimerUI() {
   const pBtn = document.getElementById("pause-btn");
   if (!wrap || !pill || !pBtn) return;
   if (typeof s.pausesLeft !== "number") s.pausesLeft = MAX_PAUSES;
-  const lbl = timerPhase === "review" ? "Report" : "Decide";
+  const lbl = timerPhase === "situation" ? "Briefing" : timerPhase === "review" ? "Report" : "Decide";
   pill.textContent = `⏱ ${lbl} ${fmtMMSS(timerRem)}`;
   pill.classList.remove("timer-warn", "timer-danger");
   if (timerRem <= 20) pill.classList.add("timer-danger");
-  else if ((timerPhase === "week" && timerRem <= 60) || (timerPhase === "review" && timerRem <= 25)) pill.classList.add("timer-warn");
+  else if ((timerPhase === "week" && timerRem <= 45) || ((timerPhase === "review" || timerPhase === "situation") && timerRem <= 25)) pill.classList.add("timer-warn");
   pBtn.textContent = s.pausesLeft > 0 ? `⏸ Pause (${s.pausesLeft})` : "⏸ 0 Pauses Left";
   pBtn.disabled = !timerPaused && s.pausesLeft <= 0;
 }
@@ -3516,10 +3517,10 @@ function stopPhaseTimer() {
 
 function startPhaseTimer(phase) {
   stopPhaseTimer();
-  if (phase !== "week" && phase !== "review") return;
+  if (phase !== "situation" && phase !== "week" && phase !== "review") return;
   if (typeof s.pausesLeft !== "number") s.pausesLeft = MAX_PAUSES;
   timerPhase = phase;
-  timerRem = phase === "week" ? decisionSecsFor(s.wk || 1) : REPORT_SECS;
+  timerRem = phase === "situation" ? SITUATION_SECS : phase === "week" ? decisionSecsFor(s.wk || 1) : REPORT_SECS;
   timerPaused = false;
   const wrap = document.getElementById("timer-wrap");
   if (wrap) wrap.classList.remove("hidden");
@@ -3532,7 +3533,9 @@ function startPhaseTimer(phase) {
     if (timerRem <= 0) {
       const expiredPhase = timerPhase;
       stopPhaseTimer();
-      if (expiredPhase === "week") {
+      if (expiredPhase === "situation") {
+        goToDecisions();
+      } else if (expiredPhase === "week") {
         const W = getWeeks()[s.wk - 1];
         if (W && W.levers) {
           W.levers.filter(l => l.type === "opt").forEach(l => {
@@ -3594,7 +3597,7 @@ function render() {
             &bull; <strong>Capacity &amp; Growth:</strong> Follow-Up Load eats capacity (at 25% load, 10 base delivers 7). Base capacity grows: <strong>10 → 12 (W4) → 15 (W7) → 18 (W9)</strong>.<br>
             &bull; <strong>Overload &amp; Trust:</strong> Missed orders carry forward, raise Follow-Up Load, and hurt Credibility. Credibility moves both your price and incoming demand.<br>
             &bull; <strong>Delayed Time:</strong> Some choices cost money now and pay later. Others feel good now and hurt weeks afterwards.<br>&bull; <strong>High-Performance Score:</strong> Financial Health 30%, Customer &amp; Market 25%, People &amp; Culture 25%, Future &amp; Ecosystem 20%.<br>
-            &bull; <strong>Weekly Timer &amp; Pause:</strong> <strong>5 min (W1–2) → 4.5 min (W3–5) → 4 min (W6–10)</strong> to decide each week + <strong>2 minutes</strong> to review your Weekly Report (unanswered items use the pre-selected default). You may <strong>Pause up to 3 times</strong> during the simulation.
+            &bull; <strong>Weekly Timer &amp; Pause:</strong> <strong>2 min Situation Room</strong> + <strong>3 min (W1–2) → 2.5 min (W3–5) → 2 min (W6–10) Decisions</strong> + <strong>2 min Weekly Report</strong> (unanswered items use the pre-selected default). You may <strong>Pause up to 3 times</strong> during the simulation.
           </div>
           <div id="returning-banner" class="hidden" style="background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1.5px solid #d97706;border-left:5px solid #b45309;border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:0.88rem;color:#78350f"></div>
           <div class="setup-row">
@@ -3961,44 +3964,72 @@ function render() {
   const brandSalesLbl = trustSalesPct > 0 ? `, +${trustSalesPct}% lift from higher credibility` : trustSalesPct < 0 ? `, ${trustSalesPct}% drop from lower credibility` : "";
   const pendingRipples = s.delayed.filter(d => d.wk === s.wk).map(d => d.preview).filter(Boolean);
 
-  pill.textContent = `Week ${s.wk} of 10`;
-  inp = {};
-  const positions = [true, true, false, false].sort(() => Math.random() - 0.5);
-  let posIdx = 0;
-  const CXO_MAP = {
-    1: [1, 0, 2], 2: [2, 0, 1], 3: [4, 2, 1], 4: [4, 1, 3], 5: [4, 1, 3],
-    6: [1, 4, 2], 7: [2, 3, 4], 8: [1, 2, 4], 9: [1, 2, 0], 10: [2, 4, 1]
+  const myPromise = (s.wkCommitments && s.wkCommitments[s.wk]) ? `<div style="background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1.5px solid #d97706;border-left:5px solid #b45309;border-radius:10px;padding:8px 14px;margin-bottom:10px;font-size:0.86rem;color:#78350f">🧭 <strong>Your Promise for Week ${s.wk}:</strong> “${s.wkCommitments[s.wk].replace(/</g,'&lt;')}”</div>` : "";
+  const ACT_VIDS = {
+    4: { src: "assets/act_w4_video.mp4", poster: "assets/act_w4_video_poster.jpg", title: "🎬 Act II Briefing — Scale & The Cash Crunch (21s)" },
+    7: { src: "assets/act_w7_video.mp4", poster: "assets/act_w7_video_poster.jpg", title: "🎬 Act III Briefing — AI Disruption & Scaling Excellence (21s)" },
+    10: { src: "assets/act_w10_video.mp4", poster: "assets/act_w10_video_poster.jpg", title: "🎬 The Finale — The 3-Week Sabbatical Test (18s)" }
   };
-  const wkMap = CXO_MAP[s.wk] || [1, 2, 3];
-  const whisperForLever = idx => {
-    const wi = wkMap.indexOf(idx);
-    if (wi === -1 || !W.whispers[wi]) return "";
-    const w = W.whispers[wi];
-    const c = getCXO(w.who);
-    const dynTxt = enrichCXOQuote(w.who, w.txt);
-    const safeTxt = dynTxt.replace(/'/g, "\\'");
-    const safeWho = w.who.replace(/'/g, "\\'");
-    return `<div style="display:flex;gap:10px;align-items:flex-start;background:var(--subtle);border:1px solid var(--border-strong);border-left:4px solid ${c.col};border-radius:10px;padding:9px 11px;margin:6px 0 10px">
-      <img src="${c.img}" alt="${w.who}" style="width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid ${c.col};flex-shrink:0">
-      <div style="flex:1;min-width:0">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:2px">
-          <strong style="font-size:0.74rem;text-transform:uppercase;letter-spacing:0.05em;color:${c.col}">${w.who}</strong>
-          <button type="button" class="cxo-spk" style="padding:2px 7px;font-size:0.7rem" onclick="speakCXO('${safeWho}','${safeTxt}')">🔊 Listen</button>
+  const actVid = ACT_VIDS[s.wk] ? `<div style="background:#0b2545;border:2px solid #c89b3c;border-radius:12px;overflow:hidden;margin-bottom:14px;max-width:560px"><div style="padding:6px 12px;font-size:0.74rem;font-weight:800;color:#fde68a;display:flex;justify-content:space-between;align-items:center"><span>${ACT_VIDS[s.wk].title}</span><span style="color:#93c5fd">Manoj Onkar</span></div><video controls preload="metadata" poster="${ACT_VIDS[s.wk].poster}" style="width:100%;display:block;max-height:240px;background:#0b2545"><source src="${ACT_VIDS[s.wk].src}" type="video/mp4"></video></div>` : "";
+
+  // SCREEN 1 OF 3: SITUATION ROOM (2:00 Timer — All Characters, Data, Briefing & Videos)
+  if (s.phase === "situation") {
+    pill.textContent = `Week ${s.wk} of 10 • Situation Room`;
+    const cxoCardsHTML = (W.whispers || []).map(w => {
+      const roleName = w.who || w.role || "EXECUTIVE";
+      const c = getCXO(roleName);
+      const dynTxt = enrichCXOQuote(roleName, w.txt);
+      const safeTxt = dynTxt.replace(/'/g, "\\'");
+      const safeWho = roleName.replace(/'/g, "\\'");
+      return `<div style="background:#fff;border:1.5px solid var(--border-strong);border-top:4px solid ${c.col};border-radius:12px;padding:13px 14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 6px 18px rgba(11,37,69,0.05)">
+        <div style="display:flex;align-items:center;gap:10px">
+          <img src="${w.img ? ('assets/' + w.img) : c.img}" alt="${roleName}" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid ${c.col};flex-shrink:0">
+          <div style="flex:1;min-width:0">
+            <strong style="display:block;font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em;color:${c.col}">${roleName}</strong>
+            <button type="button" class="cxo-spk" style="margin-top:3px;padding:2px 8px;font-size:0.72rem" onclick="speakCXO('${safeWho}','${safeTxt}')">🔊 Listen</button>
+          </div>
         </div>
-        <div style="font-size:0.84rem;font-style:italic;color:var(--text);line-height:1.42">${dynTxt}</div>
+        <div style="font-size:0.86rem;font-style:italic;color:var(--text);line-height:1.48">${dynTxt}</div>
+      </div>`;
+    }).join("");
+    stage.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+        <h2 style="margin:0">Week ${s.wk} of 10 — Situation Room</h2>
+        <span style="font-size:0.78rem;font-weight:800;color:var(--navy);background:var(--subtle);border:1px solid var(--border-strong);padding:4px 12px;border-radius:999px">Step 1 of 3 • Briefing &amp; Boardroom Inputs</span>
       </div>
-    </div>`;
-  };
-  const leversHTML = W.levers.map((lv, lvIdx) => {
-    const cxoInline = whisperForLever(lvIdx);
+      ${myPromise}
+      ${actVid}
+      <div class="brief-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px">
+          <span class="brief-lbl" style="margin-bottom:0">Executive Briefing</span>
+          <button class="cxo-play-all" onclick="speakAllCXOs()">🔊 Play All CXO Inputs</button>
+        </div>
+        <div class="brief-txt">${W.lead}</div>
+        ${pendingRipples.length ? `<div class="brief-ripple">🔔 From Your Earlier Decisions: ${pendingRipples.join(" • ")}</div>` : ""}
+        <div class="brief-meta">
+          <span class="brief-pill">📈 Sales Opportunity: ${salesOpp} Orders (${swingLbl}${brandSalesLbl})</span>
+          <span class="brief-pill">🏭 Base Capacity: ${baseCap} Orders/Wk</span>
+          <span class="brief-pill">📦 Pending Backlog: ${s.backlog} Orders</span>
+        </div>
+      </div>
+      <div style="font-size:0.76rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:var(--navy);margin:14px 0 8px">🎙️ Voices in the Boardroom</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-bottom:18px">${cxoCardsHTML}</div>
+      <button class="btn-main" id="goto-dec-btn" onclick="goToDecisions()">Proceed to Week ${s.wk} Decisions &rarr;</button>`;
+    applyIndustrySkin(stage);
+    startPhaseTimer("situation");
+    return;
+  }
+
+  // SCREEN 2 OF 3: DECISIONS / CHOICES (Clean 3×2 Grid — Zero Characters Inside Cards)
+  pill.textContent = `Week ${s.wk} of 10 • Decisions`;
+  const leversHTML = W.levers.map((lv) => {
     if (lv.type === "slider") {
-      const defVal = Math.min(salesOpp, 7);
+      const defVal = typeof inp[lv.id] === "number" ? Math.min(salesOpp, inp[lv.id]) : Math.min(salesOpp, 7);
       inp[lv.id] = defVal;
       const peakOpp = Math.max(3, Math.round(baseCap * (1 + swing) * 1.60));
       const lastWkHist = s.history.length ? s.history[s.history.length - 1] : null;
       const prevMissedOpp = lastWkHist ? (lastWkHist.missedSalesOpp || 0) : 0;
       return `<div class="lever"><div class="lever-top"><label>${lv.label}</label></div>
-        ${cxoInline}
         <div style="background:linear-gradient(135deg,#fffbeb,#fef2f2);border:1px solid #fca5a5;border-left:4px solid #dc2626;border-radius:8px;padding:8px 12px;margin:6px 0 8px;font-size:0.84rem;color:#991b1b;font-weight:700">
           🔥 Peak Market Potential: <strong>${peakOpp} Orders (~₹${Math.round(peakOpp * 5)} Cr)</strong>${prevMissedOpp > 0 ? ` &nbsp;|&nbsp; ⚠️ Last week you left <strong>${prevMissedOpp} orders (~₹${Math.round(prevMissedOpp * 5)} Cr)</strong> on the table!` : ''}
         </div>
@@ -4006,44 +4037,29 @@ function render() {
     } else {
       const okOpt = lv.opts.find(o => o.ok);
       const worstOpt = getWorstOpt(lv);
-      if (worstOpt) inp[lv.id] = worstOpt.v;
-      const badOpts = lv.opts.filter(o => !o.ok).sort(() => Math.random() - 0.5);
+      if (!inp[lv.id] && worstOpt) inp[lv.id] = worstOpt.v;
+      const badOpts = lv.opts.filter(o => !o.ok);
       const targetSlot = (s.wk * 2 + W.levers.indexOf(lv)) % 3;
       const ordered = badOpts.slice();
       if (okOpt) ordered.splice(targetSlot, 0, okOpt);
-      const seatNames = ["🏭 Operations Seat", "🛡️ People & Quality Seat", "🎙️ Sales & Market Seat", "🧭 CEO Seat"];
-      const seatIdx = Math.max(0, W.levers.indexOf(lv) - 1) % 4;
+      const seatNames = ["🏭 Operations Seat", "🛡️ People & Quality Seat", "🎙️ Sales & Market Seat", "🧭 CEO Seat", "💰 CFO Seat"];
+      const seatIdx = Math.max(0, W.levers.indexOf(lv) - 1) % 5;
       const seatBadge = s.playMode === "team" ? `<span class="seat-pill">${seatNames[seatIdx]}</span>` : "";
-      return `<div class="lever"><div class="lever-top"><label>${lv.label}${seatBadge}</label><span class="decided-tag">✓ Decided</span></div><span class="desc">${lv.desc}</span>${cxoInline}<div class="opt-stack">${ordered.map(o => {
-        const isDef = worstOpt && o.v === worstOpt.v;
-        return `<button class="opt-btn${isDef ? ' active' : ''}" onclick="setOpt('${lv.id}','${o.v}',this)">${o.t}</button>`;
+      const isDecided = inp[lv.id] && (!worstOpt || inp[lv.id] !== worstOpt.v);
+      return `<div class="lever${isDecided ? ' decided' : ''}"><div class="lever-top"><label>${lv.label}${seatBadge}</label><span class="decided-tag">✓ Decided</span></div><span class="desc">${lv.desc}</span><div class="opt-stack">${ordered.map(o => {
+        const isSel = inp[lv.id] === o.v;
+        return `<button class="opt-btn${isSel ? ' active' : ''}" onclick="setOpt('${lv.id}','${o.v}',this)">${o.t}</button>`;
       }).join("")}</div></div>`;
     }
   }).join("");
 
-  const myPromise = (s.wkCommitments && s.wkCommitments[s.wk]) ? `<div style="background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1.5px solid #d97706;border-left:5px solid #b45309;border-radius:10px;padding:8px 14px;margin-bottom:10px;font-size:0.86rem;color:#78350f">🧭 <strong>Your Promise for Week ${s.wk}:</strong> “${s.wkCommitments[s.wk].replace(/</g,'&lt;')}”</div>` : "";
-  const ACT_VIDS = {
-    4: { src: "assets/act_w4_video.mp4", poster: "assets/act_w4_video_poster.jpg", title: "🎬 Act II Briefing — Scale & The Cash Crunch (15s)" },
-    7: { src: "assets/act_w7_video.mp4", poster: "assets/act_w7_video_poster.jpg", title: "🎬 Act III Briefing — AI Disruption & Scaling Excellence (15s)" },
-    10: { src: "assets/act_w10_video.mp4", poster: "assets/act_w10_video_poster.jpg", title: "🎬 The Finale — The 3-Week Sabbatical Test (15s)" }
-  };
-  const actVid = ACT_VIDS[s.wk] ? `<div style="background:#0b2545;border:2px solid #c89b3c;border-radius:12px;overflow:hidden;margin-bottom:12px;max-width:560px"><div style="padding:6px 12px;font-size:0.74rem;font-weight:800;color:#fde68a;display:flex;justify-content:space-between;align-items:center"><span>${ACT_VIDS[s.wk].title}</span><span style="color:#93c5fd">Manoj Onkar</span></div><video controls preload="metadata" poster="${ACT_VIDS[s.wk].poster}" style="width:100%;display:block;max-height:240px;background:#0b2545"><source src="${ACT_VIDS[s.wk].src}" type="video/mp4"></video></div>` : "";
   stage.innerHTML = `
-    <h2>Week ${s.wk} of 10</h2>
-    ${myPromise}
-    ${actVid}
-    <div class="brief-box">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px">
-        <span class="brief-lbl" style="margin-bottom:0">Executive Briefing</span>
-        <button class="cxo-play-all" onclick="speakAllCXOs()">🔊 Play All CXO Inputs</button>
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <button type="button" class="btn-sec" style="padding:7px 14px;font-size:0.84rem;font-weight:700" onclick="backToSituation()">&larr; Back to Situation Room</button>
+        <h2 style="margin:0">Week ${s.wk} of 10 — Decisions</h2>
       </div>
-      <div class="brief-txt">${W.lead}</div>
-      ${pendingRipples.length ? `<div class="brief-ripple">🔔 From Your Earlier Decisions: ${pendingRipples.join(" • ")}</div>` : ""}
-      <div class="brief-meta">
-        <span class="brief-pill">📈 Sales Opportunity: ${salesOpp} Orders (${swingLbl}${brandSalesLbl})</span>
-        <span class="brief-pill">🏭 Base Capacity: ${baseCap} Orders/Wk</span>
-        <span class="brief-pill">📦 Pending Backlog: ${s.backlog} Orders</span>
-      </div>
+      <span style="font-size:0.78rem;font-weight:700;color:var(--muted)">📈 Opp: <strong>${salesOpp}</strong> &bull; 🏭 Base Cap: <strong>${baseCap}/wk</strong> &bull; 📦 Backlog: <strong>${s.backlog}</strong></span>
     </div>
     <div class="lever-grid">${leversHTML}</div>
     <button class="btn-main" id="run-wk-btn" onclick="submitWeek(${salesOpp})">Run Week ${s.wk} → (0/5 reviewed — Defaults Selected)</button>`;
@@ -4491,7 +4507,9 @@ function switchRevTab(tab) {
   });
 }
 
-function startWeek(n) { sfxClick(); s.wk = n; s.phase = "week"; saveProgress(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+function startWeek(n) { sfxClick(); inp = {}; s.wk = n; s.phase = "situation"; saveProgress(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+function goToDecisions() { sfxClick(); if (window.speechSynthesis) window.speechSynthesis.cancel(); s.phase = "week"; saveProgress(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+function backToSituation() { sfxClick(); if (window.speechSynthesis) window.speechSynthesis.cancel(); s.phase = "situation"; saveProgress(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
 function nextAfterReview() {
   stopPhaseTimer();
   if (window.speechSynthesis) window.speechSynthesis.cancel();
