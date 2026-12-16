@@ -117,9 +117,12 @@ th { font-size:0.72rem; text-transform:uppercase; color:var(--muted); background
 
 <div id="materials-modal" style="display:none;position:fixed;inset:0;background:rgba(11,37,69,0.82);backdrop-filter:blur(4px);z-index:260;padding:24px;overflow-y:auto">
   <div style="background:#fff;max-width:840px;margin:16px auto;border-radius:16px;padding:26px 30px;box-shadow:0 24px 60px rgba(0,0,0,0.35)">
-    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--border);padding-bottom:12px;margin-bottom:16px">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--border);padding-bottom:12px;margin-bottom:16px;flex-wrap:wrap;gap:8px">
       <strong style="font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--navy)">📚 KILL BUSYness — Facilitator Teaching Materials</strong>
-      <button class="btn-s" onclick="document.getElementById('materials-modal').style.display='none'">✕ Close</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a href="https://github.com/manojonkar/stopbusy/raw/main/docs/KILL_BUSYness_Facilitator_Manual_V9.2.docx" target="_blank" class="btn-p" style="text-decoration:none;font-size:0.84rem">📥 Download Full Facilitator Manual (DOCX)</a>
+        <button class="btn-s" onclick="document.getElementById('materials-modal').style.display='none'">✕ Close</button>
+      </div>
     </div>
     <div style="display:grid;gap:14px;font-size:0.88rem;line-height:1.6">
       <div style="background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:14px 16px">
