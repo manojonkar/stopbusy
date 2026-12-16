@@ -53,6 +53,8 @@ th { font-size:0.72rem; text-transform:uppercase; color:var(--muted); background
       <button class="btn-s" onclick="copyInvite()">📋 Copy Cohort Invite Link</button>
       <button class="btn-s" onclick="exportCSV()">📥 Summary CSV (Excel)</button>
       <button class="btn-s" onclick="exportActionsCSV()">📊 Full Actions &amp; Scores CSV</button>
+      <button class="btn-s" onclick="openPresentModal()" style="background:#fef3c7;border-color:#f59e0b;color:#92400e">🏆 Present Leaderboard</button>
+      <button class="btn-s" onclick="loadLiveRooms()">💬 Live Rooms &amp; Chat</button>
       <button class="btn-s" onclick="window.print()">🖨 Print Cohort Report</button>
       <span id="status" style="font-size:0.86rem;color:var(--muted);font-weight:600"></span>
     </div>
@@ -60,6 +62,20 @@ th { font-size:0.72rem; text-transform:uppercase; color:var(--muted); background
     <div id="heatmap-box" style="display:none;background:#f8fafc;border:1.5px solid #cbd5e1;border-left:5px solid #0b2545;border-radius:10px;padding:14px 18px;margin-bottom:18px">
       <div style="font-size:0.74rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:#0b2545;margin-bottom:8px">🔥 Cohort Decision Heatmap (Most Common BUSYness Traps)</div>
       <div id="heatmap-rows" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;font-size:0.84rem"></div>
+    </div>
+
+    <div id="pulse-box" style="display:none;background:#eff6ff;border:1.5px solid #bfdbfe;border-left:5px solid #1d4ed8;border-radius:10px;padding:14px 18px;margin-bottom:18px">
+      <div style="font-size:0.74rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:#1d4ed8;margin-bottom:8px">🧠 Cohort Emotional Pulse ("How Did You Feel?" Pre-Debrief Check-In)</div>
+      <div id="pulse-cloud" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px"></div>
+      <div id="pulse-causes" style="font-size:0.82rem;color:#334155"></div>
+    </div>
+
+    <div id="rooms-box" style="display:none;background:#f0fdf4;border:1.5px solid #bbf7d0;border-left:5px solid #059669;border-radius:10px;padding:14px 18px;margin-bottom:18px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <div style="font-size:0.74rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:#065f46">💬 Live Boardroom Rooms &amp; Debrief Chat Quotes</div>
+        <button class="btn-s" style="padding:4px 10px;font-size:0.76rem" onclick="document.getElementById('rooms-box').style.display='none'">Hide</button>
+      </div>
+      <div id="rooms-content" style="font-size:0.84rem"></div>
     </div>
 
     <div class="kpis">
@@ -80,6 +96,24 @@ th { font-size:0.72rem; text-transform:uppercase; color:var(--muted); background
     </div>
   </div>
 </main>
+
+<div id="present-modal" style="display:none;position:fixed;inset:0;background:rgba(11,37,69,0.92);backdrop-filter:blur(6px);z-index:250;overflow-y:auto;padding:28px">
+  <div style="background:#fff;max-width:920px;margin:0 auto;border-radius:18px;padding:28px 32px;box-shadow:0 24px 60px rgba(0,0,0,0.45)">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;border-bottom:2px solid var(--border);padding-bottom:12px;flex-wrap:wrap">
+      <div>
+        <div style="font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:0.12em;color:#b45309">MIT-Style Dramatic Workshop Reveal</div>
+        <strong style="font-family:'Playfair Display',serif;font-size:1.45rem;color:var(--navy)">🏆 Live Cohort Leaderboard vs. HPO Benchmark (₹331 Cr)</strong>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn-p" id="reveal-next-btn" onclick="revealNextTeam()">Reveal Next Team →</button>
+        <button class="btn-s" onclick="revealAllTeams()">Reveal All</button>
+        <button class="btn-s" onclick="document.getElementById('present-modal').style.display='none'">✕ Close</button>
+      </div>
+    </div>
+    <div id="present-bench" style="background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:12px 16px;margin-bottom:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:0.88rem"></div>
+    <div id="present-list" style="display:flex;flex-direction:column;gap:10px"></div>
+  </div>
+</div>
 
 <div id="dossier-modal" style="display:none;position:fixed;inset:0;background:rgba(11,37,69,0.75);backdrop-filter:blur(4px);z-index:200;overflow-y:auto;padding:24px">
   <div style="background:#fff;max-width:960px;margin:0 auto;border-radius:16px;padding:28px 32px;box-shadow:0 24px 60px rgba(0,0,0,0.35)">
@@ -125,6 +159,7 @@ async function loadCohort() {
     st.textContent = `Loaded ${data.length} run(s) • Updated ${new Date().toLocaleTimeString()}`;
     renderTable(data);
     renderHeatmap(data);
+    renderPulseCloud(data);
   } catch (e) {
     st.textContent = "⚠️ " + e.message;
   }
@@ -139,6 +174,101 @@ function extractChoices(r) {
 function extractHistory(r) {
   if (!r || !r.choices_json || Array.isArray(r.choices_json)) return [];
   return Array.isArray(r.choices_json.history) ? r.choices_json.history : [];
+}
+
+function renderPulseCloud(data) {
+  const box = document.getElementById("pulse-box");
+  const cloud = document.getElementById("pulse-cloud");
+  const causesEl = document.getElementById("pulse-causes");
+  const counts = {};
+  const causes = [];
+  data.forEach(r => {
+    const note = r.feedback_note || "";
+    const m = note.match(/\[PULSE:\s*([^\]]+)\]/);
+    if (!m) return;
+    const parts = m[1].split("| CAUSE:");
+    parts[0].split(",").map(x => x.trim()).filter(Boolean).forEach(tag => {
+      counts[tag] = (counts[tag] || 0) + 1;
+    });
+    if (parts[1] && parts[1].trim()) causes.push(parts[1].trim());
+  });
+  const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+  if (!entries.length) { box.style.display = "none"; return; }
+  box.style.display = "block";
+  cloud.innerHTML = entries.map(([tag, n]) => `<span style="background:#fff;border:1.5px solid #93c5fd;border-radius:999px;padding:5px 12px;font-weight:700;color:#1e3a8a;font-size:${Math.min(1.1, 0.82 + n * 0.06)}rem">${escHtml(tag)} <span style="color:#2563eb">(${n})</span></span>`).join("");
+  causesEl.innerHTML = causes.length ? `<strong>Anonymous Player Hypotheses ("What caused the bottleneck?"):</strong> ` + causes.slice(0, 6).map(c => `"<em>${escHtml(c)}</em>"`).join(" &bull; ") : "";
+}
+
+let presentOrder = [];
+let presentIdx = 0;
+
+function openPresentModal() {
+  if (!lastData.length) { alert("Load a cohort first!"); return; }
+  // Sort ascending (lowest to highest) so reveal builds suspense toward #1
+  presentOrder = [...lastData].sort((a, b) => (a.net_profit || 0) - (b.net_profit || 0));
+  presentIdx = 0;
+  const avgProf = Math.round(lastData.reduce((a, b) => a + (b.net_profit || 0), 0) / lastData.length);
+  document.getElementById("present-bench").innerHTML = `<span><strong>Teams / Leaders:</strong> ${lastData.length}</span><span><strong>Cohort Average:</strong> ₹${avgProf} Cr</span><span style="color:#059669"><strong>HPO Optimal Benchmark:</strong> ₹331 Cr</span>`;
+  document.getElementById("present-list").innerHTML = `<div style="text-align:center;color:var(--muted);padding:28px;font-size:0.95rem">Click <strong>"Reveal Next Team →"</strong> above to unveil results from lowest to highest!</div>`;
+  document.getElementById("reveal-next-btn").disabled = false;
+  document.getElementById("present-modal").style.display = "block";
+}
+
+function renderPresentList() {
+  const list = document.getElementById("present-list");
+  const shown = presentOrder.slice(0, presentIdx).reverse(); // Highest revealed at top
+  const total = presentOrder.length;
+  list.innerHTML = shown.map(r => {
+    const rank = total - presentOrder.indexOf(r);
+    const pct = Math.min(100, Math.max(4, Math.round(((r.net_profit || 0) / 331) * 100)));
+    const isTop = rank === 1 && presentIdx === total;
+    return `<div style="background:${isTop ? '#fefce8' : '#f8fafc'};border:2px solid ${isTop ? '#eab308' : '#e2e8f0'};border-radius:12px;padding:12px 16px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <strong style="font-size:1.02rem;color:var(--navy)">${isTop ? '🏆 ' : ''}#${rank} — ${escHtml(r.ceo_name || 'Anonymous')} <span style="font-weight:500;color:var(--muted);font-size:0.84rem">(${escHtml(r.industry || '-')})</span></strong>
+        <strong style="font-size:1.1rem;color:${(r.net_profit||0)>=250?'#059669':(r.net_profit||0)>=150?'#d97706':'#dc2626'}">₹${r.net_profit || 0} Cr</strong>
+      </div>
+      <div style="height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden"><div style="width:${pct}%;height:100%;background:${isTop?'#eab308':(r.net_profit||0)>=250?'#059669':'#2563eb'}"></div></div>
+      <div style="font-size:0.78rem;color:var(--muted);margin-top:5px">Follow-Up: ${r.follow_up}% &bull; Quality: ${r.quality}% &bull; Credibility: ${r.credibility}% &bull; Reflection Space: ${r.whitespace}%</div>
+    </div>`;
+  }).join("");
+  if (presentIdx >= total) document.getElementById("reveal-next-btn").disabled = true;
+}
+
+function revealNextTeam() {
+  if (presentIdx < presentOrder.length) { presentIdx++; renderPresentList(); }
+}
+
+function revealAllTeams() {
+  presentIdx = presentOrder.length; renderPresentList();
+}
+
+async function loadLiveRooms() {
+  const box = document.getElementById("rooms-box");
+  const cont = document.getElementById("rooms-content");
+  box.style.display = "block";
+  cont.innerHTML = "Loading active boardroom rooms...";
+  try {
+    const res = await fetch(`${SB_URL}/rest/v1/game_rooms?select=*&order=created_at.desc&limit=10`, {
+      headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` }
+    });
+    if (!res.ok) throw new Error("Could not load rooms.");
+    const rooms = await res.json();
+    if (!rooms.length) { cont.innerHTML = "No active multi-device boardroom rooms found yet."; return; }
+    cont.innerHTML = rooms.map(rm => {
+      const seats = Object.entries(rm.seats_json || {}).map(([k, v]) => `${k.toUpperCase()}: ${escHtml(v)}`).join(" • ");
+      const chats = (rm.state_json && Array.isArray(rm.state_json.chatLog)) ? rm.state_json.chatLog : [];
+      return `<div style="background:#fff;border:1px solid #d1fae5;border-radius:10px;padding:10px 14px;margin-bottom:8px">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
+          <strong>Room ${escHtml(rm.room_code)}</strong>
+          <span style="font-weight:700;color:#059669">Status: ${escHtml(rm.status)} • Week ${rm.current_week || 1}/10</span>
+        </div>
+        <div style="font-size:0.78rem;color:#475569;margin:4px 0">Seats: ${seats || 'None claimed yet'}</div>
+        ${chats.length ? `<div style="background:#f8fafc;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:0.8rem"><strong>Recent Chat Quotes (${chats.length}):</strong>${chats.slice(-4).map(c => `<div>• <strong>${escHtml(c.who)}</strong> (W${c.wk||1}): "${escHtml(c.text)}"</div>`).join("")}</div>` : ''}
+      </div>`;
+    }).join("");
+  } catch (e) {
+    cont.innerHTML = "⚠️ " + escHtml(e.message);
+  }
 }
 
 function renderHeatmap(data) {

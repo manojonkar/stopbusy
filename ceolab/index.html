@@ -3738,6 +3738,34 @@ function render() {
     return;
   }
 
+  if (s.phase === "pulse") {
+    stopPhaseTimer();
+    pill.textContent = "Emotional Pulse Check";
+    const emotions = ["🔥 Firefighting", "😰 Overwhelmed", "👉 Blaming Others", "⏱️ Time-Pressured", "🧠 Strategic & Calm", "💪 Confident", "🔍 Curious", "⚡ Energized"];
+    const sel = s.emotionalPulse?.tags || [];
+    stage.innerHTML = `
+      <div style="max-width:680px;margin:10px auto;background:var(--bg);border:2px solid var(--navy);border-radius:16px;padding:24px 26px;box-shadow:0 12px 32px rgba(11,37,69,0.08)">
+        <span class="kicker" style="color:var(--sapphire)">Before We Reveal Your Final Results</span>
+        <h2 style="margin:4px 0 8px">How Did You Feel During the Simulation?</h2>
+        <p style="font-size:0.92rem;color:var(--muted);line-height:1.5;margin-bottom:16px">Inspired by MIT Sloan's systems debrief: capture your gut reaction <strong>before</strong> looking at the final numbers. Tap 1 to 3 words that best describe your experience:</p>
+        <div id="pulse-pills" style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px">
+          ${emotions.map(em => {
+            const active = sel.includes(em);
+            return `<button type="button" class="btn-sec pulse-pill" data-em="${em}" onclick="togglePulseTag(this)" style="padding:9px 14px;border-radius:999px;font-size:0.88rem;font-weight:700;${active ? 'background:var(--navy);color:#fff;border-color:var(--navy)' : ''}">${em}</button>`;
+          }).join("")}
+        </div>
+        <div style="margin-bottom:18px">
+          <label style="font-size:0.84rem;font-weight:800;color:var(--navy);display:block;margin-bottom:6px">Quick Gut Check (Optional): What do you think caused the biggest bottleneck?</label>
+          <input id="pulse-cause" value="${(s.emotionalPulse?.cause || '').replace(/"/g, '&quot;')}" style="width:100%;padding:10px 12px;border:1.5px solid var(--border-strong);border-radius:10px;font-size:0.9rem;background:var(--subtle);color:var(--text)" placeholder="e.g., Sales over-promising, sudden market demand, too many firefights...">
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+          <button type="button" class="btn-sec" style="padding:9px 16px;font-size:0.84rem" onclick="finishPulseAndShowFinal(true)">Skip →</button>
+          <button type="button" class="btn-main" style="width:auto;min-width:240px;padding:12px 24px" onclick="finishPulseAndShowFinal(false)">Reveal My Final Executive Debrief →</button>
+        </div>
+      </div>`;
+    return;
+  }
+
   if (s.phase === "final") {
     stopPhaseTimer();
     pill.textContent = "Final Executive Debrief";
@@ -3758,6 +3786,7 @@ function render() {
         <div style="font-size:0.86rem">Follow-Up: <strong>${s.tax}%</strong> &bull; Quality: <strong>${s.qual}%</strong> &bull; Credibility: <strong>${s.brand}%</strong> &bull; Reflection Space: <strong>${s.ws}%</strong><br><span style="color:#fde68a">Max Sales Opp: <strong>${s.history.reduce((a,h)=>a+(h.maxSalesOpp||0),0)}</strong> &bull; Missed Sales Opp: <strong>${s.history.reduce((a,h)=>a+(h.missedSalesOpp||0),0)}</strong></span></div>
       </div>
       ${s.wrongs.length ? `<div style="background:var(--crimson-bg);border:1.5px solid var(--crimson-border);border-radius:12px;padding:16px 20px;margin-bottom:18px"><div style="font-size:0.76rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:var(--crimson);margin-bottom:8px">🔍 Top ${Math.min(3, s.wrongs.length)} Costliest Decisions</div>${[...s.wrongs].sort((a,b) => (b.costCr||0) - (a.costCr||0)).slice(0, 3).map((w, i) => `<div style="font-size:0.9rem;margin-bottom:5px"><strong>${i + 1}. Week ${w.wk} — ${w.title} <span style="color:var(--crimson)">(~₹${w.costCr || 3.5} Cr cost)</span>:</strong> ${w.impact}</div>`).join("")}</div>` : ""}
+      ${buildBlameVsSystemHTML()}
       ${buildFlowPipelineHTML()}
       ${buildChainBar()}
       ${buildBalancedScorecardHTML()}
@@ -4078,9 +4107,31 @@ function render() {
       <span style="font-size:0.78rem;font-weight:700;color:var(--muted)">📈 Opp: <strong>${salesOpp}</strong> &bull; 🏭 Base Cap: <strong>${baseCap}/wk</strong> &bull; 📦 Backlog: <strong>${s.backlog}</strong></span>
     </div>
     <div class="lever-grid">${leversHTML}</div>
-    <button class="btn-main" id="run-wk-btn" onclick="submitWeek(${salesOpp})">Run Week ${s.wk} → (0/5 reviewed — Defaults Selected)</button>`;
+    <button class="btn-main" id="run-wk-btn" onclick="confirmAndSubmitWeek(${salesOpp})">Run Week ${s.wk} → (0/5 reviewed — Defaults Selected)</button>`;
   applyIndustrySkin(stage);
   startPhaseTimer("week");
+}
+
+function confirmAndSubmitWeek(salesOpp) {
+  const W = getWeeks()[s.wk - 1];
+  const rev = W.qs.filter(q => inp[q.id] !== undefined).length;
+  if (rev >= W.qs.length) { submitWeek(salesOpp, false); return; }
+  const rem = W.qs.length - rev;
+  const old = document.getElementById("confirm-lock-modal");
+  if (old) old.remove();
+  const m = document.createElement("div");
+  m.id = "confirm-lock-modal";
+  m.style.cssText = "position:fixed;inset:0;background:rgba(11,37,69,0.72);backdrop-filter:blur(4px);z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px";
+  m.innerHTML = `<div style="background:var(--bg,#fff);color:var(--text,#0f172a);border:2px solid var(--navy,#0b2545);border-radius:16px;max-width:460px;width:100%;padding:22px 24px;box-shadow:0 20px 50px rgba(0,0,0,0.28)">
+    <div style="font-size:0.74rem;font-weight:800;text-transform:uppercase;letter-spacing:0.1em;color:var(--crimson,#dc2626);margin-bottom:4px">⚠️ Confirm &amp; Lock Week ${s.wk}</div>
+    <h3 style="font-family:var(--serif);font-size:1.25rem;color:var(--navy,#0b2545);margin:0 0 8px">${rem} of ${W.qs.length} decisions still on default</h3>
+    <p style="font-size:0.88rem;color:var(--muted,#475569);line-height:1.5;margin:0 0 18px">Unreviewed decisions will use the pre-selected default option. Would you like to review them first, or lock in and run Week ${s.wk} now?</p>
+    <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap">
+      <button type="button" class="btn-sec" style="padding:9px 16px" onclick="document.getElementById('confirm-lock-modal').remove()">← Review Decisions</button>
+      <button type="button" class="btn-main" style="width:auto;padding:9px 18px" onclick="document.getElementById('confirm-lock-modal').remove();submitWeek(${salesOpp},false)">Lock &amp; Run Week ${s.wk} →</button>
+    </div>
+  </div>`;
+  document.body.appendChild(m);
 }
 
 function submitWeek(salesOpp = 10, isAutoTimeout = false) {
@@ -4526,11 +4577,68 @@ function switchRevTab(tab) {
 function startWeek(n) { sfxClick(); stopStudioAudio(); inp = {}; s.wk = n; s.phase = "situation"; saveProgress(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
 function goToDecisions() { sfxClick(); stopStudioAudio(); s.phase = "week"; saveProgress(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
 function backToSituation() { sfxClick(); stopStudioAudio(); s.phase = "situation"; saveProgress(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+function togglePulseTag(btn) {
+  if (!s.emotionalPulse) s.emotionalPulse = { tags: [], cause: "" };
+  const em = btn.getAttribute("data-em");
+  const idx = s.emotionalPulse.tags.indexOf(em);
+  if (idx >= 0) {
+    s.emotionalPulse.tags.splice(idx, 1);
+    btn.style.background = ""; btn.style.color = ""; btn.style.borderColor = "";
+  } else {
+    if (s.emotionalPulse.tags.length >= 3) return;
+    s.emotionalPulse.tags.push(em);
+    btn.style.background = "var(--navy)"; btn.style.color = "#fff"; btn.style.borderColor = "var(--navy)";
+  }
+}
+
+function finishPulseAndShowFinal(skipped) {
+  if (!skipped) {
+    if (!s.emotionalPulse) s.emotionalPulse = { tags: [], cause: "" };
+    const causeEl = document.getElementById("pulse-cause");
+    if (causeEl) s.emotionalPulse.cause = causeEl.value.trim();
+  }
+  const pulseNote = (!skipped && s.emotionalPulse && (s.emotionalPulse.tags.length || s.emotionalPulse.cause))
+    ? `[PULSE: ${(s.emotionalPulse.tags || []).join(", ")}${s.emotionalPulse.cause ? " | CAUSE: " + s.emotionalPulse.cause : ""}]`
+    : "";
+  s.phase = "final";
+  saveProgress();
+  pushRunToSupabase(pulseNote);
+  render();
+  sfxFanfare();
+  showTrophyModal();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function buildBlameVsSystemHTML() {
+  const totalDec = (s.rights.length + s.wrongs.length) || 50;
+  const selfPct = Math.round((s.wrongs.length / totalDec) * 100);
+  const sysPct = 100 - selfPct;
+  const profitGap = Math.max(0, 331 - s.profit);
+  const ripplesTriggered = s.wrongs.length * 3;
+  const pulseTags = (s.emotionalPulse && s.emotionalPulse.tags && s.emotionalPulse.tags.length)
+    ? `<div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);font-size:0.84rem;color:var(--muted)"><strong>Your Pre-Debrief Pulse:</strong> ${s.emotionalPulse.tags.map(t => `<span style="display:inline-block;background:var(--subtle);border:1px solid var(--border);border-radius:999px;padding:2px 9px;margin:2px 4px 2px 0;font-weight:700;color:var(--navy)">${t}</span>`).join("")}${s.emotionalPulse.cause ? `<div style="margin-top:4px"><em>Your gut hypothesis:</em> "${s.emotionalPulse.cause}"</div>` : ""}</div>`
+    : "";
+  return `<div style="background:linear-gradient(135deg,#f8fafc 0%,#eff6ff 100%);border:1.5px solid #bfdbfe;border-radius:14px;padding:18px 20px;margin-bottom:18px">
+    <div style="font-size:0.74rem;font-weight:800;text-transform:uppercase;letter-spacing:0.1em;color:#1d4ed8;margin-bottom:4px">🧠 Structure Generates Behavior • Blame vs. System</div>
+    <h3 style="font-family:var(--serif);font-size:1.18rem;color:var(--navy);margin:0 0 8px">Where Your BUSYness Actually Came From</h3>
+    <p style="font-size:0.88rem;color:var(--muted);line-height:1.5;margin:0 0 12px">Under pressure, leaders instinctively blame external demand or other departments. Yet in this simulation, <strong>${s.wrongs.length} of ${totalDec} choices (${selfPct}%)</strong> were reactive shortcuts that triggered <strong>~${ripplesTriggered} delayed cascade ripples</strong> across subsequent weeks — accounting for most of the <strong>₹${profitGap} Cr</strong> gap vs. the High-Performance benchmark.</p>
+    <div style="display:flex;height:14px;border-radius:999px;overflow:hidden;background:#e2e8f0;margin-bottom:8px">
+      <div style="width:${sysPct}%;background:#059669" title="Disciplined System Choices (${sysPct}%)"></div>
+      <div style="width:${selfPct}%;background:#dc2626" title="Self-Inflicted BUSYness Cascades (${selfPct}%)"></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:0.8rem;font-weight:700">
+      <span style="color:#059669">✓ ${sysPct}% System Discipline (${s.rights.length} calls)</span>
+      <span style="color:#dc2626">⚠ ${selfPct}% Self-Inflicted Cascade (${s.wrongs.length} calls)</span>
+    </div>
+    ${pulseTags}
+  </div>`;
+}
+
 function nextAfterReview() {
   stopPhaseTimer();
   if (window.speechSynthesis) window.speechSynthesis.cancel();
   if (s.wk < 10) startWeek(s.wk + 1);
-  else { s.phase = "final"; saveProgress(); pushRunToSupabase(); render(); sfxFanfare(); showTrophyModal(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+  else { s.phase = "pulse"; saveProgress(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
 }
 
 init();

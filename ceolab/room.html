@@ -2448,16 +2448,19 @@ function render() {
               <strong>${esc(lv.label)}</strong>
               <span class="pill ${picked ? 'pill-ok' : 'pill-wait'}">${picked ? '✓ Locked' : '⏳ Pending'}</span>
             </div>
-            <div style="font-size:0.78rem;font-weight:700;color:var(--sapphire);margin-bottom:6px">${seat.name} (${esc(ownerName || 'Covered by CEO')})</div>
+            <div style="font-size:0.78rem;font-weight:700;color:var(--sapphire);margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:6px">
+              <span>${seat.name} (${esc(ownerName || 'Covered by CEO')})</span>
+              ${!canControl ? `<button type="button" class="btn btn-s" style="padding:3px 8px;font-size:0.72rem" onclick="if(confirm('Take over ${seat.name} as active editor?')) claimSeat('${seat.key}')">🔄 Become Editor</button>` : ''}
+            </div>
             <div style="font-size:0.86rem;color:var(--muted);margin-bottom:8px">${esc(lv.desc)}</div>
             ${canControl ? lv.opts.map(o => `<button class="opt-btn ${picked === o.v ? 'active' : ''}" onclick="lockDecision('${lv.id}','${o.v}')">${esc(o.t)}</button>`).join("") : `<div style="font-size:0.84rem;padding:10px;background:#fff;border-radius:8px;border:1px dashed var(--border-strong);color:var(--muted)">${picked ? '✅ Decision locked by ' + esc(ownerName || 'CEO') + ' (hidden until week closes!)' : '⏳ Waiting for ' + esc(ownerName || 'CEO') + ' to decide...'}</div>`}
           </div>`;
         }).join("")}
       </div>
       <div style="margin-top:18px;display:flex;justify-content:flex-end">
-        ${me.seat === "ceo" ? `<button class="btn btn-p" ${allLocked ? '' : 'disabled'} onclick="resolveWeek()">${allLocked ? 'Reveal Week ' + room.current_week + ' Outcome for All Leaders →' : 'Waiting for all 4 Executive Seats to lock...'}</button>` : `<span class="pill pill-wait">${allLocked ? 'All seats locked — waiting for CEO to reveal outcome...' : 'Lock your seat decision above'}</span>`}
+        ${me.seat === "ceo" ? `<button class="btn btn-p" ${allLocked ? '' : 'disabled'} onclick="confirmResolveWeek()">${allLocked ? 'Reveal Week ' + room.current_week + ' Outcome for All Leaders →' : 'Waiting for all 4 Executive Seats to lock...'}</button>` : `<span class="pill pill-wait">${allLocked ? 'All seats locked — waiting for CEO to reveal outcome...' : 'Lock your seat decision above'}</span>`}
       </div>
-    </div>`;
+    </div>` + renderBoardroomChat(s);
     return;
   }
 
@@ -2483,7 +2486,7 @@ function render() {
       <div style="display:flex;justify-content:flex-end">
         ${me.seat === "ceo" ? `<button class="btn btn-p" onclick="nextWeek()">${room.current_week < 10 ? 'Proceed to Week ' + (room.current_week + 1) + ' →' : 'Open Final Boardroom Debrief →'}</button>` : `<span class="pill pill-wait">Waiting for CEO to advance...</span>`}
       </div>
-    </div>`;
+    </div>` + renderBoardroomChat(s);
     return;
   }
 
@@ -2501,6 +2504,44 @@ function render() {
       <a href="index.html" class="btn btn-p" style="text-decoration:none;display:inline-block">← Return to Simulation Home</a>
     </div>`;
   }
+}
+
+function confirmResolveWeek() {
+  if (confirm(`Lock all decisions and reveal Week ${room.current_week} outcomes for all leaders in Room ${room.room_code}?`)) {
+    resolveWeek();
+  }
+}
+
+function renderBoardroomChat(s) {
+  const msgs = (s && Array.isArray(s.chatLog)) ? s.chatLog : [];
+  return `<div class="card" style="margin-top:14px;padding:14px 18px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <strong style="color:var(--navy);font-size:0.9rem">💬 Live Boardroom Team Chat (${msgs.length})</strong>
+      <span style="font-size:0.76rem;color:var(--muted)">Visible to all seats in Room ${esc(room.room_code)} &amp; Facilitator</span>
+    </div>
+    <div id="room-chat-list" style="max-height:150px;overflow-y:auto;background:var(--subtle);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:0.84rem;display:flex;flex-direction:column;gap:6px">
+      ${msgs.length ? msgs.slice(-25).map(m => `<div><strong style="color:var(--navy)">${esc(m.who)}</strong> <span style="font-size:0.72rem;color:var(--muted)">(W${m.wk || 1})</span>: ${esc(m.text)}</div>`).join("") : `<div style="color:var(--muted);font-style:italic">No messages yet. Coordinate with your executive team here!</div>`}
+    </div>
+    <div style="display:flex;gap:8px">
+      <input id="room-chat-inp" style="flex:1;padding:9px 12px;border:1.5px solid var(--border-strong);border-radius:8px;font-size:0.88rem" placeholder="Type a quick note to your boardroom..." onkeydown="if(event.key==='Enter') sendBoardroomChat()">
+      <button type="button" class="btn btn-p" style="padding:9px 16px;font-size:0.84rem" onclick="sendBoardroomChat()">Send</button>
+    </div>
+  </div>`;
+}
+
+async function sendBoardroomChat() {
+  const inp = document.getElementById("room-chat-inp");
+  if (!inp) return;
+  const text = inp.value.trim();
+  if (!text) return;
+  inp.value = "";
+  const latest = await sbGetRoom(me.roomCode);
+  const st = Object.assign({}, latest.state_json || {});
+  const log = Array.isArray(st.chatLog) ? st.chatLog.slice(-49) : [];
+  log.push({ who: me.name + (me.seat ? ` [${me.seat.toUpperCase()}]` : ""), text, wk: latest.current_week || 1, ts: new Date().toISOString() });
+  st.chatLog = log;
+  room = await sbPatchRoom(me.roomCode, { state_json: st });
+  render();
 }
 
 render();
