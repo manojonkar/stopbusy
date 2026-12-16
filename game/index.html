@@ -4376,19 +4376,47 @@ async function checkReturningPlayer(email) {
   } catch (e) {}
 }
 
-function validateAndStart() {
+async function validateAndStart() {
   const nm = String((document.getElementById("inp-name") || {}).value || s.ceoName || "").trim();
   const em = String((document.getElementById("inp-email") || {}).value || s.email || "").trim().toLowerCase();
   const ph = String((document.getElementById("inp-phone") || {}).value || s.phone || "").trim();
   const digits = ph.replace(/\D/g, "");
   const errEl = document.getElementById("reg-err");
-  const showErr = msg => { if (errEl) { errEl.textContent = msg; errEl.classList.remove("hidden"); } else alert(msg); };
+  const showErr = msg => { if (errEl) { errEl.innerHTML = msg; errEl.classList.remove("hidden"); } else alert(msg); };
   if (nm.length < 2) return showErr("Please enter your Full Name to begin.");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return showErr("Please enter a valid Email ID so we can save your personal leadership progress.");
   if (digits.length < 8) return showErr("Please enter a valid Phone / WhatsApp Number (at least 8 digits).");
   if (errEl) errEl.classList.add("hidden");
   s.ceoName = nm; s.email = em; s.phone = ph;
   try { localStorage.setItem("kb_player_email", em); localStorage.setItem("kb_player_name", nm); localStorage.setItem("kb_player_phone", ph); } catch (e) {}
+
+  // B2B Time-Boxed Cohort Seat Gate (active whenever ?cohort=CODE is present)
+  const urlCohort = new URLSearchParams(window.location.search).get("cohort");
+  if (urlCohort && urlCohort.trim()) {
+    const code = urlCohort.trim().toUpperCase();
+    s.teamCode = code;
+    try {
+      const res = await fetch(`${SB_URL}/rest/v1/rpc/claim_cohort_seat`, {
+        method: "POST",
+        headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ p_cohort_code: code, p_email: em, p_name: nm })
+      });
+      if (res.ok) {
+        const gate = await res.json();
+        if (gate && gate.ok === false) {
+          if (gate.reason === "EXPIRED") {
+            return showErr(`⏰ ${gate.message} <a href="profile.html?email=${encodeURIComponent(em)}" style="color:inherit;text-decoration:underline;font-weight:800">View Your Past Progress →</a>`);
+          }
+          if (gate.reason !== "NOT_FOUND") {
+            return showErr(`🔒 ${gate.message}`);
+          }
+        } else if (gate && gate.ok === true) {
+          s.cohortLicense = gate;
+          if (gate.industry_lock && INDUSTRIES.includes(gate.industry_lock)) s.industry = gate.industry_lock;
+        }
+      }
+    } catch (e) { /* allow graceful fallback if offline */ }
+  }
   startWeek(1);
 }
 
