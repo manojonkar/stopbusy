@@ -4114,9 +4114,10 @@ function render() {
 
 function confirmAndSubmitWeek(salesOpp) {
   const W = getWeeks()[s.wk - 1];
-  const rev = W.qs.filter(q => inp[q.id] !== undefined).length;
-  if (rev >= W.qs.length) { submitWeek(salesOpp, false); return; }
-  const rem = W.qs.length - rev;
+  const optLevers = (W && W.levers) ? W.levers.filter(l => l.type === "opt") : [];
+  const rev = optLevers.filter(l => inp[l.id] !== undefined).length;
+  if (rev >= optLevers.length) { submitWeek(salesOpp, false); return; }
+  const rem = optLevers.length - rev;
   const old = document.getElementById("confirm-lock-modal");
   if (old) old.remove();
   const m = document.createElement("div");
@@ -4124,7 +4125,7 @@ function confirmAndSubmitWeek(salesOpp) {
   m.style.cssText = "position:fixed;inset:0;background:rgba(11,37,69,0.72);backdrop-filter:blur(4px);z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px";
   m.innerHTML = `<div style="background:var(--bg,#fff);color:var(--text,#0f172a);border:2px solid var(--navy,#0b2545);border-radius:16px;max-width:460px;width:100%;padding:22px 24px;box-shadow:0 20px 50px rgba(0,0,0,0.28)">
     <div style="font-size:0.74rem;font-weight:800;text-transform:uppercase;letter-spacing:0.1em;color:var(--crimson,#dc2626);margin-bottom:4px">⚠️ Confirm &amp; Lock Week ${s.wk}</div>
-    <h3 style="font-family:var(--serif);font-size:1.25rem;color:var(--navy,#0b2545);margin:0 0 8px">${rem} of ${W.qs.length} decisions still on default</h3>
+    <h3 style="font-family:var(--serif);font-size:1.25rem;color:var(--navy,#0b2545);margin:0 0 8px">${rem} of ${optLevers.length} decisions still on default</h3>
     <p style="font-size:0.88rem;color:var(--muted,#475569);line-height:1.5;margin:0 0 18px">Unreviewed decisions will use the pre-selected default option. Would you like to review them first, or lock in and run Week ${s.wk} now?</p>
     <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap">
       <button type="button" class="btn-sec" style="padding:9px 16px" onclick="document.getElementById('confirm-lock-modal').remove()">← Review Decisions</button>
