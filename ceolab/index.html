@@ -4525,6 +4525,21 @@ async function validateAndStart() {
       }
     } catch (e) { /* allow graceful fallback if offline */ }
   }
+  // Fire-and-forget Start / Lead-Capture ping so Facilitator sees everyone who starts Week 1
+  try {
+    const comp = String((document.getElementById("inp-company") || {}).value || s.company || "").trim();
+    fetch(`${SB_URL}/rest/v1/game_runs`, {
+      method: "POST",
+      headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, "Content-Type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify({
+        ceo_name: nm,
+        team_code: (s.teamCode || "STARTED-LEAD").toUpperCase(),
+        industry: s.industry || "Manufacturing & Engineering",
+        net_profit: 0, revenue: 0, expenses: 0, follow_up: 38, quality: 58, credibility: 70, whitespace: 12,
+        feedback_note: `[STARTED] Email: ${em} | Phone: ${ph}${comp ? " | Company: " + comp : ""}`
+      })
+    }).catch(() => {});
+  } catch (e) {}
   startWeek(1);
 }
 
