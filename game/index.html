@@ -481,6 +481,15 @@ body:not([data-theme="dark"]) .global-portal-bar {
     <span style="font-size:0.68rem;font-weight:800;color:var(--navy);margin-top:4px;letter-spacing:0.03em">The Book ↗</span>
   </a>
   </div>
+  <div id="chips-bar" style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:7px 12px;margin-bottom:10px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:0.76rem">
+    <strong style="color:var(--navy);white-space:nowrap">🪙 100 Time Chips:</strong>
+    <div style="flex:1;min-width:180px;height:11px;border-radius:999px;overflow:hidden;display:flex;background:#e2e8f0">
+      <div id="chip-lost" style="width:25%;background:#dc2626;transition:width 0.35s" title="Lost to Follow-Up Chasing"></div>
+      <div id="chip-prod" style="width:55%;background:#059669;transition:width 0.35s" title="Productive Delivery & Systems"></div>
+      <div id="chip-ref" style="width:20%;background:#d97706;transition:width 0.35s" title="Protected Reflection Space"></div>
+    </div>
+    <span id="chip-legend" style="color:var(--muted);font-weight:700;white-space:nowrap">🔴 25 Lost to Chasing • 🟢 55 Delivery • 🟡 20 Reflection</span>
+  </div>
 
   <section class="screen" id="stage"></section>
 </main>
@@ -2998,6 +3007,14 @@ function updateHUD() {
   const wSub = document.getElementById("k-ws-sub");
   if (wSub) wSub.textContent = s.ws >= 60 ? "Strategic Architect" : s.ws >= 50 ? "Clarity Dividend Active" : s.ws >= 30 ? "Building Space" : s.ws >= 20 ? "Calendar Crowded" : "11 PM Boardroom Trap";
   document.getElementById("k-ws").textContent = `${s.ws}%`;
+  const cLost = Math.min(75, Math.max(0, Math.round(s.tax)));
+  const cRef = Math.min(100 - cLost, Math.max(0, Math.round(s.ws * 0.45)));
+  const cProd = Math.max(0, 100 - cLost - cRef);
+  const elLost = document.getElementById("chip-lost"), elProd = document.getElementById("chip-prod"), elRef = document.getElementById("chip-ref"), elLeg = document.getElementById("chip-legend");
+  if (elLost) elLost.style.width = `${cLost}%`;
+  if (elProd) elProd.style.width = `${cProd}%`;
+  if (elRef) elRef.style.width = `${cRef}%`;
+  if (elLeg) elLeg.textContent = `🔴 ${cLost} Lost to Chasing • 🟢 ${cProd} Delivery • 🟡 ${cRef} Reflection`;
 
   const completed = s.phase === "intro" ? 0 : s.phase === "final" ? 10 : (s.phase === "review" ? s.wk : s.wk - 1);
   const pct = Math.round((completed / 10) * 100);

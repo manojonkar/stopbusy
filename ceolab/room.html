@@ -2433,9 +2433,11 @@ function render() {
       <div style="font-size:0.76rem;font-weight:800;text-transform:uppercase;color:var(--gold)">Week ${room.current_week} of 10 • ${esc(W.focus)}</div>
       <h2 style="font-family:var(--serif);color:var(--navy);margin-bottom:8px">${esc(W.title)}</h2>
       <div style="background:var(--subtle);border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:10px;padding:12px 14px;margin-bottom:16px;font-size:0.92rem">${W.lead}</div>
+      ${renderSecretPressureCard(me.seat, room.current_week)}
+      ${room.current_week === 10 ? `<div style="background:#fef3c7;border:2px solid #f59e0b;border-radius:12px;padding:12px 16px;margin-bottom:14px;font-size:0.88rem;color:#92400e"><strong>🏝️ WEEK 10: CEO SABBATICAL ACTIVE!</strong> The CEO is away on a 3-week sabbatical. The 4 Executive CXOs must run the company independently this week!</div>` : ''}
       <div style="background:#fffdf9;border:1.5px solid var(--border);border-radius:12px;padding:12px 16px;margin-bottom:14px">
         <strong>1. Weekly Order Intake (CEO Seat):</strong> <strong style="color:var(--sapphire)">${dec.orders || 7} Orders</strong> (Base Capacity: ${baseCap}/wk)
-        ${me.seat === "ceo" ? `<input type="range" min="2" max="${baseCap + 6}" value="${dec.orders || 7}" onchange="lockDecision('orders', +this.value)" style="margin-top:6px">` : `<div style="font-size:0.8rem;color:var(--muted)">Controlled by CEO Seat (${esc(seats.ceo || room.host_name)})</div>`}
+        ${me.seat === "ceo" && room.current_week < 10 ? `<input type="range" min="2" max="${baseCap + 6}" value="${dec.orders || 7}" onchange="lockDecision('orders', +this.value)" style="margin-top:6px">` : `<div style="font-size:0.8rem;color:var(--muted)">${room.current_week === 10 ? '🏝️ Locked during Week 10 CEO Sabbatical' : 'Controlled by CEO Seat (' + esc(seats.ceo || room.host_name) + ')'}</div>`}
       </div>
       <div class="grid-2">
         ${optLevers.map((lv, i) => {
@@ -2504,6 +2506,22 @@ function render() {
       <a href="index.html" class="btn btn-p" style="text-decoration:none;display:inline-block">← Return to Simulation Home</a>
     </div>`;
   }
+}
+
+const SECRET_PRESSURES = {
+  ceo:   "🔒 CONFIDENTIAL (CEO ONLY): The Board is pressuring you for rapid quarterly growth, yet you secretly fear the company collapses whenever you step away.",
+  ops:   "🔒 CONFIDENTIAL (OPS HEAD ONLY): Your plant/delivery floor is already stretched. Every rush order Sales accepts without checking capacity creates hidden rework for your team.",
+  hr:    "🔒 CONFIDENTIAL (PEOPLE & QUALITY ONLY): Top performers are burning out from constant firefighting. Cutting training or rushing hires will quietly destroy Team Competency.",
+  sales: "🔒 CONFIDENTIAL (SALES HEAD ONLY): Your quarterly bonus is tied to top-line revenue and closing big bids—even if they strain delivery capacity.",
+  cfo:   "🔒 CONFIDENTIAL (CFO ONLY): Cash flow is tight and investors are watching quarterly margins. You feel intense pressure to freeze training and chase short-term cash."
+};
+
+function renderSecretPressureCard(seatKey, wk) {
+  const txt = SECRET_PRESSURES[seatKey];
+  if (!txt) return "";
+  return `<div style="background:#1e1b4b;color:#e0e7ff;border:1.5px solid #6366f1;border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:0.82rem;line-height:1.45">
+    <strong style="color:#fde68a">✉️ SEALED CXO ENVELOPE (Visible ONLY on Your Device):</strong> ${txt}
+  </div>`;
 }
 
 function confirmResolveWeek() {
