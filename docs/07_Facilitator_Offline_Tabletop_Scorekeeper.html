@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KILL BUSYness — Offline Tabletop Scorekeeper (Exact Orders + A/B/C Engine)</title>
+<style>
+  :root { --navy:#0b2545; --gold:#d97706; --bg:#f8fafc; --card:#fff; --ok:#059669; --bad:#dc2626; --border:#e2e8f0; }
+  * { box-sizing:border-box; margin:0; padding:0; font-family:'Segoe UI',system-ui,sans-serif; }
+  body { background:var(--bg); color:#0f172a; padding-bottom:40px; }
+  header { background:var(--navy); color:#fff; padding:14px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+  header h1 { font-size:1.2rem; }
+  .wrap { max-width:1360px; margin:18px auto; padding:0 16px; }
+  .bar { background:var(--card); border:1.5px solid var(--border); border-radius:12px; padding:12px 16px; margin-bottom:14px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+  .btn { background:var(--navy); color:#fff; border:none; border-radius:8px; padding:8px 14px; font-weight:700; cursor:pointer; font-size:0.86rem; }
+  .btn-g { background:#fef3c7; color:#92400e; border:1.5px solid #f59e0b; }
+  .btn-ok { background:var(--ok); }
+  .timer { font-size:1.4rem; font-weight:800; color:var(--gold); font-variant-numeric:tabular-nums; }
+  table { width:100%; border-collapse:collapse; background:var(--card); border-radius:12px; overflow:hidden; box-shadow:0 4px 16px rgba(11,37,69,0.06); }
+  th, td { padding:9px 7px; border-bottom:1px solid var(--border); text-align:center; font-size:0.82rem; }
+  th { background:var(--navy); color:#fff; font-size:0.72rem; text-transform:uppercase; }
+  select, input[type=number] { padding:5px; border:1.5px solid #cbd5e1; border-radius:6px; font-weight:700; text-align:center; }
+  input[type=number] { width:58px; }
+  input[type=text] { width:115px; padding:5px; border:1.5px solid #cbd5e1; border-radius:6px; font-weight:700; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>🏛️ KILL BUSYness — Offline Tabletop Scorekeeper (Orders + A/B/C Engine)</h1>
+    <div style="font-size:0.78rem;color:#cbd5e1">Enter each table's A5 Slip (Orders + 5 letters A/B/C) → Instant KPIs, Fire Cards, Profit &amp; Leaderboard</div>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px">
+    <select id="mode-sel" onchange="setMode(this.value)" style="padding:7px 10px">
+      <option value="5">5-Week Express (W1,2,4,7,10)</option>
+      <option value="10" selected>10-Week Full (W1–W10)</option>
+    </select>
+    <span class="timer" id="tmr">06:00</span>
+    <button class="btn btn-g" onclick="toggleTimer()" id="tmr-btn">▶ Start</button>
+    <button class="btn" onclick="resetTimer()">↺</button>
+  </div>
+</header>
+<div class="wrap">
+  <div class="bar">
+    <div><strong id="wk-lbl" style="font-size:1.05rem;color:var(--navy)">Week 1 of 10</strong> <span style="color:#475569;font-size:0.84rem" id="cap-lbl"></span></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-ok" onclick="computeWeek()">⚡ Compute Week &amp; Announce New KPIs</button>
+      <button class="btn btn-g" onclick="addTable()">➕ Add Table</button>
+      <button class="btn" onclick="exportCSV()">📥 Export Excel CSV</button>
+      <button class="btn" onclick="window.print()">🖨 Print Leaderboard</button>
+    </div>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>Table</th><th>Orders</th><th>Q2</th><th>Q3</th><th>Q4</th><th>Q5</th><th>Q6</th>
+        <th>Deliv / Miss</th><th>Fires</th><th>Follow-Up</th><th>Comp</th><th>Cred</th><th>Refl</th><th>Wk Profit</th><th>Total Profit</th><th>HPO</th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+</div>
+<script>
+const KEY = [{"wk": 1, "cap": 10, "oks": ["A", "C", "C", "C", "C"]}, {"wk": 2, "cap": 10, "oks": ["C", "C", "C", "C", "C"]}, {"wk": 3, "cap": 10, "oks": ["C", "C", "C", "C", "C"]}, {"wk": 4, "cap": 12, "oks": ["C", "C", "C", "C", "C"]}, {"wk": 5, "cap": 12, "oks": ["C", "C", "C", "C", "C"]}, {"wk": 6, "cap": 12, "oks": ["C", "C", "C", "C", "C"]}, {"wk": 7, "cap": 15, "oks": ["C", "C", "C", "C", "C"]}, {"wk": 8, "cap": 15, "oks": ["C", "C", "C", "C", "C"]}, {"wk": 9, "cap": 18, "oks": ["C", "C", "C", "C", "C"]}, {"wk": 10, "cap": 18, "oks": ["C", "C", "C", "C", "C"]}];
+let modeWeeks = [1,2,3,4,5,6,7,8,9,10], stepIdx = 0, secs = 300, tmrId = null;
+let teams = [
+  { name:'Table 1', orders:6, q:['A','A','A','A','A'], del:0, miss:0, fires:0, fu:38, comp:58, cred:70, ref:12, wkP:0, totP:0, hpo:50 },
+  { name:'Table 2', orders:6, q:['A','A','A','A','A'], del:0, miss:0, fires:0, fu:38, comp:58, cred:70, ref:12, wkP:0, totP:0, hpo:50 },
+  { name:'Table 3', orders:6, q:['A','A','A','A','A'], del:0, miss:0, fires:0, fu:38, comp:58, cred:70, ref:12, wkP:0, totP:0, hpo:50 },
+  { name:'Table 4', orders:6, q:['A','A','A','A','A'], del:0, miss:0, fires:0, fu:38, comp:58, cred:70, ref:12, wkP:0, totP:0, hpo:50 },
+];
+function setMode(v) { modeWeeks = v==='5' ? [1,2,4,7,10] : [1,2,3,4,5,6,7,8,9,10]; stepIdx = 0; resetTimer(); render(); }
+function renderTimer() { document.getElementById('tmr').textContent = String(Math.floor(secs/60)).padStart(2,'0')+':'+String(secs%60).padStart(2,'0'); }
+function toggleTimer() {
+  if (tmrId) { clearInterval(tmrId); tmrId=null; document.getElementById('tmr-btn').textContent='▶ Resume'; }
+  else { tmrId=setInterval(()=>{ if(secs>0){secs--;renderTimer();} else{clearInterval(tmrId);tmrId=null;alert('⏰ Time up!');} },1000); document.getElementById('tmr-btn').textContent='⏸ Pause'; }
+}
+function resetTimer() { if(tmrId){clearInterval(tmrId);tmrId=null;} secs = modeWeeks.length===5 ? 360 : 300; document.getElementById('tmr-btn').textContent='▶ Start'; renderTimer(); }
+function priceFor(c) { return c>=90?7 : c>=75?6 : c>=55?5 : 4; }
+
+function computeWeek() {
+  const wkNum = modeWeeks[Math.min(stepIdx, modeWeeks.length-1)];
+  const info = KEY[wkNum - 1];
+  teams.forEach((t, i) => {
+    t.name = document.getElementById('n_'+i).value;
+    t.orders = +document.getElementById('o_'+i).value || 6;
+    t.q = [0,1,2,3,4].map(qi => document.getElementById('q_'+i+'_'+qi).value);
+    let rights = 0;
+    t.q.forEach((ans, qi) => { if (ans === info.oks[qi]) rights++; });
+    const wrongs = 5 - rights;
+    const delayedFires = t.prevFires ? Math.floor(t.prevFires / 2) : 0;
+    t.prevFires = wrongs;
+    t.fires = wrongs + delayedFires;
+    t.fu = Math.max(0, Math.min(75, t.fu - rights*3 + wrongs*4 + delayedFires*2));
+    t.comp = Math.max(30, Math.min(100, t.comp + rights*3 - wrongs*4));
+    t.cred = Math.max(15, Math.min(100, t.cred + rights*2 - wrongs*4));
+    t.ref = Math.max(5, Math.min(85, t.ref + rights*3 - wrongs*3));
+    const effCap = Math.max(2, Math.round(info.cap * (1 - t.fu/100)));
+    t.del = Math.min(t.orders, effCap);
+    t.miss = Math.max(0, t.orders - effCap);
+    if (t.miss > 0) { t.fu = Math.min(75, t.fu + t.miss*3); t.cred = Math.max(15, t.cred - t.miss*4); }
+    const rev = t.del * priceFor(t.cred);
+    const exp = 16 + (t.del * 3) + wrongs*4 + t.miss*5;
+    t.wkP = rev - exp;
+    t.totP += t.wkP;
+    const finP = Math.max(0, Math.min(100, Math.round(((t.totP + 100) / (modeWeeks.length * 33 + 100)) * 100)));
+    t.hpo = Math.round(finP*0.30 + t.cred*0.25 + ((100-t.fu)*0.5 + t.ref*0.5)*0.25 + t.comp*0.20);
+  });
+  teams.sort((a,b) => b.totP - a.totP);
+  if (stepIdx < modeWeeks.length - 1) stepIdx++;
+  resetTimer();
+  render();
+}
+function exportCSV() {
+  const hdr = ["Rank","Table","Total Profit (Cr)","HPO Score","Follow-Up %","Competency %","Credibility %","Reflection %","Last Wk Delivered","Last Wk Fires"];
+  const rows = teams.map((t, i) => [i+1, `"${t.name}"`, t.totP, t.hpo, t.fu, t.comp, t.cred, t.ref, t.del, t.fires].join(","));
+  const blob = new Blob([[hdr.join(","), ...rows].join("\n")], { type: "text/csv" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "KILL_BUSYness_Tabletop_Results.csv"; a.click();
+}
+function addTable() { teams.push({ name:'Table '+(teams.length+1), orders:6, q:['A','A','A','A','A'], del:0, miss:0, fires:0, fu:38, comp:58, cred:70, ref:12, wkP:0, totP:0, hpo:50 }); render(); }
+function optSel(id, val) { return '<select id="'+id+'">'+['A','B','C'].map(x=>'<option '+(x===val?'selected':'')+'>'+x+'</option>').join('')+'</select>'; }
+function render() {
+  const wkNum = modeWeeks[Math.min(stepIdx, modeWeeks.length-1)];
+  const info = KEY[wkNum - 1];
+  document.getElementById('wk-lbl').textContent = 'Week '+wkNum+' ('+(stepIdx+1)+' of '+modeWeeks.length+')';
+  document.getElementById('cap-lbl').textContent = ' — Base Cap: '+info.cap+'/wk • Enter A5 Slip (Orders + Q2–Q6) & click Compute';
+  document.getElementById('rows').innerHTML = teams.map((t,i) => `
+    <tr>
+      <td><input id="n_${i}" type="text" value="${t.name}"></td>
+      <td><input id="o_${i}" type="number" min="1" max="20" value="${t.orders}"></td>
+      <td>${optSel('q_'+i+'_0',t.q[0])}</td><td>${optSel('q_'+i+'_1',t.q[1])}</td><td>${optSel('q_'+i+'_2',t.q[2])}</td><td>${optSel('q_'+i+'_3',t.q[3])}</td><td>${optSel('q_'+i+'_4',t.q[4])}</td>
+      <td>${t.del} / <span style="color:${t.miss?'var(--bad)':'var(--ok)'}">${t.miss}</span></td>
+      <td style="color:${t.fires?'var(--bad)':'var(--ok)'};font-weight:800">${t.fires}</td>
+      <td><strong>${t.fu}%</strong></td><td>${t.comp}%</td><td>${t.cred}%</td><td>${t.ref}%</td>
+      <td style="font-weight:800;color:${t.wkP>=0?'var(--ok)':'var(--bad)'}">₹${t.wkP} Cr</td>
+      <td style="font-weight:800;font-size:0.95rem;color:${t.totP>=0?'var(--navy)':'var(--bad)'}">₹${t.totP} Cr</td>
+      <td><strong>${t.hpo}/100</strong></td>
+    </tr>`).join('');
+}
+render();
+</script>
+</body>
+</html>
